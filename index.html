@@ -585,65 +585,347 @@
         </div>
       </div>
 
-      <!-- Score Summary Banner -->
-      <div id="practice-score-banner" class="bg-gradient-to-r from-slate-900 to-navy-800 text-white rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center font-serif font-bold text-lg text-amber-300" id="practice-score-pct">
-            0%
-          </div>
-          <div>
-            <div class="text-sm font-bold text-amber-50" id="practice-score-title">Tiến độ làm bài hiện tại</div>
-            <div class="text-xs text-slate-300" id="practice-score-detail">Đã trả lời: 0 câu • Đúng: 0 • Sai: 0</div>
+      <!-- 3D Flashcard Stage -->
+      <div id="fc-stage" class="max-w-3xl mx-auto space-y-5">
+        <div class="flex items-center justify-between px-1">
+          <span id="fc-counter" class="text-xs sm:text-sm font-bold text-slate-600">Thẻ 1 / 44</span>
+          <span id="fc-status-pill" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Cần ôn tập</span>
+        </div>
+
+        <!-- Card Perspective Wrapper -->
+        <div onclick="flipFlashcard()" class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none group">
+          <div id="fc-card-inner" class="transform-style-3d relative w-full h-full">
+            <!-- FRONT FACE -->
+            <div class="backface-hidden absolute inset-0 rounded-2xl bg-gradient-to-br from-neu-900 via-neu-800 to-crimson-900 text-white p-6 sm:p-10 shadow-xl border-2 border-amber-400/40 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-front-period" class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-300/40 text-amber-200 text-xs font-bold">1858 – 1945</span>
+                <span id="fc-front-category" class="text-xs font-medium text-slate-300">Sự kiện & Mốc lịch sử</span>
+              </div>
+
+              <div class="text-center px-2">
+                <h3 id="fc-front-text" class="font-serif text-xl sm:text-2xl font-bold leading-snug text-amber-50">
+                  Đang tải thẻ...
+                </h3>
+              </div>
+
+              <div class="text-center text-xs text-amber-200/80 flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>Nhấp vào thẻ hoặc nhấn Space để xem giải thích chi tiết</span>
+              </div>
+            </div>
+
+            <!-- BACK FACE -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-2xl bg-white text-slate-800 p-6 sm:p-10 shadow-xl border-2 border-crimson-700 flex flex-col justify-between">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-crimson-700">Nội dung & Số liệu cốt lõi</span>
+                <span class="text-xs text-slate-400">Nhấp để lật lại</span>
+              </div>
+
+              <div class="overflow-y-auto my-auto py-2 space-y-3">
+                <p id="fc-back-text" class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed"></p>
+                <div id="fc-back-note" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950"></div>
+              </div>
+
+              <div class="text-center text-xs text-slate-400 pt-2 border-t border-slate-100">
+                Đánh giá mức độ ghi nhớ của bạn bằng hai nút bên dưới
+              </div>
+            </div>
           </div>
         </div>
-        <button onclick="submitAllPractice()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold shadow transition self-start sm:self-auto">
-          Chấm điểm & Xem toàn bộ đáp án
-        </button>
+
+        <!-- Navigation & Mastery Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <span>← Thẻ trước</span>
+          </button>
+
+          <div class="flex items-center gap-2.5">
+            <button onclick="markFlashcard(false)" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold transition">
+              Chưa thuộc (Ôn lại)
+            </button>
+            <button onclick="markFlashcard(true)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow transition">
+              ✓ Đã thuộc thẻ này
+            </button>
+          </div>
+
+          <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <span>Thẻ tiếp →</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Questions List -->
-      <div id="practice-questions-container" class="space-y-4">
-        <!-- Rendered dynamically -->
+      <!-- Empty State when all filtered cards are mastered -->
+      <div id="fc-empty-state" class="hidden max-w-2xl mx-auto bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-3">
+        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="font-serif text-lg font-bold text-slate-900">Bạn đã thuộc toàn bộ thẻ trong nhóm này!</h3>
+        <p class="text-sm text-slate-600">Hãy bỏ chọn mục "Chỉ xem thẻ chưa thuộc" hoặc chuyển sang giai đoạn khác để tiếp tục ôn tập.</p>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: FLASHCARD (THẺ GHI NHỚ) ==================== -->
-    <section id="tab-flashcard" class="hidden space-y-6">
-      <!-- Controls & Filters -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Thẻ Ghi Nhớ Thông Minh (Flashcard 3D)</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Nhấp vào thẻ hoặc nhấn phím <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-xs font-mono">Space</kbd> để lật mặt • Dùng phím <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-xs font-mono">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-xs font-mono">→</kbd> để chuyển thẻ.</p>
-          </div>
-          <div class="flex items-center gap-2 self-start md:self-auto">
-            <button onclick="shuffleFlashcards()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              <span>Xáo trộn thẻ</span>
-            </button>
-          </div>
-        </div>
+  </main>
 
-        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <!-- Period filter -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="setFlashcardPeriod('all')" data-fcfilter="all" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">Tất cả (36)</button>
-            <button onclick="setFlashcardPeriod('p1')" data-fcfilter="p1" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1858–1945</button>
-            <button onclick="setFlashcardPeriod('p2')" data-fcfilter="p2" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1945–1954</button>
-            <button onclick="setFlashcardPeriod('p3')" data-fcfilter="p3" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1955–1975</button>
-            <button onclick="setFlashcardPeriod('p4')" data-fcfilter="p4" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1976–1985</button>
-          </div>
+  <!-- RESET PROGRESS CONFIRMATION MODAL -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="font-serif text-lg font-bold text-slate-900">Xác nhận đặt lại tiến độ học tập?</h3>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Thao tác này sẽ xóa toàn bộ trạng thái chuyên đề đã học, danh sách thẻ Flashcard đã thuộc, điểm cao nhất và danh sách câu làm sai đã lưu.
+      </p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          Hủy bỏ
+        </button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-crimson-700 hover:bg-crimson-800 transition">
+          Đặt lại ngay
+        </button>
+      </div>
+    </div>
+  </div>
 
-          <!-- Toggle Unmastered Only -->
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-            <input type="checkbox" id="fc-unmastered-only" onchange="toggleUnmasteredOnly(this.checked)" class="w-4 h-4 rounded text-red-800 focus:ring-red-700 border-slate-300" />
-            <span class="text-xs sm:text-sm font-medium text-slate-700">Chỉ xem thẻ chưa thuộc</span>
-          </label>
-        </div>
+  <!-- ACADEMIC FOOTER -->
+  <footer class="bg-neu-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div>
+        <span class="font-serif font-bold text-amber-200">Lịch Sử Kinh Tế Việt Nam (1858 – 1985)</span> • Tài liệu ôn tập học phần KHEH1105 (NEU)
+      </div>
+      <div class="text-slate-400">
+        4 Chuyên đề • 96 Câu hỏi luyện tập • 44 Thẻ ghi nhớ 3D
+      </div>
+    </div>
+  </footer>
 
-        <!-- Mastery Progress Bar -->
-        <div>
-          <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+  <script>
+    // ==================== 1. KNOWLEDGE DATA (4 PERIODS) ====================
+    const KNOWLEDGE_DATA = [
+      {
+        id: 'p1',
+        periodTag: 'Giai đoạn 1858 – 1945',
+        title: 'Chuyên đề 1: Kinh tế Việt Nam thời kỳ thực dân Pháp thống trị (1858 – 1945)',
+        summary: 'Từ khi thực dân Pháp nổ súng xâm lược (1858), thiết lập chế độ thuộc địa nửa phong kiến qua hai cuộc khai thác thuộc địa (1897–1918 và 1919–1939) đến ách "Kinh tế chỉ huy" Nhật – Pháp (1939–1945).',
+        accent: 'red',
+        sections: [
+          {
+            heading: 'I. Bối cảnh lịch sử & Chính sách cai trị, khai thác của thực dân Pháp',
+            blocks: [
+              {
+                subtitle: '1. Quá trình xâm lược và thiết lập bộ máy thống trị',
+                points: [
+                  'Ngày 1/9/1858, liên quân Pháp – Tây Ban Nha nổ súng tấn công Đà Nẵng. Sau Hiệp ước Patenôtre (6/6/1884), Pháp đặt ách thống trị trên toàn cõi Việt Nam.',
+                  'Năm 1889, Pháp lập Liên bang Đông Dương, chia Việt Nam thành 3 kỳ (Bắc Kỳ, Trung Kỳ, Nam Kỳ) với chế độ cai trị khác nhau nhằm chia để trị và xóa tên Việt Nam trên bản đồ thế giới.'
+                ]
+              },
+              {
+                subtitle: '2. Hai cuộc khai thác thuộc địa & Các chính sách độc quyền',
+                points: [
+                  'Cuộc khai thác thuộc địa lần thứ nhất (1897–1918): Quy mô vốn đầu tư còn thấp, dè dặt; tư bản Pháp chú trọng thương mại, cho vay nặng lãi và duy trì phương thức bóc lột phong kiến.',
+                  'Cuộc khai thác thuộc địa lần thứ hai (1919–1939): Nhịp độ tăng nhanh, mở rộng quy mô, xuất cảng tư bản mạnh tay theo hướng tư bản chủ nghĩa vào đồn điền cao su, khai mỏ, công nghiệp nhẹ và ngân hàng.',
+                  'Chính sách "Đồng hóa thuế quan": Miễn thuế hoàn toàn cho hàng hóa Pháp nhập vào Việt Nam và đánh thuế rất cao hàng các nước khác, biến Việt Nam thành thị trường độc quyền của Pháp.',
+                  'Chính sách "Liên hợp tiền tệ": Ngân hàng Đông Dương (lập năm 1875) độc quyền phát hành giấy bạc Đông Dương (piastre) gắn chặt với đồng franc Pháp, cho vay nặng lãi 15–18%/năm.',
+                  'Độc quyền "Ba con bò kéo cày": Nhà nước thực dân nắm độc quyền tuyệt đối muối, rượu và thuốc phiện, thu lợi nhuận khổng lồ đóng góp trung bình tới 60% ngân sách Đông Dương.'
+                ]
+              }
+            ]
+          },
+          {
+            heading: 'II. Thực trạng các ngành kinh tế & Phong trào kinh doanh dân tộc',
+            blocks: [
+              {
+                subtitle: '1. Nông nghiệp, Công nghiệp, Giao thông và Tài chính – Ngân sách',
+                points: [
+                  'Nông nghiệp: Đến năm 1930, người Pháp chiếm đoạt 1.025.000 ha ruộng đất (>20% diện tích canh tác). Giai cấp địa chủ (<5% dân số) nắm >50% ruộng đất. Năng suất lúa bình quân năm cao nhất chỉ đạt 12 tạ/ha (Thái Lan 18 tạ/ha, Nhật Bản 34 tạ/ha).',
+                  'Công nghiệp & Giao thông: Tập trung khai thác mỏ (than đá, thiếc, kẽm) xuất thô, kìm hãm công nghiệp nặng. Hoàn thành tuyến đường sắt Bắc – Nam dài 2.600 km (1936), xây Cầu Long Biên (1898–1901) và nâng đường bộ lên 21.026 km (1940).',
+                  'Ngân sách & Thuế khóa: Thu ngân sách tăng từ 97,7 triệu đồng (1930) lên 115,3 triệu đồng (1939), thuế chiếm 74%–82,1% (nặng nề nhất là thuế thân 1–2,5 đồng/người và thuế điền). Chi ngân sách dành ~50% nuôi bộ máy cai trị (lương công chức Pháp gấp 10 lần công chức Việt).'
+                ],
+                table: {
+                  caption: 'Bảng 1.1: Số liệu kinh tế tiêu biểu thời kỳ thực dân Pháp thống trị (1858 – 1945)',
+                  headers: ['Chỉ tiêu kinh tế', 'Quy mô / Số liệu nổi bật', 'Ý nghĩa lịch sử'],
+                  rows: [
+                    ['Ruộng đất người Pháp chiếm (1930)', '1.025.000 ha (>20% diện tích)', 'Tăng hơn 3 lần so với năm 1900 (301.076 ha)'],
+                    ['Năng suất lúa bình quân cao nhất', '12 tạ/ha', 'Thấp hơn Thái Lan (18 tạ/ha) và Nhật Bản (34 tạ/ha)'],
+                    ['Đóng góp của độc quyền muối, rượu, thuốc phiện', '~60% thu ngân sách Đông Dương', 'Bóc lột trực tiếp đời sống thiết yếu của người dân'],
+                    ['Tuyến đường sắt Bắc – Nam (hoàn thành 1936)', '2.600 km (khổ đường 1m)', 'Phục vụ vận chuyển tài nguyên và cơ động quân sự'],
+                    ['Biến động thời chiến Nhật – Pháp (1939–1945)', 'Diện tích đay tăng 19 lần; tiền in tăng 16 lần', 'Sản lượng lúa giảm còn 4,905 tr tấn (1944), gây nạn đói 1945']
+                  ]
+                }
+              },
+              {
+                subtitle: '2. Tư tưởng kinh doanh Đông Kinh Nghĩa Thục & Kinh tế chiến tranh Nhật – Pháp (1939–1945)',
+                points: [
+                  'Phong trào Đông Kinh Nghĩa Thục (1907) do Cụ Lương Văn Can, Nguyễn Quyền sáng lập đã phê phán tư tưởng "trọng sĩ khinh thương", biên soạn cuốn "Quốc dân độc bản", đề cao thực nghiệp và lập hiệu buôn Đồng Lợi Tế.',
+                  'Xuất hiện lớp doanh nhân tư sản dân tộc tiêu biểu như Bạch Thái Bưởi ("Chúa tàu Bắc Kỳ" với khẩu hiệu "Người ta đi tàu Ta"), Trương Văn Bến (xà phòng Việt Nam), Ngô Tử Hạ, Nguyễn Sơn Hà...',
+                  'Giai đoạn 1939–1945: Nhật – Pháp thực hiện "Kinh tế chỉ huy", cưỡng bức nhổ lúa trồng đay (diện tích đay tăng gần 19 lần), thu mua thóc giá rẻ mạt (25–26 đồng/tạ so với 700–800 đồng/tạ ngoài thị trường), phát hành tiền tăng 16 lần gây siêu lạm phát và nạn đói đầu năm 1945 cướp đi hơn 2 triệu sinh mạng.'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'p2',
+        periodTag: 'Giai đoạn 1945 – 1954',
+        title: 'Chuyên đề 2: Kinh tế Việt Nam thời kỳ "Vừa kháng chiến, vừa kiến quốc" (1945 – 1954)',
+        summary: 'Xây dựng nền kinh tế độc lập tự chủ từ điểm xuất phát "ngàn cân treo sợi tóc" (1945–1946) và phát triển kinh tế kháng chiến toàn dân, toàn diện, tự lực cánh sinh (1946–1954).',
+        accent: 'amber',
+        sections: [
+          {
+            heading: 'I. Vượt qua tình thế "ngàn cân treo sợi tóc" (9/1945 – 12/1946)',
+            blocks: [
+              {
+                subtitle: '1. Diệt giặc đói, diệt giặc dốt và bãi bỏ thuế khóa thực dân',
+                points: [
+                  'Tiếp quản ngân khố trống rỗng (chỉ còn hơn 1,25 triệu đồng Đông Dương, trong đó ~664.000đ dùng được), nạn đói làm >2 triệu người chết, vỡ đê 9 tỉnh Bắc Bộ, >90% dân số mù chữ.',
+                  'Ngày 3/9/1945, Chủ tịch Hồ Chí Minh xác định 3 nhiệm vụ cấp bách: Diệt giặc đói, diệt giặc dốt và diệt giặc ngoại xâm.',
+                  'Ngày 5/9/1945, ban hành Sắc lệnh bãi bỏ lệ "ngăn sông cấm chợ", cấm đầu cơ tích trữ và xuất khẩu lương thực; phát động "Hũ gạo cứu đói", tăng trồng hoa màu gấp 3 lần thu được 614.000 tấn (quy ra 506.000 tấn thóc), đẩy lùi nạn đói.',
+                  'Ngày 7/9/1945, ban hành Sắc lệnh số 11 bãi bỏ hoàn toàn thuế thân; giảm 20% thuế điền thổ và giảm 25% địa tô.'
+                ]
+              },
+              {
+                subtitle: '2. Xây dựng nền tài chính độc lập & Phát hành Giấy bạc Việt Nam (1946)',
+                points: [
+                  'Phát động "Quỹ Độc lập" (4/9/1945) thu được ~20 triệu đồng và "Tuần lễ Vàng" (17–24/9/1945) thu được ~370 kg vàng.',
+                  'Theo Sắc lệnh 18b/SL (31/1/1946), phát hành thí điểm Giấy bạc Việt Nam ("đồng tiền Cụ Hồ") tại Quảng Ngãi ngày 3/2/1946 và Quốc hội quyết định lưu hành toàn quốc ngày 8/11/1946.'
+                ]
+              }
+            ]
+          },
+          {
+            heading: 'II. Kinh tế vùng tự do kháng chiến & Vùng Pháp tạm chiếm (1947 – 1954)',
+            blocks: [
+              {
+                subtitle: '1. Kinh tế kháng chiến vùng tự do & Công cuộc chấn chỉnh năm 1951',
+                points: [
+                  'Giai đoạn 1947–1950: Thực hiện "vườn không nhà trống", quản lý tài chính phân tán theo vùng (thu ngân sách chỉ bù được 18–28% chi, tiền phát hành năm 1950 tăng 19 lần so với 1946). Công nghiệp quốc phòng phân tán đạt kỳ tích: sản lượng vũ khí năm 1950 tăng 22,7 lần và năm 1953 tăng 35 lần so với 1946.',
+                  'Sau Đại hội II (2/1951), Chính phủ chấn chỉnh kinh tế – tài chính: Ban hành Thuế nông nghiệp lũy tiến 6%–45% thu bằng thóc (1/5/1951); lập Ngân hàng Quốc gia Việt Nam (6/5/1951) và đổi tiền 10 đồng Tài chính = 1 đồng Ngân hàng mới; lập Mậu dịch quốc doanh (14/5/1951) giúp giá gạo hạ 25–30%, muối hạ 30–40%.',
+                  'Ngày 4/12/1953, Quốc hội thông qua Luật Cải cách ruộng đất; đầu năm 1954 chia 44.500 ha ruộng cho nông dân trong 2 đợt, góp phần làm nên chiến thắng Điện Biên Phủ.'
+                ],
+                table: {
+                  caption: 'Bảng 2.1: Cân đối ngân sách & Thuế nông nghiệp vùng tự do (1951 – 1954)',
+                  headers: ['Năm', 'Tỷ trọng Thuế nông nghiệp trong thu NS', 'Cân đối Thu – Chi ngân sách', 'Tác động kinh tế nổi bật'],
+                  rows: [
+                    ['1951', '86,2%', 'Thu bắt đầu tăng mạnh', 'Thống nhất các khoản thu vào 1 biểu thuế lũy tiến 6–45%'],
+                    ['1952', '77,0%', 'Thu hẹp đáng kể bội chi', 'Mậu dịch quốc doanh bình ổn giá gạo, muối vùng tự do'],
+                    ['1953', '71,2%', 'Đạt cân bằng và thu vượt chi', 'Đảm bảo hậu cần lớn cho chiến cuộc Đông Xuân 1953–1954'],
+                    ['1954', '54,7%', 'Thu vượt chi ngân sách', 'Phục vụ thắng lợi chiến dịch Điện Biên Phủ']
+                  ]
+                }
+              },
+              {
+                subtitle: '2. Sự khủng hoảng của kinh tế vùng Pháp tạm chiếm',
+                points: [
+                  'Kế hoạch 10 năm Bourgoin (1947) dự kiến hiện đại hóa Đông Dương nhưng sa lầy chiến tranh nên đến 1949 vốn thực hiện chỉ đạt 1/20 dự kiến.',
+                  'Ngoại thương vùng tạm chiếm nhập siêu khổng lồ (thâm hụt 6.850 triệu đồng năm 1952), chỉ số giá năm 1954 tăng 732% so với tháng 3/1946 và chi phí chiến tranh của Pháp phụ thuộc viện trợ Mỹ tăng từ 50% (1952) lên 80% (1954).'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'p3',
+        periodTag: 'Giai đoạn 1955 – 1975',
+        title: 'Chuyên đề 3: Kinh tế Việt Nam thời kỳ đất nước chia cắt hai miền (1955 – 1975)',
+        summary: 'Miền Bắc trải qua 4 chặng đường khôi phục, cải tạo và xây dựng CNXH làm hậu phương lớn; miền Nam chia cắt giữa kinh tế vùng Sài Gòn phụ thuộc viện trợ Mỹ và kinh tế vùng giải phóng tự chủ.',
+        accent: 'blue',
+        sections: [
+          {
+            heading: 'I. Kinh tế miền Bắc qua 4 chặng đường xây dựng CNXH (1955 – 1975)',
+            blocks: [
+              {
+                subtitle: '1. Khôi phục kinh tế (1955–1957) & Cải tạo XHCN (1958–1960)',
+                points: [
+                  '1955–1957: Xuất phát điểm công nghiệp chỉ chiếm 1,5% tổng sản lượng công – nông nghiệp (1954). Hoàn thành 5 đợt Cải cách ruộng đất chia hơn 81 vạn ha ruộng, 10 vạn trâu bò cho 2,1 triệu hộ nông dân; Hội nghị TW 10 (9/1956) sửa sai tư tưởng "tả khuynh". GDP tăng 13,3% (1956) và 14,6% (1957), vượt mức năm 1939.',
+                  '1958–1960: Hợp tác hóa nông nghiệp theo 3 nguyên tắc (tự nguyện, cùng có lợi, quản lý dân chủ), cuối 1960 đạt >41.000 HTX (85,8% hộ nông dân); xây dựng đại thủy nông Bắc – Hưng – Hải. Cải tạo hòa bình tư bản tư doanh qua hình thức chuộc lại, công tư hợp doanh (100% hộ tư sản công nghiệp hoàn thành cuối 1960). Ngày 27/2/1959 đổi tiền tỷ lệ 1.000:1.'
+                ]
+              },
+              {
+                subtitle: '2. Kế hoạch 5 năm lần I (1961–1965) & Chuyển hướng thời chiến (1965–1975)',
+                points: [
+                  '1961–1965: Thực hiện nghị quyết Đại hội III (9/1960), dành 48% vốn XDCB cho công nghiệp (78% vốn CN cho công nghiệp nặng: Gang thép Thái Nguyên, Thủy điện Thác Bà, Supe phốt phát Lâm Thao...). Dấy lên phong trào thi đua "Sóng Duyên Hải" (công nghiệp tăng 13,4%/năm) và "Gió Đại Phong" (nông nghiệp tăng 4,1%/năm).',
+                  '1965–1975: Ứng phó chiến tranh phá hoại của Mỹ bằng sơ tán phân tán, phát triển công nghiệp địa phương (tăng từ 49,2% năm 1965 lên 53,3% năm 1975), đẩy mạnh thâm canh "5 tấn thóc, 1 lao động, 2 con lợn". Đến 1975, công nghiệp miền Bắc gấp 16,2 lần năm 1955, kinh tế XHCN chiếm 88,4% tổng sản phẩm xã hội; tổng chi viện cho miền Nam (1964–1975) đạt 529,27 triệu USD.'
+                ],
+                table: {
+                  caption: 'Bảng 3.1: Tổng hợp thành tựu kinh tế miền Bắc (1955 – 1975)',
+                  headers: ['Chỉ tiêu', 'Giai đoạn 1955–1965', 'Năm 1975 / Giai đoạn 1966–1975', 'Nhận xét'],
+                  rows: [
+                    ['Giá trị sản lượng công nghiệp', 'Năm 1957 bằng 269% năm 1955', 'Năm 1975 gấp 16,2 lần năm 1955', 'Hình thành nhiều cơ sở công nghiệp then chốt'],
+                    ['Tỷ trọng công nghiệp địa phương', '49,2% (năm 1965)', '53,3% (năm 1975)', 'Thích ứng linh hoạt với điều kiện thời chiến'],
+                    ['Lương thực bình quân đầu người', '304,9 kg/người (1961–1965)', '252,8 kg/người (1966–1975)', 'Chịu tác động của chiến tranh phá hoại & tăng dân số'],
+                    ['Chi viện tài chính cho miền Nam', '18,4 triệu USD (1960–1965)', '529,27 triệu USD (1964–1975)', 'Chiếm 34,8% tổng thu ngân sách miền Bắc (1960–1965)']
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            heading: 'II. Sự đối lập hai khu vực kinh tế ở miền Nam (1955 – 1975)',
+            blocks: [
+              {
+                subtitle: 'Vùng chính quyền Sài Gòn vs. Vùng giải phóng cách mạng',
+                points: [
+                  'Vùng chính quyền Sài Gòn: Kinh tế lệ thuộc sâu vào hơn 23,45 tỷ USD viện trợ Mỹ; công nghiệp què quặt chỉ chiếm ~10% GDP (có lúc chỉ 6%); từ năm 1965 không còn xuất khẩu gạo mà phải nhập khẩu lương thực.',
+                  'Vùng giải phóng cách mạng: Xây dựng kinh tế tự chủ, chia gần 2 triệu ha ruộng đất cho nông dân (cuối 1965 – đầu 1966), đưa sản lượng lúa năm 1965 đạt 240% so với năm 1962, tự túc phần lớn hậu cần tại chỗ.'
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'p4',
+        periodTag: 'Giai đoạn 1976 – 1985',
+        title: 'Chuyên đề 4: Kinh tế Việt Nam 10 năm sau thống nhất & Những tìm tòi tiền Đổi mới (1976 – 1985)',
+        summary: 'Vận hành cơ chế kế hoạch hóa tập trung bao cấp trên phạm vi cả nước, vượt qua trì trệ 1976–1980 bằng các bước "xé rào" (1979–1982) và bài học khủng hoảng Giá – Lương – Tiền 1985 mở đường cho Đổi mới 1986.',
+        accent: 'slate',
+        sections: [
+          {
+            heading: 'I. Kế hoạch 5 năm lần II (1976–1980) & Bất cập của cơ chế tập trung bao cấp',
+            blocks: [
+              {
+                subtitle: '1. Đường lối Đại hội IV (12/1976) & Những khó khăn gay gắt',
+                points: [
+                  'Đại hội IV (12/1976) đề ra đường lối ưu tiên phát triển công nghiệp nặng một cách hợp lý trên cơ sở nông nghiệp và công nghiệp nhẹ, vận hành cơ chế kế hoạch hóa tập trung quan liêu, bao cấp trên cả nước.',
+                  'Cải tạo nóng vội: Miền Bắc hợp nhất HTX quy mô toàn xã (>1.000 ha) dẫn tới khoán "chui"; Nam Bộ tổ chức hợp tác hóa vội vã khiến cuối năm 1979 có hơn 4.000 tập đoàn sản xuất tan rã. Tháng 5/1978 đổi tiền thống nhất cả nước (1 đồng mới = 1 đồng cũ miền Bắc = 0,8 đồng tiền giải phóng miền Nam).',
+                  'Kết quả 1976–1980: Khôi phục thông tuyến 1.730 km đường sắt Bắc – Nam (cuối 1976), nhưng cả 15/15 chỉ tiêu kế hoạch đều không đạt, công nghiệp chỉ tăng 0,6%/năm và GDP năm 1980 giảm âm (-2,9%).'
+                ]
+              }
+            ]
+          },
+          {
+            heading: 'II. Các bước "xé rào", Đại hội V (1982) & Khủng hoảng Giá – Lương – Tiền (1985)',
+            blocks: [
+              {
+                subtitle: '1. Những đột phá cơ chế giai đoạn 1981 – 1985',
+                points: [
+                  'Từ thực tiễn "xé rào" ở cơ sở (khoán hộ ở Vĩnh Phú, Hải Phòng; mua lúa giá thỏa thuận và "bù giá vào lương" ở Long An), Trung ương ban hành Chỉ thị 100-CT/TW (13/1/1981 – Khoán 100) và Quyết định 25-CP (21/1/1981 – "Kế hoạch ba phần" cho xí nghiệp quốc doanh), cùng QĐ 26-CP và QĐ 146-HĐBT (1982).',
+                  'Đại hội V (3/1982) điều chỉnh chiến lược: "Coi nông nghiệp là mặt trận hàng đầu", đẩy mạnh hàng tiêu dùng và thừa nhận ở miền Nam còn 5 thành phần kinh tế.',
+                  'Nhờ đó, sản xuất 1981–1985 phục hồi rõ rệt: thu nhập quốc dân tăng bình quân 6,4%/năm, sản lượng lương thực tăng từ 13,35 triệu tấn/năm (1976–1980) lên 17,0 triệu tấn/năm (riêng 1985 đạt 18,2 triệu tấn).'
+                ],
+                table: {
+                  caption: 'Bảng 4.1: So sánh hai Kế hoạch 5 năm giai đoạn 1976 – 1985',
+                  headers: ['Chỉ tiêu kinh tế chủ yếu', 'Giai đoạn 1976 – 1980', 'Giai đoạn 1981 – 1985', 'Xu hướng & Đánh giá'],
+                  rows: [
+                    ['Tốc độ tăng thu nhập quốc dân', '0,4%/năm (GDP 1980: -2,9%)', '6,4%/năm', 'Phục hồi rõ nét nhờ Khoán 100 & QĐ 25-CP'],
+                    ['Sản lượng lương thực bình quân/năm', '13,35 triệu tấn', '17,0 triệu tấn (1985: 18,2 tr tấn)', 'Tăng 3,65 triệu tấn/năm'],
+                    ['Bội chi ngân sách nhà nước', '18,1% (năm 1980)', '36,6% (năm 1985)', 'Mất cân đối tài chính nghiêm trọng'],
+                    ['Chỉ số giá bán lẻ xã hội (1985)', 'Lạm phát âm ỉ dưới tem phiếu', 'Tăng 91,6% (lương thực tăng 188,3%)', 'Bùng nổ siêu lạm phát sau 9/1985']
+                  ]
+                }
+              },
+              {
+                subtitle: '2. Cuộc tổng điều chỉnh Giá – Lương – Tiền (9/1985) & Tất yếu Đổi mới',
+                points: [
+                  'Thực hiện Nghị quyết TW 8 khóa V (6/1985), tháng 9/1985 Nhà nước tiến hành xóa tem phiếu, điều chỉnh giá – lương và đổi tiền tỷ lệ 10:1 trong khi hàng hóa khan hiếm và chưa xóa bỏ tận gốc cơ chế bao cấp.',
+                  'Hệ quả: Siêu lạm phát bùng nổ (giá thị trường tự do quý IV/1985 tăng 18,1%/tháng, giá lương thực cả năm tăng 188,3%), nợ nước ngoài lên tới 8,5 tỷ rúp và 1,9 tỷ USD, khẳng định tính tất yếu phải Đổi mới toàn diện tại Đại hội VI (12/1986).'
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
     // ==================== 2. PRACTICE QUESTIONS (56 MCQ + 40 TRUE/FALSE = 96 QUESTIONS) ====================
     const MCQ_QUESTIONS = [
       // ==================== PERIOD 1: 1858 - 1945 (14 QUESTIONS) ====================
@@ -1851,17 +2133,73 @@
             }
 
             return `
-              <div class="bg-paper rounded-xl p-4 sm:p-5 border border-slate-200/90 space-y-3">
-                <h4 class="font-bold text-base text-slate-900 border-l-4 ${accentMap.border} pl-3">
-                  ${highlightText(blk.subtitle, contentSearchQuery)}
-                </h4>
-                <ul class="space-y-2.5">
-                  ${pointsList}
-                </ul>
-                ${tableHtml}
-              </div>
-            `;
-          }).join('');
+            <div class="bg-paper rounded-xl p-4 sm:p-5 border border-slate-200/90 space-y-3">
+              <h4 class="font-bold text-base text-slate-900 border-l-4 ${accentMap.border} pl-3">
+                ${highlightText(blk.subtitle, contentSearchQuery)}
+              </h4>
+              <ul class="space-y-2.5">
+                ${pointsList}
+              </ul>
+              ${tableHtml}
+            </div>
+          `;
+        }).join('');
+
+        if (!blocksHtml.trim()) return '';
+
+        return `
+          <div class="space-y-4">
+            <h3 class="font-serif font-bold text-lg text-slate-900 border-b border-slate-200 pb-2">
+              ${highlightText(sec.heading, contentSearchQuery)}
+            </h3>
+            <div class="space-y-4">
+              ${blocksHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (!sectionsHtml.trim()) return '';
+
+      return `
+        <article class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-200">
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-lg text-xs font-bold ${accentMap.badge}">
+                ${period.periodTag}
+              </span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+                ${highlightText(period.title, contentSearchQuery)}
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                ${highlightText(period.summary, contentSearchQuery)}
+              </p>
+            </div>
+            <button onclick="togglePeriodRead('${period.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5 ${isRead ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'}">
+              <span>${isRead ? '✓ Đã hoàn thành' : 'Đánh dấu đã học'}</span>
+            </button>
+          </div>
+          <div class="space-y-6">
+            ${sectionsHtml}
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    if (q) {
+      statusEl.classList.remove('hidden');
+      statusEl.textContent = `Tìm thấy ${matchCount} mục nội dung khớp với từ khóa "${contentSearchQuery}".`;
+    } else {
+      statusEl.classList.add('hidden');
+    }
+
+    container.innerHTML = htmlParts.trim() || `
+      <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-2">
+        <p class="font-serif font-bold text-slate-800">Không tìm thấy nội dung khớp với từ khóa "${contentSearchQuery}"</p>
+        <p class="text-xs text-slate-500">Thử tìm với từ khóa khác hoặc chọn "Tất cả 4 giai đoạn".</p>
+      </div>
+    `;
+  }
 
     // ==================== 7. PRACTICE TAB LOGIC (96 QUESTIONS: 56 MCQ + 40 TRUE/FALSE) ====================
     function shuffleArray(arr) {

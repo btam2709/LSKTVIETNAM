@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <title>Lịch Sử Kinh Tế Việt Nam (1858 – 1985) | Học Phần KHEH1105 (NEU)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lịch Sử Kinh Tế Thế Giới & Việt Nam | Học Phần KHEH1105 (NEU)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -95,10 +96,10 @@
             </div>
             <div>
               <span class="block font-serif font-bold text-base sm:text-lg tracking-tight text-amber-50 group-hover:text-amber-300 transition">
-                Lịch Sử Kinh Tế Việt Nam
+                Lịch Sử Kinh Tế • KHEH1105
               </span>
-              <span class="block text-xs text-slate-300 font-medium">
-                Giai đoạn 1858 – 1985 • Học phần KHEH1105 (NEU)
+              <span id="header-active-country-subtitle" class="block text-xs text-slate-300 font-medium">
+                Việt Nam (1858–1985) • Mỹ • Liên Xô • Nhật Bản • Trung Quốc
               </span>
             </div>
           </button>
@@ -108,7 +109,7 @@
         <nav class="grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2" aria-label="Điều hướng chính">
           <button id="nav-home" onclick="switchTab('home')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2 bg-crimson-700 text-white shadow">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            <span>Trang chủ</span>
+            <span>Tổng quan</span>
           </button>
           <button id="nav-content" onclick="switchTab('content')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2 text-slate-200 hover:bg-neu-800">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -116,13 +117,33 @@
           </button>
           <button id="nav-practice" onclick="switchTab('practice')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2 text-slate-200 hover:bg-neu-800">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-            <span>Luyện tập (96 câu)</span>
+            <span id="nav-practice-label">Luyện tập (96 câu)</span>
           </button>
           <button id="nav-flashcard" onclick="switchTab('flashcard')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition flex items-center justify-center gap-2 text-slate-200 hover:bg-neu-800">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-            <span>Flashcard (44)</span>
+            <span id="nav-flashcard-label">Flashcard (44)</span>
           </button>
         </nav>
+      </div>
+
+      <!-- COUNTRY / MODULE SELECTOR SUB-BAR (5 DISTINCT SUBJECT TABS) -->
+      <div class="pb-3 pt-1 border-t border-slate-700/80 flex items-center gap-2 overflow-x-auto no-scrollbar" aria-label="Chọn chuyên đề quốc gia">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300/90 shrink-0 mr-1">Chuyên đề:</span>
+        <button onclick="switchCountry('vn')" data-country="vn" class="country-tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition shrink-0 bg-amber-500 text-slate-950 shadow">
+          🇻🇳 Kinh tế Việt Nam (1858–1985)
+        </button>
+        <button onclick="switchCountry('us')" data-country="us" class="country-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 bg-neu-800 text-slate-200 hover:bg-slate-700 border border-slate-600/70">
+          🇺🇸 Kinh tế Mỹ (1492–nay)
+        </button>
+        <button onclick="switchCountry('ussr')" data-country="ussr" class="country-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 bg-neu-800 text-slate-200 hover:bg-slate-700 border border-slate-600/70">
+          🇷🇺 Kinh tế Liên Xô & Nga (1917–nay)
+        </button>
+        <button onclick="switchCountry('jp')" data-country="jp" class="country-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 bg-neu-800 text-slate-200 hover:bg-slate-700 border border-slate-600/70">
+          🇯🇵 Kinh tế Nhật Bản (Tokugawa–1945)
+        </button>
+        <button onclick="switchCountry('cn')" data-country="cn" class="country-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 bg-neu-800 text-slate-200 hover:bg-slate-700 border border-slate-600/70">
+          🇨🇳 Kinh tế Trung Quốc (Trước 1949–nay)
+        </button>
       </div>
     </div>
   </header>
@@ -132,28 +153,28 @@
 
     <!-- ==================== TAB 1: TRANG CHỦ (TỔNG QUAN) ==================== -->
     <section id="tab-home" class="space-y-8">
-      <!-- Academic Hero Banner -->
+      <!-- Academic Hero Banner (Dynamically updated per country) -->
       <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-neu-900 via-neu-800 to-crimson-900 text-white p-6 sm:p-10 shadow-xl border border-amber-500/30">
         <div class="relative z-10 max-w-4xl space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-semibold uppercase tracking-wider">
+          <div id="hero-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-semibold uppercase tracking-wider">
             Hệ thống hóa kiến thức & Ngân hàng đề ôn thi • ĐH Kinh tế Quốc dân (NEU)
           </div>
-          <h1 class="font-serif text-2xl sm:text-4xl font-black leading-tight text-amber-50">
+          <h1 id="hero-title" class="font-serif text-2xl sm:text-4xl font-black leading-tight text-amber-50">
             Lịch Sử Kinh Tế Việt Nam (1858 – 1985)
           </h1>
-          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
-            Hành trình chuyển mình lịch sử gần 130 năm của nền kinh tế Việt Nam: từ nền kinh tế <strong class="text-amber-300">thuộc địa nửa phong kiến</strong> bị khai thác, bóc lột nặng nề (1858–1945), bước sang nền kinh tế <strong class="text-amber-300">kháng chiến tự lực cánh sinh</strong> "vừa kháng chiến, vừa kiến quốc" (1945–1954), đến thời kỳ <strong class="text-amber-300">đất nước chia cắt hai miền</strong> với hậu phương miền Bắc xây dựng CNXH (1955–1975) và <strong class="text-amber-300">10 năm sau thống nhất</strong> vận hành cơ chế kế hoạch hóa tập trung bao cấp cùng những tìm tòi "xé rào" tiền Đổi mới 1986 (1976–1985).
+          <p id="hero-desc" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Hành trình chuyển mình lịch sử gần 130 năm của nền kinh tế Việt Nam...
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <button onclick="switchTab('content')" class="px-5 py-2.5 rounded-xl bg-bronze-600 hover:bg-amber-500 text-white font-semibold text-sm shadow-md transition flex items-center gap-2">
-              <span>Bắt đầu học bài ngay</span>
+              <span>Bắt đầu học chuyên đề</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
             </button>
-            <button onclick="switchTab('practice')" class="px-5 py-2.5 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white font-semibold text-sm border border-white/20 shadow transition">
-              Luyện kho 96 câu hỏi
+            <button id="hero-btn-practice" onclick="switchTab('practice')" class="px-5 py-2.5 rounded-xl bg-crimson-700 hover:bg-crimson-800 text-white font-semibold text-sm border border-white/20 shadow transition">
+              Luyện kho câu hỏi
             </button>
-            <button onclick="switchTab('flashcard')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">
-              Ôn tập 44 Flashcard
+            <button id="hero-btn-flashcard" onclick="switchTab('flashcard')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">
+              Ôn tập Flashcard
             </button>
           </div>
         </div>
@@ -162,15 +183,31 @@
         <div class="hidden lg:block absolute right-10 -top-12 w-48 h-48 rounded-full bg-red-600/20"></div>
       </div>
 
+      <!-- Quick Switch Cards Across All 5 Countries -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-neu-900">Kho Học Liệu 5 Nền Kinh Tế (Học phần KHEH1105)</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Chuyển đổi nhanh giữa 5 chuyên đề để xem bài giảng, bảng số liệu, làm bài tập và lật Flashcard tương ứng.</p>
+          </div>
+          <span id="global-bank-badge" class="px-3 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold self-start sm:self-auto">
+            Tổng kho: 184 Câu hỏi • 92 Flashcard
+          </span>
+        </div>
+        <div id="country-overview-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
       <!-- Study Progress Dashboard -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
-            <h2 class="font-serif text-xl font-bold text-neu-900">Bảng Điều Khiển Tiến Độ Học Tập</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Dữ liệu tiến độ ôn tập và danh sách câu làm sai được lưu tự động trên trình duyệt.</p>
+            <h2 id="dash-heading" class="font-serif text-xl font-bold text-neu-900">Bảng Điều Khiển Tiến Độ Học Tập</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Dữ liệu tiến độ ôn tập và danh sách câu làm sai được lưu tự động cho từng chuyên đề.</p>
           </div>
           <button onclick="openResetModal()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-medium text-crimson-700 bg-red-50 hover:bg-red-100 border border-red-200 transition">
-            Đặt lại tiến độ
+            Đặt lại toàn bộ tiến độ
           </button>
         </div>
 
@@ -178,7 +215,7 @@
           <!-- Stat 1 -->
           <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Chuyên đề đã đọc</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-800">Chương mục đã đọc</span>
               <span class="p-1.5 rounded-lg bg-amber-100 text-amber-800">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
               </span>
@@ -212,7 +249,7 @@
               </span>
             </div>
             <div class="text-2xl font-bold text-slate-900" id="dash-mcq-best">Chưa thi</div>
-            <p class="text-xs text-slate-500 mt-1" id="dash-mcq-sub">Kho 56 câu hỏi 4 lựa chọn</p>
+            <p class="text-xs text-slate-500 mt-1" id="dash-mcq-sub">Kho câu hỏi 4 lựa chọn</p>
           </div>
 
           <!-- Stat 4 -->
@@ -224,192 +261,30 @@
               </span>
             </div>
             <div class="text-2xl font-bold text-slate-900" id="dash-tf-best">Chưa thi</div>
-            <p class="text-xs text-slate-500 mt-1" id="dash-tf-sub">Kho 40 mệnh đề chuẩn đề ĐH</p>
+            <p class="text-xs text-slate-500 mt-1" id="dash-tf-sub">Kho mệnh đề chuẩn đề ĐH</p>
           </div>
         </div>
       </div>
 
-      <!-- Interactive Timeline -->
+      <!-- Interactive Timeline (Rendered dynamically per active country) -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
         <div class="mb-6">
-          <h2 class="font-serif text-xl font-bold text-neu-900">Dòng Thời Gian Tương Tác (4 Giai Đoạn Nghiên Cứu)</h2>
+          <h2 id="timeline-heading" class="font-serif text-xl font-bold text-neu-900">Dòng Thời Gian Tương Tác Các Giai Đoạn Nghiên Cứu</h2>
           <p class="text-xs sm:text-sm text-slate-500">Nhấp vào từng cột mốc để mở trực tiếp nội dung chi tiết và bảng số liệu tương ứng.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Milestone 1 -->
-          <button onclick="jumpToPeriod('p1')" class="group text-left p-5 rounded-xl border-2 border-slate-200 hover:border-crimson-700 bg-paper hover:bg-red-50/30 transition shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-crimson-700 text-white text-xs font-bold">1858 – 1945</span>
-                <span id="badge-read-p1" class="text-xs font-medium text-slate-400">Chuyên đề 1</span>
-              </div>
-              <h3 class="font-serif font-bold text-base text-slate-900 group-hover:text-crimson-700 transition mb-2">
-                Thời Kỳ Thực Dân Pháp Thống Trị
-              </h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Hai cuộc khai thác thuộc địa (1897–1918 & 1919–1939), độc quyền muối – rượu – thuốc phiện, Đông Kinh Nghĩa Thục và ách "Kinh tế chỉ huy" Nhật – Pháp (1939–1945).
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-crimson-700">
-              <span>Xem chi tiết chuyên đề</span>
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
-            </div>
-          </button>
-
-          <!-- Milestone 2 -->
-          <button onclick="jumpToPeriod('p2')" class="group text-left p-5 rounded-xl border-2 border-slate-200 hover:border-bronze-600 bg-paper hover:bg-amber-50/30 transition shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-bronze-600 text-white text-xs font-bold">1945 – 1954</span>
-                <span id="badge-read-p2" class="text-xs font-medium text-slate-400">Chuyên đề 2</span>
-              </div>
-              <h3 class="font-serif font-bold text-base text-slate-900 group-hover:text-bronze-700 transition mb-2">
-                Vừa Kháng Chiến Vừa Kiến Quốc
-              </h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Vượt thế "ngàn cân treo sợi tóc" (1945–1946), Tuần lễ Vàng, Giấy bạc Việt Nam, kinh tế kháng chiến vùng tự do, cải cách tiền tệ 1951 và Cải cách ruộng đất.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-bronze-700">
-              <span>Xem chi tiết chuyên đề</span>
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
-            </div>
-          </button>
-
-          <!-- Milestone 3 -->
-          <button onclick="jumpToPeriod('p3')" class="group text-left p-5 rounded-xl border-2 border-slate-200 hover:border-neu-800 bg-paper hover:bg-blue-50/30 transition shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-neu-800 text-white text-xs font-bold">1955 – 1975</span>
-                <span id="badge-read-p3" class="text-xs font-medium text-slate-400">Chuyên đề 3</span>
-              </div>
-              <h3 class="font-serif font-bold text-base text-slate-900 group-hover:text-neu-800 transition mb-2">
-                Đất Nước Chia Cắt Hai Miền
-              </h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Miền Bắc qua 4 chặng đường xây dựng CNXH và làm hậu phương lớn; miền Nam chia cắt giữa vùng Sài Gòn phụ thuộc viện trợ Mỹ và vùng giải phóng tự chủ.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-neu-800">
-              <span>Xem chi tiết chuyên đề</span>
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
-            </div>
-          </button>
-
-          <!-- Milestone 4 -->
-          <button onclick="jumpToPeriod('p4')" class="group text-left p-5 rounded-xl border-2 border-slate-200 hover:border-neu-900 bg-paper hover:bg-slate-100/60 transition shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="px-2.5 py-1 rounded-md bg-neu-900 text-white text-xs font-bold">1976 – 1985</span>
-                <span id="badge-read-p4" class="text-xs font-medium text-slate-400">Chuyên đề 4</span>
-              </div>
-              <h3 class="font-serif font-bold text-base text-slate-900 group-hover:text-neu-900 transition mb-2">
-                10 Năm Sau Thống Nhất & Tiền Đổi Mới
-              </h3>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Cơ chế kế hoạch hóa tập trung bao cấp, các bước "xé rào" (Khoán 100, QĐ 25/CP, bù giá vào lương), khủng hoảng Giá – Lương – Tiền 1985 mở đường cho Đổi mới 1986.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-neu-900">
-              <span>Xem chi tiết chuyên đề</span>
-              <span class="group-hover:translate-x-1 transition-transform">→</span>
-            </div>
-          </button>
+        <div id="timeline-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Rendered dynamically -->
         </div>
       </div>
 
-      <!-- Comprehensive 4-Period Comparison Table -->
+      <!-- Comprehensive Period Comparison Table (Rendered dynamically per active country) -->
       <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-        <h2 class="font-serif text-xl font-bold text-neu-900 mb-2">Bảng So Sánh Tổng Quan 4 Thời Kỳ Lịch Sử Kinh Tế (1858 – 1985)</h2>
+        <h2 id="comparison-heading" class="font-serif text-xl font-bold text-neu-900 mb-2">Bảng So Sánh Tổng Quan Các Thời Kỳ Lịch Sử Kinh Tế</h2>
         <p class="text-xs sm:text-sm text-slate-500 mb-5">Tổng hợp hệ thống hóa giúp ghi nhớ nhanh trọng tâm ôn tập giữa các giai đoạn.</p>
 
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-neu-900 text-amber-50">
-                <th class="p-3.5 font-semibold border-r border-slate-700 min-w-[130px]">Giai đoạn</th>
-                <th class="p-3.5 font-semibold border-r border-slate-700 min-w-[180px]">Bối cảnh lịch sử</th>
-                <th class="p-3.5 font-semibold border-r border-slate-700 min-w-[230px]">Đặc điểm & Chính sách cốt lõi</th>
-                <th class="p-3.5 font-semibold border-r border-slate-700 min-w-[190px]">Thành tựu / Kết quả</th>
-                <th class="p-3.5 font-semibold min-w-[210px]">Hạn chế & Bài học kinh nghiệm</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              <tr class="hover:bg-amber-50/40 transition">
-                <td class="p-3.5 font-bold text-crimson-800 bg-red-50/40 border-r border-slate-200 align-top">
-                  1858 – 1945<br/>
-                  <span class="text-xs font-normal text-slate-600">(Thực dân Pháp thống trị)</span>
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Pháp xâm lược (1858), Hiệp ước Patenôtre (1884), lập Liên bang Đông Dương (1889); từ 1940 Nhật vào tạo cảnh "một cổ hai ách".
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Kinh tế thuộc địa nửa phong kiến; hai cuộc khai thác thuộc địa (1897–1918 & 1919–1939); cướp ruộng lập đồn điền; "Đồng hóa thuế quan"; "Liên hợp tiền tệ"; độc quyền muối – rượu – thuốc phiện; "Kinh tế chỉ huy" (1939–1945).
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Hình thành cơ sở hạ tầng giao thông (2.600 km đường sắt Bắc–Nam, cầu Long Biên), công nghiệp khai khoáng, đồn điền và các giai cấp mới; khởi sắc tư tưởng thực nghiệp Đông Kinh Nghĩa Thục.
-                </td>
-                <td class="p-3.5 align-top">
-                  Kinh tế què quặt, lệ thuộc; siêu lạm phát (tiền phát hành tăng 16 lần), nạn đói 1945 (>2 triệu người chết), 90% mù chữ. <em>Bài học:</em> Độc lập dân tộc là tiền đề tiên quyết để phát triển kinh tế.
-                </td>
-              </tr>
-              <tr class="hover:bg-amber-50/40 transition">
-                <td class="p-3.5 font-bold text-bronze-700 bg-amber-50/40 border-r border-slate-200 align-top">
-                  1945 – 1954<br/>
-                  <span class="text-xs font-normal text-slate-600">(Kháng chiến chống Pháp)</span>
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Tình thế "ngàn cân treo sợi tóc" sau 2/9/1945; Toàn quốc kháng chiến (19/12/1946); đất nước chia thành vùng tự do và vùng tạm chiếm.
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Diệt giặc đói, giặc dốt; Tuần lễ Vàng, phát hành Giấy bạc Việt Nam (1946); "Vườn không nhà trống"; Đại hội II (1951): Thuế nông nghiệp lũy tiến (6–45%), lập Ngân hàng Quốc gia (đổi tiền 10:1), Mậu dịch quốc doanh, Luật Cải cách ruộng đất (4/12/1953).
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Đẩy lùi nạn đói, xóa mù chữ 10,5 triệu người, công nghiệp quốc phòng tăng 35 lần, ngân sách 1953–1954 đạt thu vượt chi, đảm bảo hậu cần cho chiến thắng Điện Biên Phủ.
-                </td>
-                <td class="p-3.5 align-top">
-                  1947–1950 tài chính phân tán, tiền mất giá; sai lầm trong Cải cách ruộng đất. <em>Bài học:</em> Kết hợp chặt chẽ kháng chiến với kiến quốc, phát huy nội lực toàn dân.
-                </td>
-              </tr>
-              <tr class="hover:bg-amber-50/40 transition">
-                <td class="p-3.5 font-bold text-neu-800 bg-blue-50/40 border-r border-slate-200 align-top">
-                  1955 – 1975<br/>
-                  <span class="text-xs font-normal text-slate-600">(Đất nước chia cắt hai miền)</span>
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Hiệp định Giơnevơ (1954) chia cắt hai miền: miền Bắc quá độ lên CNXH và chống chiến tranh phá hoại của Mỹ; miền Nam kháng chiến chống Mỹ.
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Khôi phục & Cải cách ruộng đất (1955–1957); Cải tạo XHCN & hợp tác hóa (1958–1960, đổi tiền 1.000:1); Kế hoạch 5 năm lần I ưu tiên công nghiệp nặng (1961–1965); Chuyển hướng thời chiến & chi viện miền Nam (1965–1975).
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Xác lập chế độ công hữu, sản lượng công nghiệp miền Bắc gấp 16,2 lần (1975 vs 1955), chi viện 529,27 triệu USD cho miền Nam; vùng giải phóng miền Nam chia gần 2 triệu ha ruộng.
-                </td>
-                <td class="p-3.5 align-top">
-                  Hợp tác hóa nóng vội, cơ cấu đầu tư thiên lệch công nghiệp nặng (78% vốn CN), cơ chế bao cấp làm giảm tính năng động. <em>Bài học:</em> Gắn quan hệ sản xuất với trình độ lực lượng sản xuất.
-                </td>
-              </tr>
-              <tr class="hover:bg-amber-50/40 transition">
-                <td class="p-3.5 font-bold text-neu-900 bg-slate-100/70 border-r border-slate-200 align-top">
-                  1976 – 1985<br/>
-                  <span class="text-xs font-normal text-slate-600">(10 năm sau thống nhất)</span>
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Đất nước thống nhất, chịu hậu quả nặng nề của 30 năm chiến tranh, bao vây cấm vận của Mỹ và chiến tranh bảo vệ biên giới Tây Nam, phía Bắc.
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Đại hội IV (1976) ưu tiên công nghiệp nặng & kế hoạch hóa tập trung bao cấp; các bước "xé rào" (Khoán 100, QĐ 25/CP, QĐ 26/CP, bù giá vào lương); Đại hội V (1982) coi nông nghiệp là mặt trận hàng đầu; Tổng điều chỉnh Giá – Lương – Tiền (9/1985).
-                </td>
-                <td class="p-3.5 border-r border-slate-200 align-top">
-                  Khôi phục thống nhất hạ tầng Bắc–Nam, xây dựng nhiều công trình lớn (Thủy điện Hòa Bình, Dầu khí Vũng Tàu...); 1981–1985 phục hồi sản xuất (lương thực đạt 18,2 triệu tấn năm 1985).
-                </td>
-                <td class="p-3.5 align-top">
-                  1976–1980 trì trệ (GDP 1980 giảm 2,9%); 1985 bội chi 36,6%, nợ nước ngoài 8,5 tỷ rúp & 1,9 tỷ USD, siêu lạm phát (giá lương thực tăng 188,3%). <em>Bài học:</em> Tất yếu phải xóa bỏ cơ chế bao cấp, Đổi mới toàn diện (1986).
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <div id="comparison-table-wrapper" class="overflow-x-auto rounded-xl border border-slate-200">
+          <!-- Rendered dynamically -->
         </div>
       </div>
     </section>
@@ -419,24 +294,8 @@
       <!-- Sticky Sub-header: Filter + Search + Mark as Read -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <!-- Period Pills -->
-          <div class="flex flex-wrap gap-2" id="content-period-tabs">
-            <button onclick="filterContentPeriod('all')" data-period="all" class="period-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white transition">
-              Tất cả 4 giai đoạn
-            </button>
-            <button onclick="filterContentPeriod('p1')" data-period="p1" class="period-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-              1. Thời Pháp thuộc (1858–1945)
-            </button>
-            <button onclick="filterContentPeriod('p2')" data-period="p2" class="period-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-              2. Kháng chiến (1945–1954)
-            </button>
-            <button onclick="filterContentPeriod('p3')" data-period="p3" class="period-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-              3. Chia cắt 2 miền (1955–1975)
-            </button>
-            <button onclick="filterContentPeriod('p4')" data-period="p4" class="period-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-              4. Tiền Đổi mới (1976–1985)
-            </button>
-          </div>
+          <!-- Period Pills (Dynamically rendered per country) -->
+          <div class="flex flex-wrap gap-2" id="content-period-tabs"></div>
 
           <!-- Keyword Search -->
           <div class="relative w-full lg:w-72 shrink-0">
@@ -444,7 +303,7 @@
               type="text"
               id="content-search-input"
               oninput="handleContentSearch(this.value)"
-              placeholder="Tìm từ khóa (vd: Khoán 100, Tuần lễ vàng)..."
+              placeholder="Tìm từ khóa trong chuyên đề..."
               class="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-amber-600 bg-paper"
             />
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -466,17 +325,17 @@
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Hệ Thống Luyện Tập & Kiểm Tra Kiến Thức</h2>
-            <p class="text-xs sm:text-sm text-slate-500">Bám sát số liệu, sự kiện, chính sách và bảng biểu trong 4 chuyên đề KHEH1105.</p>
+            <h2 id="practice-header-title" class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Hệ Thống Luyện Tập & Kiểm Tra Kiến Thức</h2>
+            <p id="practice-header-sub" class="text-xs sm:text-sm text-slate-500">Bám sát số liệu, sự kiện, chính sách và bảng biểu trong chuyên đề KHEH1105.</p>
           </div>
 
           <!-- Mode Tabs -->
           <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 self-start">
             <button id="mode-mcq-btn" onclick="switchPracticeMode('mcq')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-crimson-700 text-white shadow transition">
-              Trắc nghiệm 4 lựa chọn (56 câu)
+              Trắc nghiệm 4 lựa chọn
             </button>
             <button id="mode-tf-btn" onclick="switchPracticeMode('tf')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 transition">
-              Bài tập Đúng / Sai (40 mệnh đề)
+              Bài tập Đúng / Sai
             </button>
           </div>
         </div>
@@ -484,13 +343,8 @@
         <!-- Period Filter Bar & Quiz Exam Mode -->
         <div class="pt-3 border-t border-slate-100 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-semibold text-slate-500 uppercase mr-1">Giai đoạn:</span>
-              <button onclick="setPracticePeriod('all')" data-pfilter="all" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-neu-900 text-white transition">Tất cả (96)</button>
-              <button onclick="setPracticePeriod('p1')" data-pfilter="p1" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1858–1945 (24)</button>
-              <button onclick="setPracticePeriod('p2')" data-pfilter="p2" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1945–1954 (24)</button>
-              <button onclick="setPracticePeriod('p3')" data-pfilter="p3" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1955–1975 (24)</button>
-              <button onclick="setPracticePeriod('p4')" data-pfilter="p4" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1976–1985 (24)</button>
+            <div id="practice-period-filters" class="flex flex-wrap items-center gap-2">
+              <!-- Rendered dynamically per country -->
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -508,8 +362,8 @@
           <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
             <span class="text-xs font-semibold text-slate-500 uppercase mr-1">Chế độ làm bài:</span>
             <button onclick="setPracticeScope('all')" data-pscope="all" class="pscope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-bronze-600 text-white transition">Toàn bộ câu hỏi</button>
+            <button onclick="setPracticeScope('rand10')" data-pscope="rand10" class="pscope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Đề ngẫu nhiên 10 câu</button>
             <button onclick="setPracticeScope('rand15')" data-pscope="rand15" class="pscope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Đề ngẫu nhiên 15 câu</button>
-            <button onclick="setPracticeScope('rand30')" data-pscope="rand30" class="pscope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Đề ngẫu nhiên 30 câu</button>
             <button id="btn-scope-wrong" onclick="setPracticeScope('wrong')" data-pscope="wrong" class="pscope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 text-crimson-800 hover:bg-red-100 border border-red-200 transition">
               Chỉ làm lại câu sai (<span id="saved-wrong-count">0</span>)
             </button>
@@ -545,7 +399,7 @@
       <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-neu-900">Thẻ Ghi Nhớ Thông Minh (44 Flashcard 3D)</h2>
+            <h2 id="fc-header-title" class="font-serif text-xl sm:text-2xl font-bold text-neu-900">Thẻ Ghi Nhớ Thông Minh (Flashcard 3D)</h2>
             <p class="text-xs sm:text-sm text-slate-500">Nhấp vào thẻ hoặc nhấn phím <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-xs font-mono">Space</kbd> để lật mặt • Dùng phím <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-xs font-mono">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-xs font-mono">→</kbd> để chuyển thẻ.</p>
           </div>
           <div class="flex items-center gap-2 self-start md:self-auto">
@@ -557,14 +411,8 @@
         </div>
 
         <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <!-- Period filter -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="setFlashcardPeriod('all')" data-fcfilter="all" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-neu-900 text-white transition">Tất cả (44)</button>
-            <button onclick="setFlashcardPeriod('p1')" data-fcfilter="p1" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1858–1945 (11)</button>
-            <button onclick="setFlashcardPeriod('p2')" data-fcfilter="p2" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1945–1954 (11)</button>
-            <button onclick="setFlashcardPeriod('p3')" data-fcfilter="p3" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1955–1975 (11)</button>
-            <button onclick="setFlashcardPeriod('p4')" data-fcfilter="p4" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">1976–1985 (11)</button>
-          </div>
+          <!-- Period filter (Dynamically rendered per country) -->
+          <div id="fc-period-filters" class="flex flex-wrap items-center gap-1.5"></div>
 
           <!-- Toggle Unmastered Only -->
           <label class="inline-flex items-center gap-2 cursor-pointer select-none">
@@ -671,7 +519,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <h3 class="font-serif text-lg font-bold text-slate-900">Xác nhận đặt lại tiến độ học tập?</h3>
       <p class="text-sm text-slate-600 leading-relaxed">
-        Thao tác này sẽ xóa toàn bộ trạng thái chuyên đề đã học, danh sách thẻ Flashcard đã thuộc, điểm cao nhất và danh sách câu làm sai đã lưu.
+        Thao tác này sẽ xóa toàn bộ trạng thái chương mục đã học, danh sách thẻ Flashcard đã thuộc, điểm cao nhất và danh sách câu làm sai đã lưu trên tất cả 5 chuyên đề.
       </p>
       <div class="flex justify-end gap-2.5 pt-2">
         <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
@@ -688,16 +536,16 @@
   <footer class="bg-neu-900 text-slate-300 border-t border-slate-800 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <div>
-        <span class="font-serif font-bold text-amber-200">Lịch Sử Kinh Tế Việt Nam (1858 – 1985)</span> • Tài liệu ôn tập học phần KHEH1105 (NEU)
+        <span class="font-serif font-bold text-amber-200">Lịch Sử Kinh Tế • Học phần KHEH1105 (NEU)</span> • Việt Nam • Mỹ • Liên Xô • Nhật Bản • Trung Quốc
       </div>
-      <div class="text-slate-400">
-        4 Chuyên đề • 96 Câu hỏi luyện tập • 44 Thẻ ghi nhớ 3D
+      <div id="footer-stats" class="text-slate-400">
+        5 Chuyên đề quốc gia • 184 Câu hỏi luyện tập • 92 Thẻ ghi nhớ 3D
       </div>
     </div>
   </footer>
 
   <script>
-    // ==================== 1. KNOWLEDGE DATA (4 PERIODS) ====================
+    // ==================== 1. VIỆT NAM KNOWLEDGE DATA (4 PERIODS) ====================
     const KNOWLEDGE_DATA = [
       {
         id: 'p1',
@@ -1879,15 +1727,1235 @@
       { id: 'fc44', period: 'p4', periodLabel: '1976 – 1985', cat: 'Khủng hoảng 1985', front: 'Cuộc tổng điều chỉnh Giá – Lương – Tiền (9/1985)', back: 'Thực hiện NQ TW 8 khóa V (6/1985): xóa tem phiếu, đổi tiền 10:1 khi thiếu hàng hóa, khiến lạm phát bùng nổ (giá tự do quý IV/1985 tăng 18,1%/tháng; lương thực cả năm tăng 188,3%).', note: 'Tạo tiền đề trực tiếp dẫn tới công cuộc Đổi mới toàn diện tại Đại hội VI (12/1986).' }
     ];
 
+    // ==================== 3B. DỮ LIỆU 4 NỀN KINH TẾ THẾ GIỚI (MỸ, LIÊN XÔ, NHẬT BẢN, TRUNG QUỐC) ====================
+    const WORLD_COUNTRIES_DATA = {
+      vn: {
+        id: 'vn',
+        flag: '🇻🇳',
+        shortName: 'Việt Nam',
+        title: 'Lịch Sử Kinh Tế Việt Nam (1858 – 1985)',
+        subtitle: 'Kinh tế Việt Nam (1858–1985) • Học phần KHEH1105 (NEU)',
+        badge: 'Chuyên đề 1 • Lịch Sử Kinh Tế Việt Nam (NEU)',
+        heroDesc: 'Hành trình chuyển mình lịch sử gần 130 năm của nền kinh tế Việt Nam: từ nền kinh tế thuộc địa nửa phong kiến (1858–1945), bước sang nền kinh tế kháng chiến tự lực cánh sinh "vừa kháng chiến, vừa kiến quốc" (1945–1954), đến thời kỳ đất nước chia cắt hai miền (1955–1975) và 10 năm sau thống nhất với những tìm tòi "xé rào" tiền Đổi mới 1986 (1976–1985).',
+        knowledge: KNOWLEDGE_DATA,
+        mcq: MCQ_QUESTIONS,
+        tf: TF_QUESTIONS,
+        flashcards: FLASHCARDS_DATA,
+        timeline: [
+          { id: 'p1', tag: '1858 – 1945', label: 'Chương 1', title: 'Thời Kỳ Thực Dân Pháp Thống Trị', desc: 'Hai cuộc khai thác thuộc địa (1897–1918 & 1919–1939), độc quyền muối – rượu – thuốc phiện, Đông Kinh Nghĩa Thục và "Kinh tế chỉ huy" Nhật – Pháp.' },
+          { id: 'p2', tag: '1945 – 1954', label: 'Chương 2', title: 'Vừa Kháng Chiến Vừa Kiến Quốc', desc: 'Vượt thế "ngàn cân treo sợi tóc" (1945–1946), Tuần lễ Vàng, Giấy bạc Việt Nam, cải cách tiền tệ 1951 và Luật Cải cách ruộng đất 1953.' },
+          { id: 'p3', tag: '1955 – 1975', label: 'Chương 3', title: 'Đất Nước Chia Cắt Hai Miền', desc: 'Miền Bắc qua 4 chặng đường xây dựng CNXH và làm hậu phương lớn; miền Nam chia cắt giữa vùng Sài Gòn phụ thuộc viện trợ Mỹ và vùng giải phóng tự chủ.' },
+          { id: 'p4', tag: '1976 – 1985', label: 'Chương 4', title: '10 Năm Sau Thống Nhất & Tiền Đổi Mới', desc: 'Cơ chế kế hoạch hóa tập trung bao cấp, các bước "xé rào" (Khoán 100, QĐ 25/CP, bù giá vào lương) và khủng hoảng Giá – Lương – Tiền 1985.' }
+        ],
+        comparisonHeaders: ['Giai đoạn', 'Bối cảnh lịch sử', 'Đặc điểm & Chính sách cốt lõi', 'Thành tựu / Kết quả', 'Hạn chế & Bài học kinh nghiệm'],
+        comparisonRows: [
+          ['1858 – 1945 (Thực dân Pháp thống trị)', 'Pháp xâm lược (1858), Hiệp ước Patenôtre (1884), lập Liên bang Đông Dương (1889); từ 1940 Nhật vào tạo cảnh "một cổ hai ách".', 'Kinh tế thuộc địa nửa phong kiến; hai cuộc khai thác thuộc địa; cướp ruộng lập đồn điền; "Đồng hóa thuế quan"; độc quyền muối – rượu – thuốc phiện; "Kinh tế chỉ huy".', 'Hình thành hạ tầng giao thông (2.600 km đường sắt Bắc–Nam, cầu Long Biên), công nghiệp khai khoáng, đồn điền và tư tưởng thực nghiệp Đông Kinh Nghĩa Thục.', 'Kinh tế què quặt, lệ thuộc; siêu lạm phát (tiền in tăng 16 lần), nạn đói 1945 (>2 triệu người chết). Bài học: Độc lập dân tộc là tiền đề tiên quyết.'],
+          ['1945 – 1954 (Kháng chiến chống Pháp)', 'Tình thế "ngàn cân treo sợi tóc" sau 2/9/1945; Toàn quốc kháng chiến (19/12/1946); đất nước chia thành vùng tự do và vùng tạm chiếm.', 'Diệt giặc đói, giặc dốt; Tuần lễ Vàng, Giấy bạc Việt Nam (1946); Thuế nông nghiệp lũy tiến (6–45%), lập Ngân hàng Quốc gia & Mậu dịch quốc doanh (1951), Luật CCRĐ (1953).', 'Đẩy lùi nạn đói, công nghiệp quốc phòng tăng 35 lần, ngân sách 1953–1954 đạt thu vượt chi, đảm bảo hậu cần cho chiến thắng Điện Biên Phủ.', '1947–1950 tài chính phân tán, tiền mất giá; sai lầm trong CCRĐ. Bài học: Kết hợp chặt chẽ kháng chiến với kiến quốc, phát huy nội lực toàn dân.'],
+          ['1955 – 1975 (Đất nước chia cắt hai miền)', 'Hiệp định Giơnevơ (1954) chia cắt hai miền: miền Bắc quá độ lên CNXH và chống chiến tranh phá hoại; miền Nam kháng chiến chống Mỹ.', 'Khôi phục & CCRĐ (1955–1957); Cải tạo XHCN & hợp tác hóa (1958–1960, đổi tiền 1.000:1); KH 5 năm lần I ưu tiên CN nặng (1961–1965); Kinh tế thời chiến (1965–1975).', 'Sản lượng công nghiệp miền Bắc gấp 16,2 lần (1975 vs 1955), chi viện 529,27 triệu USD cho miền Nam; vùng giải phóng chia gần 2 triệu ha ruộng.', 'Hợp tác hóa nóng vội, đầu tư thiên lệch CN nặng (78% vốn CN), cơ chế bao cấp. Bài học: Gắn quan hệ sản xuất với trình độ lực lượng sản xuất.'],
+          ['1976 – 1985 (10 năm sau thống nhất)', 'Đất nước thống nhất, chịu hậu quả nặng nề của 30 năm chiến tranh, bao vây cấm vận và chiến tranh bảo vệ biên giới.', 'Đại hội IV (1976) ưu tiên CN nặng & kế hoạch hóa bao cấp; "xé rào" (Khoán 100, QĐ 25/CP, bù giá vào lương); Đại hội V (1982) coi nông nghiệp là mặt trận hàng đầu; Giá – Lương – Tiền (9/1985).', 'Khôi phục thống nhất hạ tầng Bắc–Nam, xây dựng công trình lớn (Thủy điện Hòa Bình...); 1981–1985 lương thực đạt 18,2 triệu tấn (1985).', '1976–1980 trì trệ (GDP 1980 giảm 2,9%); 1985 bội chi 36,6%, nợ 8,5 tỷ rúp & 1,9 tỷ USD, siêu lạm phát. Bài học: Tất yếu Đổi mới toàn diện (1986).']
+        ]
+      },
+
+      // ==================== 2. KINH TẾ MỸ ====================
+      us: {
+        id: 'us',
+        flag: '🇺🇸',
+        shortName: 'Hoa Kỳ (Mỹ)',
+        title: 'Lịch Sử Kinh Tế Hoa Kỳ (1492 – Nay)',
+        subtitle: 'Kinh tế Mỹ (1492–nay) • Từ 13 Thuộc Địa Đến Siêu Cường Số 1 Thế Giới',
+        badge: 'Chuyên đề 2 • Lịch Sử Kinh Tế Hoa Kỳ (KHEH1105)',
+        heroDesc: 'Hành trình phát triển đặc thù của nền kinh tế lớn nhất thế giới: từ 13 thuộc địa của Anh ở Bắc Mỹ (1607–1775), bành trướng lãnh thổ và Cách mạng công nghiệp (1776–1865), bùng nổ chủ nghĩa tư bản độc quyền với các Tờ-rót (1865–1914), vượt qua Đại suy thoái 1929–1933 bằng "Đường lối kinh tế mới" (New Deal) đến dẫn dắt kinh tế tri thức, AI và thương mại toàn cầu.',
+        knowledge: [
+          {
+            id: 'us1',
+            periodTag: 'Giai đoạn 1492 – 1775',
+            title: 'Chương 1: Kinh tế - xã hội Bắc Mỹ thời kỳ thuộc địa đến Cách mạng giành độc lập (1492 – 1775)',
+            summary: 'Quá trình thực dân Anh thiết lập 13 thuộc địa tại Bắc Mỹ (từ Jamestown 1607), sự phân hóa kinh tế 3 vùng và cuộc Cách mạng Mỹ (1775–1783) giải phóng nền kinh tế tư bản khỏi sự kìm hãm của chính quốc.',
+            accent: 'blue',
+            sections: [
+              {
+                heading: 'I. Quá trình thuộc địa hóa & Đặc điểm 3 vùng thuộc địa của Anh',
+                blocks: [
+                  {
+                    subtitle: '1. Hình thành 13 thuộc địa & Chính sách của thực dân Anh',
+                    points: [
+                      'Sau phát kiến của Columbus (1492), các nước châu Âu tiến hành "khẩn thực" Bắc Mỹ. Năm 1607, Anh lập khu định cư đầu tiên Jamestown (Virginia) và đến năm 1705 hình thành 13 thuộc địa.',
+                      'Chính sách kinh tế của Anh: Áp đặt các Đạo luật Hàng hải (Navigation Acts) độc quyền vận tải biển, hạn chế thuộc địa phát triển công nghiệp chế tạo cạnh tranh với chính quốc và đánh thuế nặng.'
+                    ],
+                    table: {
+                      caption: 'Bảng US.1: Đặc điểm kinh tế 3 vùng thuộc địa Anh ở Bắc Mỹ trước 1776',
+                      headers: ['Vùng thuộc địa', 'Điều kiện tự nhiên & Ngành chủ đạo', 'Đặc trưng quan hệ kinh tế - xã hội'],
+                      rows: [
+                        ['Miền Bắc (New England)', 'Đất đai kém màu mỡ hơn nhưng giàu lâm sản, ngư trường; công nghiệp đóng tàu, dệt, thương mại hàng hải phát triển mạnh.', 'Hình thành sớm tầng lớp tư sản công thương và lao động làm thuê tự do.'],
+                        ['Miền Trung', 'Đất đai khá màu mỡ, trồng lúa mì và chăn nuôi; thủ công nghiệp phát triển, là trung tâm đóng tàu và giao thương quan trọng.', 'Kinh tế hỗn hợp nông - công - thương nghiệp năng động.'],
+                        ['Miền Nam', 'Đất đai phì nhiêu, khí hậu ấm áp; phát triển đại đồn điền trồng thuốc lá, bông, chàm; công thương nghiệp rất yếu.', 'Duy trì chế độ bóc lột nô lệ da đen quy mô lớn và gắn chặt với thị trường Anh.']
+                      ]
+                    }
+                  },
+                  {
+                    subtitle: '2. Cách mạng giành độc lập (1775 – 1783)',
+                    points: [
+                      'Mâu thuẫn về thuế khóa, hạn chế thương mại và cấm mở rộng đất về phía Tây dẫn tới Chiến tranh giành độc lập (1775–1783). Ngày 4/7/1776 thông qua Tuyên ngôn Độc lập lập Hợp chủng quốc Hoa Kỳ; Hiệp ước Paris (3/9/1783) buộc Anh công nhận độc lập.',
+                      'Ý nghĩa: Thủ tiêu tàn dư phong kiến (Đạo luật Quebec 1774, danh vị quý tộc, chế độ lĩnh canh nộp tô), thống nhất thuế quan – tiền tệ và giải phóng con đường phát triển tư bản chủ nghĩa.'
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'us2',
+            periodTag: 'Giai đoạn 1776 – 1865',
+            title: 'Chương 2: Kinh tế Mỹ thời kỳ CNTB trước độc quyền & Nội chiến (1776 – 1865)',
+            summary: 'Bành trướng lãnh thổ gấp hơn 3,4 lần, tiến hành Cách mạng công nghiệp thần tốc và cuộc Nội chiến 1861–1865 thủ tiêu chế độ nô lệ, thống nhất thị trường nội địa.',
+            accent: 'amber',
+            sections: [
+              {
+                heading: 'I. Bành trướng lãnh thổ & Tiến trình Cách mạng công nghiệp Mỹ',
+                blocks: [
+                  {
+                    subtitle: '1. Mở rộng lãnh thổ & Các cột mốc Cách mạng công nghiệp',
+                    points: [
+                      'Bành trướng lãnh thổ: Mua Louisiana của Pháp (1803, tăng gấp đôi diện tích), giành Florida từ Tây Ban Nha (1819), sáp nhập Texas (1845), Hiệp ước Oregon với Anh (1846) và chiến tranh với Mexico (1846–1848) giành California (cơn sốt vàng 1849), đưa diện tích Mỹ lên ~8 triệu km² (48 bang vào năm 1850).',
+                      'Cách mạng công nghiệp: Mở đầu năm 1789–1790 khi Samuel Slater tái tạo máy kéo sợi nước tại Rhode Island; năm 1793 Eli Whitney phát minh máy tách hạt bông giúp bông chiếm 57% kim ngạch xuất khẩu Mỹ (1860).',
+                      'Giai đoạn 1815–1860: Vải bông tăng 16%/năm (áp thuế bảo hộ 1816); chuyển sang luyện sắt bằng than quặng; đường sắt bùng nổ từ 4.535 km (1840) lên 49.000 km (1860, tự sản xuất 100% đầu máy từ 1837); Samuel Morse phát minh điện tín (1837) phủ 80.500 km dây.',
+                      'Chuyển dịch cơ cấu: Mỹ vươn lên đứng thứ 4 thế giới giữa thế kỷ XIX; lao động nông nghiệp giảm từ 84% (1810) xuống 55% (1850), lao động công nghiệp tăng từ 3% lên 15%.'
+                    ]
+                  },
+                  {
+                    subtitle: '2. Cuộc Nội chiến Mỹ (1861 – 1865)',
+                    points: [
+                      'Nguyên nhân: Mâu thuẫn gay gắt giữa kinh tế trang trại – công nghiệp tư bản ở miền Bắc (cần thị trường thống nhất, lao động tự do, thuế bảo hộ) với kinh tế đồn điền nô lệ miền Nam (muốn "mậu dịch tự do" với Anh).',
+                      'Kết quả (4/1861 – 4/1865): Thiệt hại 4,8 tỷ USD, 600.000 người chết, nhưng miền Bắc thắng lợi, giải phóng 4 triệu nô lệ da đen, áp đặt chính sách bảo hộ mậu dịch toàn quốc và mở đường cho CNTB độc quyền bùng nổ.'
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'us3',
+            periodTag: 'Giai đoạn 1865 – 1945',
+            title: 'Chương 3: Bùng nổ CNTB độc quyền, Đại suy thoái 1929–1933 & Thế chiến II (1865 – 1945)',
+            summary: 'Mỹ vươn lên số 1 thế giới về công nghiệp (1913), trở thành chủ nợ lớn nhất sau Thế chiến I, vượt qua Đại suy thoái bằng New Deal và chiếm ưu thế tuyệt đối sau Thế chiến II.',
+            accent: 'red',
+            sections: [
+              {
+                heading: 'I. Thời kỳ bùng nổ kinh tế (1865–1914) & Đại suy thoái (1929–1933)',
+                blocks: [
+                  {
+                    subtitle: '1. Bước nhảy vọt 1865 – 1914 & Hình thành các Tờ-rót (Trust)',
+                    points: [
+                      'Động lực: Đường sắt tăng 5,5 lần từ 85.000 km (1870) lên 465.000 km (1914), giảm cước vận tải >70%; thu hút 7,2 tỷ USD vốn nước ngoài (1914); tiếp nhận 24,9 triệu dân nhập cư ròng; hình thành tổ chức độc quyền Tờ-rót tiêu biểu là Standard Oil của Rockefeller (1882).',
+                      'Thành tựu năm 1913: Giá trị sản xuất công nghiệp Mỹ bằng Anh, Pháp, Đức cộng lại (chiếm 35,8% sản lượng chế tạo toàn cầu); ô tô đạt 1.258.000 xe (cả châu Âu chỉ có 426.000 xe); nông nghiệp tăng 4 lần (1870–1913), cung cấp 9/10 bông thế giới.',
+                      'Sau Thế chiến I (1914–1918): Từ con nợ 3,7 tỷ USD (1914), Mỹ trở thành chủ nợ lớn nhất thế giới với 12,6 tỷ USD (1920).'
+                    ]
+                  },
+                  {
+                    subtitle: '2. Đại suy thoái 1929–1933 & "Đường lối kinh tế mới" (New Deal)',
+                    points: [
+                      'Đại suy thoái (1929–1933) kéo lùi kinh tế Mỹ 10 năm: >9.000 ngân hàng phá sản, >12 triệu người thất nghiệp (tỷ lệ thất nghiệp 25% năm 1932).',
+                      'Từ năm 1933, Tổng thống Franklin D. Roosevelt thực hiện "Đường lối kinh tế mới" (New Deal): tái cơ cấu ngân hàng, nâng giá nông sản, lập Cơ quan phục hồi công nghiệp NIRA, đầu tư hạ tầng tạo việc làm, lập Ủy ban giao dịch chứng khoán SEC (1934) và thông qua Đạo luật An sinh xã hội (8/1935).',
+                      'Trong Thế chiến II (1939–1945), công nghiệp Mỹ tăng gấp >3 lần, sản xuất gần 45% vũ khí phe Đồng minh; sau chiến tranh Mỹ chiếm >50% sản lượng công nghiệp và gần 3/4 dự trữ vàng thế giới tư bản.'
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'us4',
+            periodTag: 'Giai đoạn 1945 – Nay',
+            title: 'Chương 4: Kinh tế Mỹ thời kỳ hiện đại: Từ Kế hoạch Marshall đến Kỷ nguyên AI (1945 – Nay)',
+            summary: 'Chi phối trật tự Bretton Woods, ứng phó khủng hoảng năng lượng thập niên 1970, chuyển dịch sang kinh tế dịch vụ – công nghệ cao, vượt qua khủng hoảng 2008 và COVID-19.',
+            accent: 'slate',
+            sections: [
+              {
+                heading: 'I. Giai đoạn 1945 – 2000 & Những biến động thế kỷ XXI (2001 – Nay)',
+                blocks: [
+                  {
+                    subtitle: '1. Kế hoạch Marshall, Sụp đổ Bretton Woods & Điều chỉnh thập niên 1980',
+                    points: [
+                      '1945–1973: Triển khai Kế hoạch Marshall viện trợ Tây Âu 12,5 tỷ USD và Nhật Bản 2,3 tỷ USD; vận dụng học thuyết Keynes tăng chi R&D, giáo dục và quốc phòng. Tuy nhiên, chi phí chiến tranh Việt Nam (136,3 tỷ USD) và lạm phát buộc Mỹ hai lần phá giá USD (1971 & 1973), làm sụp đổ hệ thống Bretton Woods.',
+                      '1974–2000: Khủng hoảng dầu mỏ (1974–1975 & 1979–1982) khiến GDP giai đoạn 1974–1982 chỉ tăng 2,3%/năm. Từ 1983, Mỹ điều chỉnh thông qua đơn đặt hàng nhà nước (1.230 tỷ USD năm 1991), đẩy mạnh R&D, tự động hóa, chuyển sang kinh tế dịch vụ và dẫn dắt dòng vốn FDI toàn cầu, dù thâm hụt thương mại đạt 270 tỷ USD (1999).'
+                    ],
+                    table: {
+                      caption: 'Bảng US.2: Các chu kỳ biến động lớn của kinh tế Mỹ giai đoạn 2001 – 2026',
+                      headers: ['Giai đoạn', 'Sự kiện / Cú sốc kinh tế', 'Phản ứng chính sách & Kết quả'],
+                      rows: [
+                        ['2007 – 2010', 'Khủng hoảng tài chính toàn cầu 2008 (từ bong bóng BĐS 2001–2005 tăng 54%)', 'Fed bơm thanh khoản, nới lỏng định lượng; giảm phát -0,3% (2009), thất nghiệp 9,6% (2010), nợ công ~101% GDP.'],
+                        ['2012 – 2019', 'Chu kỳ mở rộng kinh tế dài nhất lịch sử Mỹ (128 tháng)', 'Thất nghiệp giảm từ ~8% xuống 3,5%, lạm phát ~2%, bùng nổ cách mạng dầu khí đá phiến.'],
+                        ['2020 – 2023', 'Đại dịch COVID-19 (2020) & Đỉnh lạm phát 40 năm (9,1% tháng 6/2022)', 'Gói tài khóa CARES Act, hạ lãi suất về 0% (2020), sau đó Fed nâng lãi suất lên 5,25–5,50% kiểm soát lạm phát.'],
+                        ['2024 – 2026', 'Kinh tế "hạ cánh mềm" & Bùng nổ đầu tư Trí tuệ nhân tạo (AI)', 'GDP vượt 28.000 tỷ USD (tăng 2–3%/năm), tiêu dùng (PCE) đóng góp ~70% GDP, giữ vững vị thế số 1 thế giới.']
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        mcq: [
+          {
+            id: 'us_mcq1', period: 'us1',
+            q: 'Nước Anh thành lập khu định cư đầu tiên Jamestown ở Bắc Mỹ vào năm nào và đến năm 1705 hình thành bao nhiêu thuộc địa?',
+            options: [
+              'Năm 1607 lập Jamestown; đến năm 1705 hình thành 13 thuộc địa chia thành 3 vùng',
+              'Năm 1492 lập Jamestown; đến năm 1607 hình thành 48 bang',
+              'Năm 1776 lập Jamestown; đến năm 1783 hình thành 13 thuộc địa',
+              'Năm 1620 lập Jamestown; đến năm 1705 hình thành 50 thuộc địa'
+            ],
+            answer: 0,
+            explain: 'Năm 1607 nước Anh lập khu định cư Jamestown và đến năm 1705 hình thành 13 thuộc địa ở Bắc Mỹ chia thành 3 vùng: miền Bắc (New England), miền Trung và miền Nam.'
+          },
+          {
+            id: 'us_mcq2', period: 'us1',
+            q: 'Điểm khác biệt kinh tế – xã hội cơ bản giữa vùng thuộc địa miền Bắc (New England) và miền Nam Bắc Mỹ trước năm 1776 là gì?',
+            options: [
+              'Miền Bắc phát triển công – thương nghiệp và lao động tự do; miền Nam phát triển đại đồn điền (thuốc lá, bông) dựa trên chế độ nô lệ',
+              'Miền Bắc chuyên trồng bông bằng lao động nô lệ; miền Nam là trung tâm công nghiệp đóng tàu',
+              'Cả hai miền đều xóa bỏ hoàn toàn chế độ nô lệ và không chịu sự kiểm soát của Đạo luật Hàng hải Anh',
+              'Miền Nam có nền công nghiệp chế tạo máy phát triển nhất thế giới ngay từ thế kỷ XVII'
+            ],
+            answer: 0,
+            explain: 'Sự khác biệt tự nhiên dẫn đến phân hóa kinh tế: miền Bắc (New England) phát triển công thương nghiệp, đánh cá, đóng tàu; miền Nam phát triển nông nghiệp đồn điền dựa trên lao động nô lệ da đen.'
+          },
+          {
+            id: 'us_mcq3', period: 'us2',
+            q: 'Thương vụ mua lại vùng lãnh thổ nào từ nước Pháp vào năm 1803 đã làm diện tích nước Mỹ tăng lên gấp đôi và mở ra không gian nông nghiệp Trung Tây khổng lồ?',
+            options: ['Lãnh thổ Louisiana', 'Bán đảo Alaska', 'Vùng Florida', 'Quần đảo Hawaii'],
+            answer: 0,
+            explain: 'Năm 1803, Mỹ mua lại lãnh thổ Louisiana từ Pháp, giúp diện tích nước Mỹ tăng gấp đôi và mở rộng không gian nông nghiệp vùng Trung Tây.'
+          },
+          {
+            id: 'us_mcq4', period: 'us2',
+            q: 'Phát minh máy tách hạt bông của Eli Whitney năm 1793 đã tạo ra tác động kinh tế nổi bật nào đối với nước Mỹ trước Nội chiến?',
+            options: [
+              'Tăng năng suất tách hạt bông lên hàng chục lần, đưa bông chiếm tới 57% tổng kim ngạch xuất khẩu Mỹ vào năm 1860',
+              'Làm sụp đổ hoàn toàn ngành trồng bông tại các bang miền Nam',
+              'Giúp miền Bắc tự sản xuất 100% đầu máy xe lửa ngay từ năm 1793',
+              'Chấm dứt hoàn toàn việc nhập khẩu máy móc từ châu Âu'
+            ],
+            answer: 0,
+            explain: 'Máy tách hạt bông (1793) tăng năng suất gấp hàng chục lần, biến bông thành mặt hàng xuất khẩu chủ lực chiếm 57% kim ngạch xuất khẩu của Mỹ năm 1860.'
+          },
+          {
+            id: 'us_mcq5', period: 'us2',
+            q: 'Kết quả kinh tế – xã hội quan trọng nhất của cuộc Nội chiến Mỹ (1861 – 1865) là gì?',
+            options: [
+              'Thủ tiêu chế độ nô lệ ở miền Nam (giải phóng 4 triệu nô lệ), áp đặt chính sách bảo hộ mậu dịch toàn quốc và thống nhất thị trường nội địa',
+              'Duy trì chế độ đồn điền nô lệ và áp dụng chính sách mậu dịch tự do trên toàn lãnh thổ Mỹ',
+              'Chia cắt nước Mỹ thành hai quốc gia độc lập lâu dài',
+              'Chuyển trọng tâm kinh tế Mỹ sang nông nghiệp tự cung tự cấp'
+            ],
+            answer: 0,
+            explain: 'Thắng lợi của miền Bắc trong Nội chiến (1861–1865) đã xóa bỏ chế độ nô lệ, thống nhất chính sách bảo hộ mậu dịch và thị trường nội địa rộng lớn cho công nghiệp tư bản phát triển.'
+          },
+          {
+            id: 'us_mcq6', period: 'us3',
+            q: 'Đến năm 1913, quy mô sản xuất công nghiệp của nước Mỹ đạt vị thế như thế nào trên thế giới?',
+            options: [
+              'Giá trị sản xuất công nghiệp Mỹ bằng Anh, Pháp và Đức cộng lại; ngành chế tạo chiếm 35,8% sản lượng chế tạo toàn thế giới',
+              'Đứng thứ 4 thế giới sau Anh, Pháp và Nga',
+              'Chỉ chiếm 10% sản lượng công nghiệp thế giới và phụ thuộc hoàn toàn vào than đá nhập khẩu',
+              'Sản lượng ô tô kém xa các nước Tây Âu'
+            ],
+            answer: 0,
+            explain: 'Đến năm 1913, công nghiệp Mỹ bùng nổ vượt qua các cường quốc châu Âu, đạt giá trị bằng Anh, Pháp, Đức cộng lại và chiếm 35,8% sản lượng chế tạo toàn cầu.'
+          },
+          {
+            id: 'us_mcq7', period: 'us3',
+            q: 'Chiến tranh thế giới thứ nhất (1914 – 1918) đã làm thay đổi vị thế tài chính quốc tế của Mỹ như thế nào?',
+            options: [
+              'Từ nước đi vay nợ 3,7 tỷ USD (1914) trở thành chủ nợ lớn nhất thế giới với tổng giá trị cho vay 12,6 tỷ USD (1920)',
+              'Từ chủ nợ lớn nhất thế giới trở thành con nợ của Anh và Pháp',
+              'Làm cạn kiệt toàn bộ dự trữ vàng của Mỹ vào năm 1920',
+              'Khiến Mỹ phải ngừng xuất khẩu lương thực và vũ khí sang châu Âu'
+            ],
+            answer: 0,
+            explain: 'Nhờ bán vũ khí, lương thực và cho các nước Đồng minh vay vốn, Mỹ chuyển từ con nợ 3,7 tỷ USD (1914) thành chủ nợ lớn nhất thế giới (12,6 tỷ USD năm 1920).'
+          },
+          {
+            id: 'us_mcq8', period: 'us3',
+            q: 'Trong "Đường lối kinh tế mới" (New Deal) từ năm 1933 nhằm khắc phục Đại suy thoái, Tổng thống F.D. Roosevelt đã ban hành đạo luật nền tảng nào vào tháng 8/1935?',
+            options: [
+              'Đạo luật An sinh xã hội (gồm trợ cấp thất nghiệp, hưu trí tuổi 65, hỗ trợ người khuyết tật và bà mẹ trẻ em)',
+              'Đạo luật Hàng hải độc quyền vận tải với châu Âu',
+              'Đạo luật giảm thuế nhập khẩu xuống 0% cho toàn thế giới',
+              'Đạo luật quốc hữu hóa toàn bộ các ngân hàng thương mại tư nhân'
+            ],
+            answer: 0,
+            explain: 'Tháng 8/1935, Chính phủ Roosevelt thông qua Đạo luật An sinh xã hội với 4 chương trình cơ bản nhằm ổn định đời sống và kích thích tổng cầu.'
+          },
+          {
+            id: 'us_mcq9', period: 'us4',
+            q: 'Sự kiện tài chính – tiền tệ nào vào đầu thập niên 1970 đã dẫn tới sự sụp đổ của hệ thống tiền tệ quốc tế Bretton Woods do Mỹ đứng đầu?',
+            options: [
+              'Đồng USD hai lần bị phá giá (18/12/1971 giảm 7,89% và 13/2/1973 giảm 10%) và ngừng đổi USD ra vàng',
+              'Mỹ tăng giá đồng USD lên gấp đôi so với vàng',
+              'Châu Âu từ bỏ hoàn toàn thương mại quốc tế với Mỹ',
+              'Đồng rúp Liên Xô thay thế đồng USD làm đồng tiền dự trữ thế giới'
+            ],
+            answer: 0,
+            explain: 'Lạm phát gia tăng và gánh nặng chiến tranh Việt Nam (136,3 tỷ USD) làm dự trữ vàng Mỹ suy giảm, buộc Mỹ hai lần phá giá USD (1971 và 1973), chấm dứt hệ thống Bretton Woods.'
+          },
+          {
+            id: 'us_mcq10', period: 'us4',
+            q: 'Đặc điểm nổi bật của kinh tế Mỹ giai đoạn 2024 – 2026 là gì?',
+            options: [
+              'Lạm phát hạ nhiệt về mục tiêu ~2%, kinh tế "hạ cánh mềm" thành công, bùng nổ đầu tư AI và GDP vượt 28.000 tỷ USD dẫn đầu thế giới',
+              'Lạm phát vượt 20% và GDP suy giảm liên tục trong 3 năm',
+              'Nông nghiệp chiếm trên 50% GDP và là động lực tăng trưởng chính',
+              'Chấm dứt hoàn toàn hoạt động đầu tư công nghệ cao'
+            ],
+            answer: 0,
+            explain: 'Sau khi Fed nâng lãi suất kiểm soát đỉnh lạm phát 9,1% (6/2022), giai đoạn 2024–2026 kinh tế Mỹ hạ cánh mềm thành công, GDP vượt 28.000 tỷ USD với động lực từ AI và tiêu dùng (PCE ~70% GDP).'
+          }
+        ],
+        tf: [
+          {
+            id: 'us_tf1', period: 'us1',
+            statement: 'Trước năm 1776, tỷ lệ giá trị đất đai trong tổng tài sản mà người dân tại 13 thuộc địa Bắc Mỹ nắm giữ chiếm tới 68,4%, tạo hạt giống cho kinh tế trang trại tư bản phát triển.',
+            isTrue: true,
+            explain: 'ĐÚNG. Quyền sở hữu đất đai rộng rãi (chiếm 68,4% tổng tài sản năm 1774) cùng thương mại xuất khẩu đã tạo tích lũy vốn ban đầu cho chủ nghĩa tư bản Mỹ.'
+          },
+          {
+            id: 'us_tf2', period: 'us2',
+            statement: 'Trong giai đoạn 1810 – 1850, tỷ trọng lao động trong ngành nông nghiệp Mỹ tăng từ 55% lên 84% do nước Mỹ hoàn toàn không tiến hành công nghiệp hóa.',
+            isTrue: false,
+            explain: 'SAI. Ngược lại hoàn toàn, nhờ Cách mạng công nghiệp, tỷ trọng lao động nông nghiệp Mỹ giảm từ 84% (1810) xuống còn 55% (1850), trong khi lao động công nghiệp tăng từ 3% lên 15%.'
+          },
+          {
+            id: 'us_tf3', period: 'us3',
+            statement: 'Cuộc Đại suy thoái 1929 – 1933 đã khiến hơn 9.000 ngân hàng Mỹ phá sản và đẩy tỷ lệ thất nghiệp năm 1932 lên tới 25% (hơn 12 triệu người thất nghiệp).',
+            isTrue: true,
+            explain: 'ĐÚNG. Đại suy thoái 1929–1933 kéo lùi nền kinh tế Mỹ 10 năm với hơn 9.000 ngân hàng sụp đổ và 25% lực lượng lao động thất nghiệp.'
+          },
+          {
+            id: 'us_tf4', period: 'us3',
+            statement: 'Sau Chiến tranh thế giới thứ hai (1945), Mỹ chiếm hơn 50% sản lượng công nghiệp và gần 3/4 dự trữ vàng của thế giới tư bản.',
+            isTrue: true,
+            explain: 'ĐÚNG. Nhờ không bị chiến tranh tàn phá lãnh thổ và sản xuất vũ khí tăng gấp >3 lần, Mỹ vươn lên thống trị tuyệt đối thế giới tư bản sau năm 1945.'
+          },
+          {
+            id: 'us_tf5', period: 'us4',
+            statement: 'Trong giai đoạn 1974 – 1982, nhờ giá dầu thế giới giảm sâu, tốc độ tăng trưởng GDP bình quân của Mỹ đạt mức kỷ lục 8,5%/năm.',
+            isTrue: false,
+            explain: 'SAI. Hai cú sốc giá dầu (1974–1975 và 1979–1982) đã đẩy kinh tế Mỹ vào tình trạng "đình lạm" (stagflation), tăng trưởng GDP bình quân 1974–1982 chỉ đạt 2,3%/năm.'
+          },
+          {
+            id: 'us_tf6', period: 'us4',
+            statement: 'Trong khủng hoảng tài chính 2008–2010, nước Mỹ lần đầu tiên rơi vào tình trạng giảm phát kể từ sau Thế chiến II (-0,3% năm 2009) và nợ công tăng vọt lên khoảng 101% GDP.',
+            isTrue: true,
+            explain: 'ĐÚNG. Khủng hoảng tài chính 2008 làm suy giảm mạnh tổng cầu và niềm tin tiêu dùng, khiến Mỹ giảm phát -0,3% năm 2009 và nợ công vượt ngưỡng 100% GDP.'
+          }
+        ],
+        flashcards: [
+          { id: 'us_fc1', period: 'us1', periodLabel: '1492 – 1775', cat: 'Thuộc địa Bắc Mỹ', front: '13 Thuộc địa Bắc Mỹ & Đạo luật Hàng hải của Anh', back: 'Từ khu định cư Jamestown (1607), Anh lập 13 thuộc địa chia thành 3 vùng (Bắc, Trung, Nam) và dùng Đạo luật Hàng hải độc quyền ngoại thương, kìm hãm công nghiệp bản địa.', note: 'Mâu thuẫn lợi ích kinh tế dẫn tới Cách mạng Mỹ (1775–1783) và Tuyên ngôn Độc lập 4/7/1776.' },
+          { id: 'us_fc2', period: 'us2', periodLabel: '1776 – 1865', cat: 'Mở rộng lãnh thổ', front: 'Thương vụ Louisiana (1803) & Mở rộng lên 48 bang (1850)', back: 'Mua lãnh thổ Louisiana từ Pháp (1803) làm diện tích Mỹ tăng gấp đôi; tiếp đó sáp nhập Florida, Texas, Oregon, California đưa diện tích lên ~8 triệu km² (gấp >3,4 lần ban đầu).', note: 'Tạo không gian tài nguyên, nông nghiệp và thị trường nội địa khổng lồ.' },
+          { id: 'us_fc3', period: 'us2', periodLabel: '1776 – 1865', cat: 'Cách mạng công nghiệp', front: 'Eli Whitney (1793) & Mạng lưới đường sắt 49.000 km (1860)', back: 'Máy tách hạt bông (1793) đưa bông chiếm 57% xuất khẩu Mỹ (1860); đường sắt tăng từ 4.535 km (1840) lên 49.000 km (1860) kết nối thị trường toàn quốc.', note: 'Giúp Mỹ vươn lên đứng thứ 4 thế giới về công nghiệp vào giữa thế kỷ XIX.' },
+          { id: 'us_fc4', period: 'us2', periodLabel: '1776 – 1865', cat: 'Bước ngoặt 1861–1865', front: 'Cuộc Nội chiến Mỹ (1861 – 1865)', back: 'Xung đột giữa tư bản công nghiệp miền Bắc (bảo hộ mậu dịch, lao động tự do) và đồn điền nô lệ miền Nam (mậu dịch tự do). Miền Bắc thắng, giải phóng 4 triệu nô lệ.', note: 'Thống nhất thị trường nội địa và chính sách bảo hộ mậu dịch toàn quốc.' },
+          { id: 'us_fc5', period: 'us3', periodLabel: '1865 – 1945', cat: 'CNTB Độc quyền', front: 'Tờ-rót Standard Oil (1882) & Vị thế số 1 năm 1913', back: 'Tập trung sản xuất quy mô lớn qua hình thức Tờ-rót (Standard Oil của Rockefeller). Đến năm 1913, công nghiệp Mỹ bằng Anh, Pháp, Đức cộng lại (35,8% chế tạo toàn cầu).', note: 'Đường sắt đạt 465.000 km (1914), thu hút 24,9 triệu dân nhập cư ròng.' },
+          { id: 'us_fc6', period: 'us3', periodLabel: '1865 – 1945', cat: 'Thế chiến I', front: 'Mỹ chuyển từ con nợ (3,7 tỷ USD) thành chủ nợ số 1 (12,6 tỷ USD)', back: 'Trong Thế chiến I (1914–1918), nhờ cung cấp vũ khí, lương thực và tín dụng cho phe Đồng minh, Mỹ trở thành chủ nợ lớn nhất thế giới vào năm 1920.', note: 'Mở đầu thời kỳ trung tâm tài chính thế giới dịch chuyển từ London sang New York.' },
+          { id: 'us_fc7', period: 'us3', periodLabel: '1865 – 1945', cat: 'Đại suy thoái 1929–1933', front: 'Đại suy thoái 1929–1933 & Chính sách New Deal (1933)', back: 'Hơn 9.000 ngân hàng phá sản, thất nghiệp 25% (1932). Tổng thống Roosevelt thực hiện New Deal: tái cơ cấu ngân hàng, lập NIRA, SEC (1934) và Đạo luật An sinh xã hội (8/1935).', note: 'Khẳng định vai trò điều tiết vĩ mô của Nhà nước trong nền kinh tế thị trường.' },
+          { id: 'us_fc8', period: 'us4', periodLabel: '1945 – Nay', cat: 'Hậu Thế chiến II', front: 'Kế hoạch Marshall (1948) & Sự sụp đổ của Bretton Woods (1971–1973)', back: 'Mỹ viện trợ Tây Âu 12,5 tỷ USD và Nhật Bản 2,3 tỷ USD; chi phối hệ thống Bretton Woods cho đến khi USD hai lần phá giá (1971 & 1973) do lạm phát và chiến tranh Việt Nam.', note: 'Chuyển hệ thống tiền tệ quốc tế sang chế độ tỷ giá thả nổi.' },
+          { id: 'us_fc9', period: 'us4', periodLabel: '1945 – Nay', cat: 'Khủng hoảng 2008', front: 'Khủng hoảng tài chính toàn cầu 2008 & Giảm phát 2009', back: 'Bùng phát từ bong bóng bất động sản Mỹ; Fed bơm thanh khoản mạnh, kinh tế rơi vào giảm phát -0,3% (2009), thất nghiệp 9,6% (2010) và nợ công ~101% GDP.', note: 'Sau đó Mỹ bước vào chu kỳ tăng trưởng dài nhất lịch sử (128 tháng, 2012–2019).' },
+          { id: 'us_fc10', period: 'us4', periodLabel: '1945 – Nay', cat: 'Kinh tế đương đại', front: 'Kinh tế Mỹ giai đoạn 2020 – 2026', back: 'Ứng phó COVID-19 (2020) và đỉnh lạm phát 9,1% (6/2022) bằng chính sách tiền tệ thắt chặt; giai đoạn 2024–2026 hạ cánh mềm thành công, GDP >28.000 tỷ USD nhờ tiêu dùng (~70% GDP) và AI.', note: 'Tiếp tục giữ vị thế nền kinh tế số 1 thế giới về quy mô và đổi mới công nghệ.' }
+        ]
+      },
+
+      // ==================== 3. KINH TẾ LIÊN XÔ & NGA ====================
+      ussr: {
+        id: 'ussr',
+        flag: '🇷🇺',
+        shortName: 'Liên Xô & Nga',
+        title: 'Lịch Sử Kinh Tế Liên Xô & Hậu Liên Xô (1917 – Nay)',
+        subtitle: 'Kinh tế Liên Xô & Liên bang Nga (1917–nay) • Tài liệu Nhóm 4 KHEH1105',
+        badge: 'Chuyên đề 3 • Lịch Sử Kinh Tế Liên Xô & Nga (NEU)',
+        heroDesc: 'Nghiên cứu toàn diện chu kỳ vận động của nền kinh tế Xô Viết: từ "Luận cương tháng Tư", Cộng sản thời chiến (1918–1920), Chính sách Kinh tế Mới NEP (1921–1925), Ba Kế hoạch 5 năm công nghiệp hóa thần tốc (1926–1940), Chiến tranh Vệ quốc, đỉnh cao & trì trệ (1955–1985), cải tổ Perestroika (1986–1991) đến "Liệu pháp sốc" và phục hồi dưới thời Tổng thống V. Putin.',
+        knowledge: [
+          {
+            id: 'ussr1',
+            periodTag: 'Giai đoạn 1917 – 1955',
+            title: 'Chương 1: Nền kinh tế Liên Xô thời kỳ xây dựng XHCN & Chiến tranh Vệ quốc (1917 – 1955)',
+            summary: 'Từ nước Nga đế quốc phong kiến quân sự (đứng thứ 5 thế giới trước 1917), qua Cộng sản thời chiến, Chính sách Kinh tế Mới (NEP), Ba kế hoạch 5 năm công nghiệp hóa thần tốc đến thắng lợi Chiến tranh Vệ quốc.',
+            accent: 'red',
+            sections: [
+              {
+                heading: 'I. Từ Luận cương tháng Tư, Cộng sản thời chiến đến Chính sách Kinh tế Mới (NEP)',
+                blocks: [
+                  {
+                    subtitle: '1. Bối cảnh trước 1917, Cộng sản thời chiến (1918–1920) & NEP (1921–1925)',
+                    points: [
+                      'Trước 1917: Sau cải cách nông nô 1861, công nghiệp Nga phát triển (than tăng 432,5 lần, đường sắt đạt 53.234 km năm 1900), đứng thứ 5 thế giới (3,7% sản lượng toàn cầu) nhưng lệ thuộc 45–60% vốn Anh – Pháp và kiệt quệ vì Thế chiến I.',
+                      'Sau Cách mạng Tháng Mười (1917): Thực hiện Luận cương tháng Tư của Lênin, quốc hữu hóa ruộng đất (8/11/1917), lập kiểm soát công nhân (14/11/1917) và quốc hữu hóa 3.668 xí nghiệp dưới Hội đồng Kinh tế Tối cao.',
+                      'Cộng sản thời chiến (1918–1920): Trưng thu lương thực thừa, quốc hữu hóa xí nghiệp nhỏ (5–10 công nhân), xóa bỏ tiền tệ – ngân hàng, phân phối tem phiếu. Giúp thắng nội chiến nhưng làm sản lượng công nghiệp 1920 giảm còn 1/7 năm 1913 và nạn đói làm 5 triệu người chết.',
+                      'Chính sách Kinh tế Mới – NEP (1921–1925): Thay trưng thu bằng thuế lương thực định ngạch và cho tự do buôn bán nông sản thừa; cho tư nhân thuê/mua xí nghiệp nhỏ; khôi phục thương nghiệp – tiền tệ (lập Ngân hàng Nhà nước 1921) và thực hiện hạch toán kinh tế ở xí nghiệp quốc doanh. Nhờ đó lương thực tăng từ 42,2 triệu tấn (1921) lên 74,6 triệu tấn (1925), thu ngân sách 1925–1926 gấp 5 lần 1922–1923.'
+                    ]
+                  },
+                  {
+                    subtitle: '2. Ba Kế hoạch 5 năm (1926–1940) & Chiến tranh Vệ quốc (1941–1945)',
+                    points: [
+                      'Hợp tác hóa nông nghiệp: Đến năm 1937 đạt 93% số nông hộ và 99% diện tích canh tác thuộc 242.500 nông trang tập thể; sở hữu XHCN chiếm 98,7% vốn sản xuất và 99,8% sản lượng công nghiệp. Tuy nhiên, tập thể hóa cưỡng bức và đày 240.757 hộ phú nông kulak góp phần gây nạn đói Holodomor (1930–1933, 2,4–3,5 triệu người chết).',
+                      'Công nghiệp hóa thần tốc (1928–1940): KH 5 năm lần I (1928–1932, hoàn thành trong 4 năm 9 tháng) xây 1.500 xí nghiệp (thủy điện Dnieper 558 MW); KH 5 năm lần II (1933–1937) xây 4.500 xí nghiệp. Năm 1940, công nghiệp Liên Xô gấp 7,7 lần năm 1913 (tăng trưởng 14%/năm), chiếm 10% sản lượng công nghiệp toàn cầu, vươn lên đứng thứ 2 thế giới (số 1 châu Âu).',
+                      'Chiến tranh Vệ quốc (1941–1945): Di dời thần tốc >1.520 xí nghiệp sang miền Đông (7–11/1941), nâng sản lượng công nghiệp quốc phòng 1945 tăng 92% so với 1940, đánh bại phát xít Đức nhưng chịu tổn thất 20 triệu người chết và 678 tỷ rúp tài sản.'
+                    ],
+                    table: {
+                      caption: 'Bảng USSR.1: Tăng trưởng sản lượng công nghiệp Liên Xô trong Kế hoạch 5 năm lần I (1928 – 1932)',
+                      headers: ['Sản phẩm công nghiệp', 'Năm 1928', 'Năm 1932', 'Tốc độ tăng trưởng'],
+                      rows: [
+                        ['Ô tô (nghìn chiếc)', '0,8', '23,9', '2.987,5%'],
+                        ['Máy cắt kim loại (nghìn chiếc)', '2,0', '19,7', '985,0%'],
+                        ['Điện năng (tỷ kWh)', '5,0', '13,5', '270,0%'],
+                        ['Xi măng (triệu tấn)', '1,8', '3,5', '194,0%'],
+                        ['Dầu mỏ (triệu tấn)', '11,6', '21,4', '184,0%'],
+                        ['Than đá (triệu tấn)', '35,5', '64,4', '181,0%'],
+                        ['Thép (triệu tấn)', '4,3', '5,9', '137,0%']
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'ussr2',
+            periodTag: 'Giai đoạn 1955 – 1991',
+            title: 'Chương 2: Nền kinh tế Liên Xô từ đỉnh cao tăng trưởng đến cải tổ và tan rã (1955 – 1991)',
+            summary: 'Đạt đỉnh cao cường quốc công nghiệp – vũ trụ (1961–1975), nhưng dần rơi vào trì trệ (1976–1985) và khủng hoảng toàn diện qua ba chặng cải tổ của Gorbachev dẫn tới tan rã ngày 25/12/1991.',
+            accent: 'amber',
+            sections: [
+              {
+                heading: 'I. Cải cách quản lý, Đỉnh cao phát triển (1955–1975) & Trì trệ (1976–1985)',
+                blocks: [
+                  {
+                    subtitle: '1. Cải cách 1957, Cải cách 1965 & Thành tựu đỉnh cao đến năm 1975',
+                    points: [
+                      'Năm 1957 giải thể các bộ chuyên ngành để lập Hội đồng kinh tế quốc dân theo lãnh thổ và khai hoang Siberia, Kazakhstan nhưng gây phân tán; đến Cải cách năm 1965 khôi phục quản lý theo ngành kết hợp lãnh thổ (Bộ – Liên hiệp xí nghiệp – Xí nghiệp) và tăng đòn bẩy kinh tế.',
+                      'Đỉnh cao 1961–1975: Công nghiệp 1975 gấp 17 lần năm 1940 (điện 1.039 tỷ kWh, dầu khí 491 triệu tấn, than 701 triệu tấn, thép 141 triệu tấn); phóng vệ tinh Sputnik (4/10/1957); nông nghiệp gấp 2,3 lần năm 1940; an sinh vượt trội (29,6 bác sĩ & 115,8 giường bệnh/10.000 dân năm 1974; sở hữu 1/4 cán bộ khoa học toàn thế giới).',
+                      'Trì trệ sau 1975: Tốc độ tăng thu nhập quốc dân giảm liên tục qua các KH 5 năm: từ 7,8% (1966–1970) xuống 5,7% (1971–1975), 4,3% (1976–1980) và chỉ còn 3,5% (1981–1985). Năng suất lao động công nghiệp chỉ bằng 53% và nông nghiệp bằng 25% so với Mỹ.'
+                    ]
+                  },
+                  {
+                    subtitle: '2. Ba giai đoạn Cải tổ (Perestroika) & Sự sụp đổ (1985 – 1991)',
+                    points: [
+                      'Giai đoạn 1 – Tăng tốc (3/1985–1/1987): Siết kỷ luật, chiến dịch chống nghiện rượu (làm mất 12–15% nguồn thu ngân sách), thẩm định chất lượng Gostpriyomka (1986), cộng thêm giá dầu giảm và thảm họa Chernobyl (1986) khiến chiến lược thất bại.',
+                      'Giai đoạn 2 – Cải tổ bán phần (1987–1989): Ban hành Luật Xí nghiệp Nhà nước (1987) và Luật Hợp tác xã (1988). Doanh nghiệp tự tăng lương trong khi giá còn khống chế gây "bong bóng tiền tệ"; năm 1989 thâm hụt ngân sách 120 tỷ rúp (1/4 tổng chi), nợ ngoài 56 tỷ USD.',
+                      'Giai đoạn 3 – Mất kiểm soát (1990–1991): "Chương trình 500 ngày" bế tắc; nửa đầu 1991 GNP giảm 10%, dự trữ vàng cạn từ 2.500 tấn xuống dưới 300 tấn, nợ ngoài 65 tỷ USD, đồng rúp rơi từ 0,6 rúp/USD xuống >100 rúp/USD, 9 triệu người thất nghiệp và Liên Xô tan rã ngày 25/12/1991.'
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'ussr3',
+            periodTag: 'Giai đoạn 1991 – Nay',
+            title: 'Chương 3: Nền kinh tế Hậu Liên Xô (Liên bang Nga) thời kỳ 1991 – Nay',
+            summary: 'Từ cuộc khủng hoảng sâu sắc bởi "Liệu pháp sốc" thập niên 1990 dưới thời B. Yeltsin đến sự phục hồi mạnh mẽ, tăng trưởng nhờ dầu mỏ và sức chống chịu trước cấm vận dưới thời Tổng thống V. Putin.',
+            accent: 'blue',
+            sections: [
+              {
+                heading: 'I. "Liệu pháp sốc" (1992–1999) & Phục hồi dưới thời Tổng thống V. Putin (2000–Nay)',
+                blocks: [
+                  {
+                    subtitle: '1. Thập niên khủng hoảng của "Liệu pháp sốc" (1991 – 1999)',
+                    points: [
+                      'Kế thừa Liên Xô nhưng Nga mất 23,8% lãnh thổ, 48,5% dân số và 41% GDP. Chính quyền B. Yeltsin áp dụng "Liệu pháp sốc" (tự do hóa giá cả – thương mại, tư nhân hóa ồ ạt theo Luật 7/1991, thắt chặt tiền tệ) khi thiếu thể chế đồng bộ.',
+                      'Hệ quả: Năm 1992 GDP giảm -14,53%, lạm phát năm 1993 vọt lên 874,62%, GDP giảm từ 460,2 tỷ USD (1992) xuống đáy 195,9 tỷ USD (1999) sau khủng hoảng tài chính 1998.'
+                    ],
+                    table: {
+                      caption: 'Bảng USSR.2: Diễn biến các chỉ số kinh tế CHLB Nga giai đoạn 1992 – 2010',
+                      headers: ['Năm / Giai đoạn', 'GDP (tỷ USD)', 'Tăng trưởng (%)', 'Lạm phát (%)', 'Thu nhập đầu người (USD)'],
+                      rows: [
+                        ['1992 (Liệu pháp sốc)', '460,205', '-14,53%', 'Siêu lạm phát', '3.095 USD'],
+                        ['1993 (Đỉnh lạm phát)', '435,060', '-8,60%', '874,62%', '2.929 USD'],
+                        ['1998 (Khủng hoảng Rúp)', '270,953', '-5,30%', '27,67%', '1.844 USD'],
+                        ['2000 (Đầu thời kỳ Putin)', '259,708', '+10,00%', '20,78%', '1.775 USD'],
+                        ['2008 (Trước khủng hoảng TC)', '1.660,846', '+5,25%', '14,11%', '11.700 USD'],
+                        ['2010 (Phục hồi sau 2009)', '1.479,819', '+4,03%', '8,70%', '10.439 USD']
+                      ]
+                    }
+                  },
+                  {
+                    subtitle: '2. Kinh tế Nga dưới thời Tổng thống V. Putin (2000 – Nay)',
+                    points: [
+                      'Từ năm 2000, Tổng thống V. Putin củng cố thể chế nhà nước, kỷ luật tài khóa, cải cách thuế – ngân hàng, kết hợp giá dầu tăng giúp GDP Nga tăng hơn 6 lần từ 259,7 tỷ USD (2000) lên 1.660,8 tỷ USD (2008), tỷ trọng kinh tế Nga trong GDP toàn cầu tăng từ 2% lên ~4%.',
+                      'Giai đoạn gần đây: Năm 2023 GDP Nga tăng 3,6% (cao hơn mức trung bình thế giới), đứng đầu châu Âu và thứ 5 thế giới theo sức mua tương đương (PPP) bất chấp các lệnh trừng phạt phương Tây, dù vẫn đối mặt thiếu hụt lao động và lạm phát ~7% (lãi suất điều hành nâng lên 16% năm 2024).'
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'ussr4',
+            periodTag: 'Bài học cho Việt Nam',
+            title: 'Chương 4: Bài học kinh nghiệm từ Liên Xô đối với công cuộc xây dựng CNXH ở Việt Nam',
+            summary: 'Đúc kết 3 nhóm bài học cốt lõi về cơ cấu kinh tế, tôn trọng quy luật thị trường và giữ vững ổn định chính trị – điều tiết vĩ mô cùng 4 điều kiện thực thi tại Việt Nam.',
+            accent: 'slate',
+            sections: [
+              {
+                heading: 'I. Ba bài học kinh nghiệm & Bốn điều kiện thực hiện tại Việt Nam',
+                blocks: [
+                  {
+                    subtitle: '1. Ba bài học lịch sử từ thành công và sụp đổ của Liên Xô',
+                    points: [
+                      'Bài học 1 – Cơ cấu kinh tế cân đối: Không ưu tiên tuyệt đối công nghiệp nặng và quốc phòng làm suy yếu nông nghiệp, công nghiệp nhẹ và đời sống nhân dân; lấy việc nâng cao phúc lợi người dân làm trung tâm.',
+                      'Bài học 2 – Tôn trọng quy luật khách quan, kết hợp kế hoạch với thị trường: Tránh tư duy duy ý chí, bao cấp cứng nhắc, đồng thời tránh cải cách nóng vội kiểu "vừa không có kế hoạch, vừa không có thị trường" (1986–1991) hay "liệu pháp sốc" (1992).',
+                      'Bài học 3 – Đổi mới toàn diện nhưng giữ vững ổn định chính trị – xã hội và vai trò điều tiết vĩ mô của Nhà nước: Đổi mới kinh tế phải có lộ trình vững chắc, hoàn thiện pháp luật, ngân hàng đồng bộ và kiểm soát chặt lạm phát, nợ công.'
+                    ]
+                  },
+                  {
+                    subtitle: '2. Bốn điều kiện thực hiện trong bối cảnh Việt Nam hiện nay',
+                    points: [
+                      '1) Hoàn thiện thể chế pháp luật kinh tế đồng bộ và nâng cao năng lực quản trị, dự báo vĩ mô; 2) Phát triển lực lượng sản xuất dựa trên khoa học – công nghệ, chuyển đổi số và nhân lực chất lượng cao; 3) Phát triển hài hòa các thành phần kinh tế (kinh tế nhà nước, tư nhân, tập thể) và phân phối gắn với hiệu quả lao động; 4) Giữ vững an ninh kinh tế và chủ động hội nhập quốc tế đa phương.'
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        mcq: [
+          {
+            id: 'ussr_mcq1', period: 'ussr1',
+            q: 'Trước Cách mạng Tháng Mười 1917, nền kinh tế nước Nga đứng ở vị trí thứ mấy thế giới về sản xuất công nghiệp và có đặc điểm nổi bật nào?',
+            options: [
+              'Đứng thứ 5 thế giới (chiếm 3,7% sản lượng toàn cầu), mang tính chất đế quốc phong kiến quân sự và phụ thuộc 45–60% vốn tư bản Anh – Pháp',
+              'Đứng thứ 1 thế giới và hoàn toàn tự chủ về vốn đầu tư',
+              'Đứng thứ 2 thế giới với tỷ trọng công nghiệp chiếm 77,4%',
+              'Chưa hề có ngành công nghiệp hiện đại và không có đường sắt'
+            ],
+            answer: 0,
+            explain: 'Sau cải cách nông nô 1861, công nghiệp Nga phát triển vươn lên đứng thứ 5 thế giới (3,7% sản lượng toàn cầu) nhưng vẫn mang tính đế quốc phong kiến quân sự và lệ thuộc 45–60% vốn Anh, Pháp.'
+          },
+          {
+            id: 'ussr_mcq2', period: 'ussr1',
+            q: 'Nội dung cốt lõi nhất của Chính sách Kinh tế Mới (NEP, 1921 – 1925) do V.I. Lênin đề ra trong lĩnh vực nông nghiệp là gì?',
+            options: [
+              'Bãi bỏ chế độ trưng thu lương thực thừa, thay bằng thuế lương thực định ngạch cố định và cho nông dân tự do mua bán nông sản dư thừa trên thị trường',
+              'Tịch thu toàn bộ ruộng đất của nông dân để lập ngay 242.500 nông trang tập thể',
+              'Cấm hoàn toàn việc buôn bán trao đổi giữa thành thị và nông thôn',
+              'Duy trì chế độ phân phối tem phiếu hiện vật và lao động cưỡng bức'
+            ],
+            answer: 0,
+            explain: 'NEP bãi bỏ trưng thu lương thực thừa của Cộng sản thời chiến, thay bằng thuế lương thực định ngạch và khôi phục quan hệ hàng hóa – tiền tệ, giúp sản lượng lương thực tăng từ 42,2 triệu tấn (1921) lên 74,6 triệu tấn (1925).'
+          },
+          {
+            id: 'ussr_mcq3', period: 'ussr1',
+            q: 'Đến năm 1940, sau gần ba Kế hoạch 5 năm công nghiệp hóa xã hội chủ nghĩa, vị thế công nghiệp của Liên Xô thay đổi như thế nào?',
+            options: [
+              'Sản lượng công nghiệp gấp 7,7 lần năm 1913 (nhịp độ 14%/năm), chiếm 10% sản lượng công nghiệp thế giới và vươn lên đứng thứ 2 thế giới (số 1 châu Âu)',
+              'Vẫn đứng thứ 5 thế giới và chỉ chiếm 3,7% sản lượng công nghiệp toàn cầu',
+              'Giảm xuống còn 1/7 so với mức năm 1913',
+              'Chủ yếu tập trung vào công nghiệp nhẹ và dệt may xuất khẩu'
+            ],
+            answer: 0,
+            explain: 'Nhờ ưu tiên công nghiệp nặng với tốc độ kỷ lục 14%/năm, đến năm 1940 công nghiệp Liên Xô gấp 7,7 lần năm 1913, nắm 10% sản lượng công nghiệp thế giới và đứng thứ 2 thế giới.'
+          },
+          {
+            id: 'ussr_mcq4', period: 'ussr1',
+            q: 'Trong Chiến tranh Vệ quốc (1941 – 1945), kỳ tích tổ chức sản xuất nổi bật nhất của nền kinh tế Xô Viết trong giai đoạn tháng 7 đến tháng 11/1941 là gì?',
+            options: [
+              'Di dời thần tốc hơn 1.520 xí nghiệp công nghiệp lớn sang miền Đông, giúp sản lượng công nghiệp quốc phòng năm 1945 tăng 92% so với năm 1940',
+              'Nhập khẩu toàn bộ máy móc và vũ khí từ Đức và Nhật Bản',
+              'Bãi bỏ hoàn toàn chế độ tem phiếu và tăng lương gấp 10 lần',
+              'Giảm sản lượng công nghiệp quốc phòng để tập trung xuất khẩu hàng tiêu dùng'
+            ],
+            answer: 0,
+            explain: 'Dưới sự chỉ đạo của Hội đồng Quốc phòng Nhà nước, Liên Xô di dời hơn 1.520 xí nghiệp sang miền Đông chỉ trong 5 tháng (7–11/1941), tạo hậu phương vững chắc đánh bại phát xít Đức.'
+          },
+          {
+            id: 'ussr_mcq5', period: 'ussr2',
+            q: 'Trong giai đoạn đỉnh cao 1961 – 1975, thành tựu khoa học – công nghệ và phúc lợi xã hội nào của Liên Xô vượt trội so với các nước tư bản phát triển?',
+            options: [
+              'Phóng vệ tinh nhân tạo đầu tiên (4/10/1957), sở hữu 1/4 cán bộ khoa học toàn cầu và năm 1974 đạt 29,6 bác sĩ cùng 115,8 giường bệnh/10.000 dân',
+              'Năng suất lao động nông nghiệp cao gấp 4 lần nước Mỹ',
+              'Tốc độ tăng thu nhập quốc dân luôn duy trì trên 15%/năm đến tận năm 1990',
+              'Xóa bỏ hoàn toàn kế hoạch hóa tập trung từ năm 1965'
+            ],
+            answer: 0,
+            explain: 'Giai đoạn 1961–1975 Liên Xô đạt nhiều đỉnh cao về công nghiệp nặng, vũ trụ, giáo dục và y tế (29,6 bác sĩ/10.000 dân năm 1974, vượt xa Mỹ và Anh).'
+          },
+          {
+            id: 'ussr_mcq6', period: 'ussr2',
+            q: 'Vì sao chiến dịch chống nghiện rượu (5/1985) và thẩm định chất lượng nhà nước Gostpriyomka (1986) trong giai đoạn "Tăng tốc" của Gorbachev lại phản tác dụng?',
+            options: [
+              'Doanh thu bán rượu (chiếm 12–15% ngân sách) sụt giảm mạnh làm thâm hụt ngân sách, còn kiểm định cứng nhắc khiến nhiều nhà máy bị giữ hàng và giảm lương công nhân',
+              'Làm sản lượng rượu tăng gấp 10 lần và gây lạm phát 1.000% ngay năm 1985',
+              'Khiến Liên Xô phải đóng cửa toàn bộ ngành công nghiệp chế tạo máy',
+              'Làm nông dân từ bỏ hoàn toàn các nông trang tập thể ngay năm 1985'
+            ],
+            answer: 0,
+            explain: 'Chiến dịch chống rượu làm hụt 12–15% nguồn thu ngân sách nhà nước, trong khi Gostpriyomka làm đình trệ đầu ra công nghiệp, kết hợp giá dầu giảm và thảm họa Chernobyl khiến giai đoạn "Tăng tốc" thất bại.'
+          },
+          {
+            id: 'ussr_mcq7', period: 'ussr2',
+            q: 'Tình trạng khủng hoảng toàn diện của kinh tế Liên Xô vào nửa đầu năm 1991 được phản ánh qua những số liệu nào sau đây?',
+            options: [
+              'GNP giảm 10%, dự trữ vàng cạn kiệt từ 2.500 tấn xuống dưới 300 tấn, nợ nước ngoài đạt 65 tỷ USD và đồng rúp mất giá từ 0,6 rúp/USD xuống hơn 100 rúp/USD',
+              'GNP tăng 10%, dự trữ vàng đạt 5.000 tấn và không còn nợ nước ngoài',
+              'Lạm phát giảm về 0% và tỷ lệ thất nghiệp dưới 1%',
+              'Xuất khẩu tăng 37% và đồng rúp tăng giá gấp 10 lần so với USD'
+            ],
+            answer: 0,
+            explain: 'Cải tổ nửa vời và xung đột chính trị khiến kinh tế Xô Viết sụp đổ năm 1991: dự trữ vàng cạn dưới 300 tấn, nợ ngoài 65 tỷ USD, mất khả năng thanh toán và tan rã ngày 25/12/1991.'
+          },
+          {
+            id: 'ussr_mcq8', period: 'ussr3',
+            q: 'Chính sách "Liệu pháp sốc" do chính quyền Tổng thống B. Yeltsin triển khai từ năm 1992 tại Liên bang Nga bao gồm 3 trụ cột nào và gây ra hệ quả gì?',
+            options: [
+              'Tự do hóa giá cả – thương mại, tư nhân hóa quy mô lớn và thắt chặt tiền tệ; gây suy thoái sâu (GDP 1992 giảm -14,53%) và siêu lạm phát (874,62% năm 1993)',
+              'Quốc hữu hóa toàn bộ doanh nghiệp tư nhân và khôi phục chế độ tem phiếu',
+              'Cố định tỷ giá đồng rúp và cấm toàn bộ đầu tư nước ngoài',
+              'Giúp GDP Nga tăng trưởng ngay 15%/năm và xóa bỏ hoàn toàn lạm phát'
+            ],
+            answer: 0,
+            explain: 'Việc cưỡng ép chuyển đổi quá nhanh sang thị trường qua "Liệu pháp sốc" khi thiếu thể chế pháp luật, tài chính đồng bộ đã đẩy nước Nga vào suy thoái và siêu lạm phát suốt thập niên 1990.'
+          },
+          {
+            id: 'ussr_mcq9', period: 'ussr3',
+            q: 'Từ năm 2000 đến năm 2008 dưới sự lãnh đạo của Tổng thống V. Putin, quy mô GDP của Liên bang Nga đã biến đổi như thế nào?',
+            options: [
+              'Tăng hơn 6 lần từ 259,7 tỷ USD (2000) lên 1.660,8 tỷ USD (2008), đưa tỷ trọng của Nga trong kinh tế toàn cầu tăng từ 2% lên khoảng 4%',
+              'Giảm từ 460 tỷ USD xuống còn 195 tỷ USD',
+              'Không thay đổi và luôn duy trì ở mức 250 tỷ USD',
+              'Giảm liên tục 8%/năm trong suốt 8 năm'
+            ],
+            answer: 0,
+            explain: 'Nhờ củng cố thể chế nhà nước, kỷ luật tài khóa, cải cách thuế – ngân hàng và giá dầu tăng, GDP Nga tăng ngoạn mục từ 259,7 tỷ USD (2000) lên 1.660,8 tỷ USD (2008).'
+          },
+          {
+            id: 'ussr_mcq10', period: 'ussr4',
+            q: 'Bài học kinh nghiệm cốt lõi nào được rút ra cho Việt Nam từ sự thất bại của công cuộc cải tổ Liên Xô (1986–1991) và "Liệu pháp sốc" ở Nga (1992)?',
+            options: [
+              'Đổi mới kinh tế phải thận trọng, có lộ trình xây dựng đồng bộ thể chế thị trường, đồng thời giữ vững ổn định chính trị – xã hội và vai trò điều tiết vĩ mô của Nhà nước',
+              'Cần xóa bỏ ngay lập tức mọi công cụ quản lý vĩ mô của Nhà nước để thị trường tự điều tiết hoàn toàn',
+              'Cần quay trở lại cơ chế kế hoạch hóa tập trung bao cấp và phân phối bằng tem phiếu',
+              'Chỉ cần cải cách chính trị trước, không cần quan tâm đến hiệu quả kinh tế'
+            ],
+            answer: 0,
+            explain: 'Thực tiễn Liên Xô (1986–1991) và Nga (1992) chứng minh rằng buông lỏng quản lý nhà nước hoặc cải cách thiếu lộ trình sẽ gây hỗn loạn; do đó Việt Nam kiên định đổi mới từng bước vững chắc gắn với ổn định chính trị.'
+          }
+        ],
+        tf: [
+          {
+            id: 'ussr_tf1', period: 'ussr1',
+            statement: 'Chính sách "Kinh tế Cộng sản thời chiến" (1918–1920) đã giúp nước Nga Xô Viết phục hồi sản lượng công nghiệp tăng gấp 7 lần so với năm 1913.',
+            isTrue: false,
+            explain: 'SAI. Cộng sản thời chiến giúp huy động nguồn lực thắng nội chiến nhưng làm kiệt quệ sản xuất: sản lượng công nghiệp năm 1920 giảm xuống chỉ còn 1/7 so với năm 1913.'
+          },
+          {
+            id: 'ussr_tf2', period: 'ussr1',
+            statement: 'Trong Chính sách Kinh tế Mới (NEP), Nhà nước Xô Viết vẫn nắm giữ các mạch máu kinh tế then chốt (công nghiệp nặng, ngân hàng, đường sắt, độc quyền ngoại thương) trong khi cho phép tư nhân kinh doanh xí nghiệp nhỏ và thương nghiệp bán lẻ.',
+            isTrue: true,
+            explain: 'ĐÚNG. NEP là mô hình kinh tế nhiều thành phần quá độ dưới sự điều tiết của Nhà nước vô sản nắm giữ các "đài chỉ huy" kinh tế.'
+          },
+          {
+            id: 'ussr_tf3', period: 'ussr2',
+            statement: 'Tốc độ tăng thu nhập quốc dân của Liên Xô giảm liên tục qua 4 kỳ Kế hoạch 5 năm từ 7,8% (1966–1970) xuống 5,7% (1971–1975), 4,3% (1976–1980) và 3,5% (1981–1985).',
+            isTrue: true,
+            explain: 'ĐÚNG. Sự suy giảm liên tục này phản ánh mâu thuẫn gay gắt giữa yêu cầu phát triển theo chiều sâu với cơ chế kế hoạch hóa tập trung xơ cứng.'
+          },
+          {
+            id: 'ussr_tf4', period: 'ussr2',
+            statement: 'Vào giữa những năm 1970, năng suất lao động trong ngành nông nghiệp của Liên Xô đã vượt qua nước Mỹ và đạt mức 125% so với Mỹ.',
+            isTrue: false,
+            explain: 'SAI. Vào giữa thập niên 1970, năng suất lao động công nghiệp của Liên Xô chỉ bằng 53% so với Mỹ, và năng suất lao động nông nghiệp chỉ đạt 25% so với Mỹ.'
+          },
+          {
+            id: 'ussr_tf5', period: 'ussr3',
+            statement: 'Sau khi Liên Xô tan rã năm 1991, Liên bang Nga kế thừa di sản nhưng đã bị mất đi 23,8% lãnh thổ, 48,5% dân số và 41% GDP so với Liên Xô cũ.',
+            isTrue: true,
+            explain: 'ĐÚNG. Sự đứt gãy chuỗi cung ứng và không gian kinh tế giữa 15 nước cộng hòa cũ là một nguyên nhân lớn khiến kinh tế Nga suy thoái sâu đầu thập niên 1990.'
+          },
+          {
+            id: 'ussr_tf6', period: 'ussr3',
+            statement: 'Năm 2023, mặc dù chịu nhiều lệnh trừng phạt từ phương Tây, tăng trưởng kinh tế của Nga vẫn đạt 3,6% (cao hơn mức tăng trung bình của thế giới) nhưng đang đối mặt với lạm phát cao (~7%) và thiếu hụt lao động.',
+            isTrue: true,
+            explain: 'ĐÚNG. Kinh tế Nga phục hồi tốt nhờ kích thích công nghiệp quốc phòng và chuyển hướng thương mại, song đang chịu áp lực thiếu hụt lao động và lạm phát buộc NHTW Nga nâng lãi suất lên 16% (2024).'
+          }
+        ],
+        flashcards: [
+          { id: 'ussr_fc1', period: 'ussr1', periodLabel: '1917 – 1955', cat: 'Cộng sản thời chiến', front: 'Chính sách "Kinh tế Cộng sản thời chiến" (1918 – 1920)', back: 'Trưng thu lương thực thừa, quốc hữu hóa xí nghiệp nhỏ (5–10 công nhân), xóa bỏ ngân hàng – tiền tệ, phân phối tem phiếu. Giúp thắng nội chiến nhưng làm công nghiệp 1920 còn 1/7 năm 1913.', note: 'Là biện pháp hành chính cưỡng bức bất đắc dĩ trong thời chiến, không thể duy trì lâu dài.' },
+          { id: 'ussr_fc2', period: 'ussr1', periodLabel: '1917 – 1955', cat: 'Chính sách NEP', front: 'Chính sách Kinh tế Mới – NEP (1921 – 1925) của V.I. Lênin', back: 'Thay trưng thu bằng thuế lương thực định ngạch; cho tự do buôn bán nông sản thừa; cho tư nhân thuê xí nghiệp nhỏ; khôi phục tiền tệ – ngân hàng và hạch toán kinh tế xí nghiệp quốc doanh.', note: 'Lương thực tăng từ 42,2 triệu tấn (1921) lên 74,6 triệu tấn (1925). Bài học lớn cho Đổi mới ở Việt Nam.' },
+          { id: 'ussr_fc3', period: 'ussr1', periodLabel: '1917 – 1955', cat: 'Công nghiệp hóa', front: 'Ba Kế hoạch 5 năm & Vị thế công nghiệp số 2 thế giới (1940)', back: 'Xây 6.000 xí nghiệp lớn trong hai KH 5 năm đầu (1928–1937); đến năm 1940 công nghiệp gấp 7,7 lần năm 1913 (tăng 14%/năm), chiếm 10% sản lượng công nghiệp toàn cầu, đứng thứ 2 thế giới.', note: 'Đặc điểm: ưu tiên công nghiệp nặng, tích lũy hoàn toàn từ nội lực, gắn với tập thể hóa nông nghiệp.' },
+          { id: 'ussr_fc4', period: 'ussr1', periodLabel: '1917 – 1955', cat: 'Chiến tranh Vệ quốc', front: 'Cuộc di dời >1.520 xí nghiệp sang miền Đông (1941)', back: 'Từ tháng 7 đến 11/1941, Liên Xô di dời thần tốc >1.520 xí nghiệp lớn sang vùng Ural – Siberia, giúp sản lượng công nghiệp quốc phòng 1945 tăng 92% so với 1940.', note: 'Chiến tranh gây tổn thất 20 triệu người chết và 678 tỷ rúp tài sản.' },
+          { id: 'ussr_fc5', period: 'ussr2', periodLabel: '1955 – 1991', cat: 'Đỉnh cao 1961–1975', front: 'Thành tựu công nghiệp, vũ trụ và an sinh xã hội Liên Xô', back: 'Công nghiệp 1975 gấp 17 lần năm 1940; phóng vệ tinh Sputnik (4/10/1957); sở hữu 1/4 cán bộ khoa học thế giới; y tế đạt 29,6 bác sĩ và 115,8 giường bệnh/10.000 dân (1974).', note: 'Chi tiêu phúc lợi chiếm 23,2% NMP (1970), vượt Anh (20,7%) và Mỹ (17,0%).' },
+          { id: 'ussr_fc6', period: 'ussr2', periodLabel: '1955 – 1991', cat: 'Dấu hiệu trì trệ', front: 'Suy giảm tăng trưởng giai đoạn 1966 – 1985', back: 'Tốc độ tăng thu nhập quốc dân giảm đều: 7,8% (1966–1970) → 5,7% (1971–1975) → 4,3% (1976–1980) → 3,5% (1981–1985). Năng suất công nghiệp chỉ bằng 53% Mỹ, nông nghiệp bằng 25% Mỹ.', note: 'Do duy trì cơ chế tập trung xơ cứng, chậm chuyển sang phát triển theo chiều sâu.' },
+          { id: 'ussr_fc7', period: 'ussr2', periodLabel: '1955 – 1991', cat: 'Cải tổ 1985–1991', front: 'Ba giai đoạn Cải tổ (Perestroika) & Sự tan rã (25/12/1991)', back: '1) Tăng tốc (1985–1987); 2) Cải tổ bán phần với Luật Xí nghiệp NN 1987 & Luật HTX 1988; 3) Mất kiểm soát (1990–1991): vàng cạn dưới 300 tấn, nợ ngoài 65 tỷ USD, đồng rúp mất giá >100 rúp/USD.', note: 'Tình trạng "vừa không có kế hoạch, vừa không có thị trường" dẫn đến tan rã 25/12/1991.' },
+          { id: 'ussr_fc8', period: 'ussr3', periodLabel: '1991 – Nay', cat: 'Hậu Liên Xô (1992–1999)', front: '"Liệu pháp sốc" của Tổng thống B. Yeltsin', back: 'Tự do hóa giá cả, tư nhân hóa ồ ạt (Luật 7/1991) và thắt chặt tiền tệ thiếu thể chế đồng bộ khiến GDP giảm -14,53% (1992), lạm phát 874,62% (1993) và khủng hoảng đồng rúp 1998.', note: 'GDP Nga sụt từ 460,2 tỷ USD (1992) xuống đáy 195,9 tỷ USD (1999).' },
+          { id: 'ussr_fc9', period: 'ussr3', periodLabel: '1991 – Nay', cat: 'Nga thời V. Putin', front: 'Phục hồi kinh tế Nga dưới thời Tổng thống V. Putin (2000 – Nay)', back: 'Củng cố quản lý nhà nước, kỷ luật tài khóa và cải cách thuế giúp GDP Nga tăng từ 259,7 tỷ USD (2000) lên 1.660,8 tỷ USD (2008); năm 2023 tăng 3,6% vượt qua sức ép cấm vận.', note: 'Hiện đối mặt thiếu hụt lao động và lạm phát ~7% (lãi suất 16% năm 2024).' },
+          { id: 'ussr_fc10', period: 'ussr4', periodLabel: 'Bài học Việt Nam', cat: 'Vận dụng thực tiễn', front: '3 Bài học cốt lõi từ Liên Xô đối với Việt Nam', back: '1) Cơ cấu kinh tế cân đối, gắn với phúc lợi nhân dân; 2) Tôn trọng quy luật thị trường kết hợp điều tiết vĩ mô; 3) Đổi mới từng bước thận trọng đi đôi với giữ vững ổn định chính trị – xã hội.', note: 'Giúp Việt Nam tránh cả sai lầm bao cấp lẫn "liệu pháp sốc" khi xây dựng KTTT định hướng XHCN.' }
+        ]
+      },
+
+      // ==================== 4. KINH TẾ NHẬT BẢN ====================
+      jp: {
+        id: 'jp',
+        flag: '🇯🇵',
+        shortName: 'Nhật Bản',
+        title: 'Lịch Sử Kinh Tế Nhật Bản (Thời Tokugawa – 1945 & Bài Học Phát Triển)',
+        subtitle: 'Kinh tế Nhật Bản (Tokugawa–1945) • Tài liệu Nhóm 2 KHEH1105',
+        badge: 'Chuyên đề 4 • Lịch Sử Kinh Tế Nhật Bản (NEU)',
+        heroDesc: 'Khám phá phép màu chuyển đổi cơ cấu của Nhật Bản từ một quốc gia phong kiến "bế quan tỏa cảng" dưới Mạc phủ Tokugawa (1603–1867) trở thành cường quốc công nghiệp duy nhất ở châu Á thông qua Cải cách Minh Trị (1868), Cách mạng công nghiệp, hệ thống tập đoàn độc quyền Zaibatsu, đến quá trình quân sự hóa dẫn tới sụp đổ năm 1945 và những bài học quý giá cho Việt Nam.',
+        knowledge: [
+          {
+            id: 'jp1',
+            periodTag: 'Giai đoạn 1603 – 1867',
+            title: 'Chương 1: Kinh tế - xã hội Nhật Bản thời kỳ phong kiến Tokugawa (1603 – 1867)',
+            summary: 'Cấu trúc tập quyền phân phong gần 300 lãnh địa, chính sách "bế quan tỏa cảng" nhưng bên trong đã nảy sinh mạnh mẽ kinh tế hàng hóa, đô thị Edo – Osaka – Kyoto và nền giáo dục phổ cập.',
+            accent: 'amber',
+            sections: [
+              {
+                heading: 'I. Cấu trúc phong kiến Tokugawa & Những tiền đề chuyển đổi bên trong',
+                blocks: [
+                  {
+                    subtitle: '1. Nông nghiệp chia cắt & Chế độ "Bế quan tỏa cảng" (Sakoku)',
+                    points: [
+                      'Mạc phủ Tokugawa (1603–1867) duy trì gần 300 lãnh địa (han) với trật tự đẳng cấp Sĩ – Nông – Công – Thương. Đến năm 1860, gần 80% dân số làm nông nghiệp và phải nộp địa tô nặng khoảng 50% sản lượng thu hoạch bằng hiện vật.',
+                      'Mỗi lãnh địa đặt trạm thuế riêng, kiểm soát đi lại và thực hiện "bế quan tỏa cảng" (chỉ giao thương hạn chế qua cảng Nagasaki), tạo chi phí giao dịch cao và thị trường quốc gia chưa thống nhất.'
+                    ]
+                  },
+                  {
+                    subtitle: '2. Sự trỗi dậy của thương mại nội địa, đô thị và giáo dục (Tiền đề cho Minh Trị)',
+                    points: [
+                      'Chế độ Sankin-kotai (lãnh chúa luân phiên cư trú giữa lãnh địa và kinh đô Edo) vô tình thúc đẩy giao thông, vận tải, tiền tệ và hệ thống tài chính – tín dụng của tầng lớp thương nhân (như gia tộc Mitsui, Sumitomo).',
+                      'Đô thị hóa sớm: Năm 1721, Edo đạt ~500.000 dân, Kyoto >400.000 dân và Osaka ~300.000–400.000 dân ("Nhà bếp của thiên hạ" – trung tâm thương mại và công trường thủ công).',
+                      'Tiền đề nhân lực: Hệ thống trường tư thục Terakoya phát triển rộng khắp giúp tỷ lệ biết chữ của nam giới Nhật Bản cuối thời Tokugawa đạt tới 40–50% (cao hàng đầu thế giới đương thời).'
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'jp2',
+            periodTag: 'Giai đoạn 1868 – 1913',
+            title: 'Chương 2: Cải cách Minh Trị (1868), Cách mạng công nghiệp & Tập đoàn Zaibatsu',
+            summary: 'Cuộc Duy tân Minh Trị với khẩu hiệu "Phú quốc cường binh – Thực nghiệp hưng bang", vai trò "bà đỡ" của Nhà nước rồi tư nhân hóa cho các tập đoàn Zaibatsu.',
+            accent: 'red',
+            sections: [
+              {
+                heading: 'I. Cải cách thể chế, Giáo dục & Hai giai đoạn Cách mạng công nghiệp',
+                blocks: [
+                  {
+                    subtitle: '1. Cải cách Minh Trị (1868) & Tác động của giáo dục',
+                    points: [
+                      'Sau khi bị tàu chiến Mỹ (Perry, 1853) ép mở cửa và ký các hiệp ước bất bình đẳng, Minh Trị Duy tân (1868) bãi bỏ chế độ lãnh địa (1871), xóa bỏ rào cản đi lại – phường hội, cải cách thuế đất (1873, thu bằng tiền mặt 3% giá trị đất, cung cấp >80% nguồn thu ngân sách ban đầu để đầu tư công nghiệp).',
+                      'Thống nhất tiền tệ với đồng Yên (1871) và lập Ngân hàng Trung ương Nhật Bản (1882).',
+                      'Giáo dục là động lực cốt lõi: Đạo luật Giáo dục 1872 phổ cập tiểu học (tỷ lệ đi học đạt >95% đầu thế kỷ XX), cử du học sinh sang phương Tây và thuê chuyên gia nước ngoài chuyển giao công nghệ.'
+                    ]
+                  },
+                  {
+                    subtitle: '2. Cách mạng công nghiệp & Sự hình thành các tổ chức độc quyền Zaibatsu',
+                    points: [
+                      'Giai đoạn 1 (1870s–1880s): Nhà nước trực tiếp bỏ vốn xây dựng các "xí nghiệp mẫu" (dệt tơ Tomioka, đóng tàu, khai mỏ, đường sắt), sau đó bán rẻ lại cho tư nhân từ năm 1880 (trừ quân giới và đường sắt chiến lược).',
+                      'Giai đoạn 2 (1890s–1913): Công nghiệp nhẹ (dệt sợi bông, tơ tằm xuất khẩu) tích lũy ngoại tệ để nhập máy móc phát triển công nghiệp nặng (nhà máy gang thép Yawata 1901).',
+                      'Sự hình thành Zaibatsu ("Tài phiệt"): Các tập đoàn gia đình đa ngành khổng lồ sở hữu ngân hàng, thương mại, khai mỏ, đóng tàu và công nghiệp nặng (tiêu biểu là "Tứ đại Zaibatsu": Mitsui, Mitsubishi, Sumitomo, Yasuda), có quan hệ mật thiết với chính phủ.'
+                    ],
+                    table: {
+                      caption: 'Bảng JP.1: Cơ chế chuyển đổi kinh tế Nhật Bản thời Minh Trị (1868 – 1913)',
+                      headers: ['Lĩnh vực / Công cụ', 'Chính sách của Nhà nước Minh Trị', 'Kết quả & Ý nghĩa kinh tế'],
+                      rows: [
+                        ['Cải cách thuế đất (1873)', 'Chuyển thuế hiện vật sang tiền mặt (3% giá trị đất)', 'Tạo nguồn tích lũy vốn ban đầu (>80% ngân sách) chuyển từ nông nghiệp sang công nghiệp.'],
+                        ['Tài chính – Tiền tệ', 'Phát hành đồng Yên (1871), lập NHTW Nhật Bản (1882)', 'Thống nhất thị trường tiền tệ quốc gia và ổn định tín dụng công nghiệp.'],
+                        ['Công nghiệp & Tư nhân hóa', 'Lập "xí nghiệp mẫu" rồi chuyển nhượng cho tư nhân (1880)', 'Nuôi dưỡng tầng lớp doanh nhân và hình thành các tập đoàn Zaibatsu.'],
+                        ['Giáo dục & Công nghệ', 'Phổ cập giáo dục (1872), nhập khẩu công nghệ phương Tây', 'Tỷ lệ đi học >95%, tiếp thu và cải tiến nhanh công nghệ hiện đại.']
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'jp3',
+            periodTag: 'Giai đoạn 1914 – 1945',
+            title: 'Chương 3: Kinh tế Nhật Bản trong và sau Thế chiến I đến Quân sự hóa & Sụp đổ (1914 – 1945)',
+            summary: 'Bùng nổ xuất khẩu trong Thế chiến I, khủng hoảng tài chính Showa (1927) & Đại suy thoái (1929–1931), quân sự hóa nền kinh tế thập niên 1930 và sụp đổ hoàn toàn năm 1945.',
+            accent: 'blue',
+            sections: [
+              {
+                heading: 'I. Chu kỳ Bùng nổ – Khủng hoảng (1914–1931) & Kinh tế thời chiến (1931–1945)',
+                blocks: [
+                  {
+                    subtitle: '1. Thế chiến I (1914–1918) & Khủng hoảng thập niên 1920',
+                    points: [
+                      'Trong Thế chiến I, tận dụng việc các cường quốc châu Âu sa lầy chiến tranh, Nhật Bản chiếm lĩnh thị trường châu Á và cung cấp hàng hóa cho phe Đồng minh: sản lượng công nghiệp tăng gần 5 lần, xuất khẩu tăng hơn 3 lần, biến Nhật Bản từ nước nợ 1,1 tỷ Yên (1914) thành chủ nợ 2,77 tỷ Yên (1920).',
+                      'Thập niên 1920: Kinh tế rơi vào bất ổn do động đất Kanto (1923), khủng hoảng ngân hàng Showa (1927) và Đại suy thoái thế giới (1929–1931) khiến giá tơ tằm xuất khẩu lao dốc, nông thôn bần cùng hóa và làm tập trung quyền lực mạnh hơn vào tay các Zaibatsu.'
+                    ]
+                  },
+                  {
+                    subtitle: '2. Quân sự hóa nền kinh tế (1931 – 1945) & Thất bại năm 1945',
+                    points: [
+                      'Từ sự kiện Mãn Châu (1931) và chiến tranh Trung – Nhật (1937), Nhật Bản chuyển sang "Kinh tế thời chiến" với Luật Tổng động viên quốc gia (1938): ưu tiên tuyệt đối công nghiệp nặng và quân giới (chiếm >70% sản lượng công nghiệp năm 1941), cắt giảm hàng tiêu dùng.',
+                      'Hậu quả năm 1945: Khi Thế chiến II kết thúc (8/1945), Nhật Bản mất toàn bộ thuộc địa, 40% cơ sở hạ tầng đô thị bị phá hủy, sản lượng công nghiệp chỉ còn ~10–14% mức trước chiến tranh (1934–1936), lạm phát phi mã và nạn đói đe dọa nghiêm trọng.'
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'jp4',
+            periodTag: 'Mô hình & Bài học',
+            title: 'Chương 4: Phân tích mô hình kinh tế Nhật Bản & Bài học tham khảo cho Việt Nam',
+            summary: 'Đánh giá cơ chế phối hợp Nhà nước – Doanh nghiệp – Giáo dục của Nhật Bản và rút ra các bài học có điều kiện cho công cuộc công nghiệp hóa tại Việt Nam.',
+            accent: 'slate',
+            sections: [
+              {
+                heading: 'I. Cơ chế phát triển Nhật Bản & Giá trị tham khảo đối với Việt Nam',
+                blocks: [
+                  {
+                    subtitle: '1. Hai mặt của mô hình phát triển Nhật Bản trước năm 1945',
+                    points: [
+                      'Thành công thể chế: Nhà nước đóng vai trò kiến tạo (xây hạ tầng, lập xí nghiệp mẫu, bảo hộ có chọn lọc), kết hợp đầu tư mạnh cho giáo dục, tiếp nhận công nghệ phương Tây và định hướng xuất khẩu giúp một nước nghèo tài nguyên công nghiệp hóa thần tốc.',
+                      'Giới hạn lịch sử: Chuyển dịch nguồn thu quá mức từ nông nghiệp (thuế đất nặng), quyền lực kinh tế tập trung quá độ vào các tập đoàn độc quyền Zaibatsu thiếu cạnh tranh bình đẳng, và đặc biệt là gắn công nghiệp hóa với quân sự hóa, bành trướng dẫn tới thảm họa năm 1945.'
+                    ]
+                  },
+                  {
+                    subtitle: '2. Bài học kinh nghiệm cho quá trình công nghiệp hóa ở Việt Nam',
+                    points: [
+                      'Thứ nhất, nâng cao năng lực kiến tạo của Nhà nước: đầu tư đi trước vào hạ tầng chiến lược và hỗ trợ doanh nghiệp nội địa tiếp nhận, làm chủ công nghệ nhập khẩu.',
+                      'Thứ hai, coi giáo dục – đào tạo nguồn nhân lực chất lượng cao là quốc sách hàng đầu để bù đắp hạn chế về vốn và tài nguyên.',
+                      'Thứ ba, kiểm soát quyền lực độc quyền, bảo đảm môi trường cạnh tranh bình đẳng và trách nhiệm giải trình của các tập đoàn kinh tế.',
+                      'Thứ tư, gắn tăng trưởng công nghiệp với hài hòa nông thôn – đô thị, nâng cao phúc lợi xã hội và kiên định đường lối hợp tác quốc tế hòa bình, bền vững.'
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        mcq: [
+          {
+            id: 'jp_mcq1', period: 'jp1',
+            q: 'Dưới thời Mạc phủ Tokugawa (1603 – 1867), đặc điểm cơ bản của nền kinh tế nông nghiệp và thị trường Nhật Bản là gì?',
+            options: [
+              'Gần 80% dân số làm nông nghiệp nộp địa tô hiện vật ~50% sản lượng; thị trường bị chia cắt bởi gần 300 lãnh địa và chính sách "bế quan tỏa cảng"',
+              'Thương mại quốc tế tự do hoàn toàn với tất cả các nước châu Âu và châu Mỹ',
+              'Công nghiệp nặng chiếm trên 70% GDP và không còn giai cấp võ sĩ',
+              'Nông dân hoàn toàn được miễn thuế ruộng đất và tự do di chuyển giữa các lãnh địa'
+            ],
+            answer: 0,
+            explain: 'Thời Tokugawa duy trì gần 300 lãnh địa phân phong, thu địa tô bằng thóc ~50% và thực hiện "bế quan tỏa cảng", tạo chi phí giao dịch cao và chia cắt thị trường.'
+          },
+          {
+            id: 'jp_mcq2', period: 'jp1',
+            q: 'Yếu tố tiền đề quan trọng nào đã hình thành ngay trong lòng xã hội Nhật Bản cuối thời Tokugawa giúp nước này tiếp thu nhanh cải cách sau năm 1868?',
+            options: [
+              'Sự phát triển của đô thị lớn (Edo, Osaka, Kyoto), tầng lớp thương nhân tích lũy vốn và hệ thống trường tư thục Terakoya giúp tỷ lệ biết chữ nam giới đạt 40–50%',
+              'Hệ thống đường sắt cao tốc đã phủ kín toàn bộ lãnh thổ Nhật Bản từ thế kỷ XVII',
+              'Nguồn tài nguyên dầu mỏ và quặng sắt dồi dào bậc nhất châu Á',
+              'Sự viện trợ vốn không hoàn lại từ nước Mỹ suốt 250 năm'
+            ],
+            answer: 0,
+            explain: 'Chế độ luân phiên cư trú Sankin-kotai thúc đẩy giao thương đô thị (Osaka là trung tâm thương mại), cùng mạng lưới giáo dục Terakoya tạo nền tảng nhân lực rất tốt cho Minh Trị Duy tân.'
+          },
+          {
+            id: 'jp_mcq3', period: 'jp2',
+            q: 'Trong Cải cách Minh Trị (1868), nguồn vốn tích lũy ban đầu chủ yếu nhất của Nhà nước để xây dựng hạ tầng và công nghiệp đến từ đâu?',
+            options: [
+              'Cải cách thuế đất năm 1873 (thu bằng tiền mặt 3% giá trị đất, đóng góp trên 80% nguồn thu ngân sách nhà nước thời kỳ đầu)',
+              'Vay nợ khổng lồ từ các ngân hàng thương mại ở Anh và Pháp',
+              'Xuất khẩu ô tô và thiết bị điện tử sang thị trường Mỹ',
+              'Thuế thu nhập cá nhân của tầng lớp công nhân đô thị'
+            ],
+            answer: 0,
+            explain: 'Nhật Bản hạn chế vay nợ nước ngoài để tránh lệ thuộc, thay vào đó dùng Cải cách thuế đất (1873) chuyển nguồn thu từ nông nghiệp sang đầu tư công nghiệp.'
+          },
+          {
+            id: 'jp_mcq4', period: 'jp2',
+            q: 'Chính sách công nghiệp hóa đặc trưng của chính phủ Minh Trị trong thập niên 1870 – 1880 là gì?',
+            options: [
+              'Nhà nước trực tiếp bỏ vốn lập các "xí nghiệp mẫu" hiện đại, sau đó từ năm 1880 bán rẻ lại cho tư nhân để hình thành các tập đoàn Zaibatsu',
+              'Quốc hữu hóa vĩnh viễn 100% các cơ sở sản xuất và cấm tư nhân kinh doanh',
+              'Chỉ đầu tư vào nông nghiệp và cấm nhập khẩu máy móc phương Tây',
+              'Giao toàn bộ ngành đường sắt và ngân hàng cho các công ty nước ngoài sở hữu'
+            ],
+            answer: 0,
+            explain: 'Chính phủ Minh Trị đóng vai trò "bà đỡ" xây dựng xí nghiệp mẫu (như nhà máy dệt tơ Tomioka) rồi tư nhân hóa cho các gia tộc tư sản, thúc đẩy sự ra đời của Zaibatsu.'
+          },
+          {
+            id: 'jp_mcq5', period: 'jp2',
+            q: 'Thuật ngữ "Zaibatsu" trong lịch sử kinh tế Nhật Bản dùng để chỉ tổ chức kinh tế nào?',
+            options: [
+              'Các tập đoàn độc quyền gia đình đa ngành khổng lồ (như Mitsui, Mitsubishi, Sumitomo, Yasuda) kiểm soát cả ngân hàng, thương mại và công nghiệp',
+              'Các hợp tác xã nông nghiệp quy mô nhỏ ở vùng nông thôn Tokugawa',
+              'Các nghiệp đoàn của công nhân dệt may tại thành phố Osaka',
+              'Các trường học tư thục dạy chữ cho con em nông dân thời phong kiến'
+            ],
+            answer: 0,
+            explain: 'Zaibatsu ("Tài phiệt") là cấu trúc tập đoàn độc quyền đa ngành theo dòng họ có ngân hàng riêng ở trung tâm, giữ vai trò trụ cột trong công nghiệp hóa Nhật Bản.'
+          },
+          {
+            id: 'jp_mcq6', period: 'jp3',
+            q: 'Chiến tranh thế giới thứ nhất (1914 – 1918) đã tạo ra bước ngoặt tài chính – thương mại nào cho kinh tế Nhật Bản?',
+            options: [
+              'Sản lượng công nghiệp tăng gần 5 lần, xuất khẩu tăng hơn 3 lần, đưa Nhật Bản từ nước nợ 1,1 tỷ Yên (1914) thành chủ nợ 2,77 tỷ Yên (1920)',
+              'Kinh tế Nhật Bản bị chiến tranh tàn phá nặng nề và mất hết thị trường châu Á',
+              'Nhật Bản phải vay nợ thêm 10 tỷ Yên từ các nước Tây Âu',
+              'Ngành dệt may và đóng tàu Nhật Bản ngừng hoạt động hoàn toàn'
+            ],
+            answer: 0,
+            explain: 'Lợi dụng các cường quốc châu Âu bận chiến tranh, hàng hóa Nhật Bản chiếm lĩnh thị trường châu Á, giúp Nhật tích lũy ngoại tệ lớn và trở thành nước chủ nợ.'
+          },
+          {
+            id: 'jp_mcq7', period: 'jp3',
+            q: 'Trong giai đoạn quân sự hóa nền kinh tế (1931 – 1945), cơ cấu công nghiệp và hậu quả kinh tế của Nhật Bản vào năm 1945 diễn biến như thế nào?',
+            options: [
+              'Công nghiệp nặng và quân giới chiếm >70% sản lượng công nghiệp (1941); đến năm 1945 công nghiệp sụp đổ chỉ còn ~10–14% mức trước chiến tranh',
+              'Công nghiệp nhẹ và hàng tiêu dùng chiếm 90% sản lượng và đời sống người dân rất sung túc',
+              'Hạ tầng đô thị Nhật Bản hoàn toàn nguyên vẹn khi Thế chiến II kết thúc',
+              'Nhật Bản giữ lại được toàn bộ thuộc địa ở châu Á sau năm 1945'
+            ],
+            answer: 0,
+            explain: 'Luật Tổng động viên quốc gia (1938) dồn toàn lực cho chiến tranh khiến công nghiệp dân dụng kiệt quệ, và thất bại năm 1945 đã tàn phá 40% đô thị cùng ~90% năng lực sản xuất công nghiệp.'
+          },
+          {
+            id: 'jp_mcq8', period: 'jp4',
+            q: 'Bài học cảnh tỉnh quan trọng nhất rút ra cho Việt Nam từ hạn chế của mô hình phát triển Nhật Bản trước năm 1945 là gì?',
+            options: [
+              'Cần kiểm soát quyền lực độc quyền, bảo đảm cạnh tranh bình đẳng và gắn tăng trưởng công nghiệp với phúc lợi xã hội, phát triển bền vững thay vì chạy theo quân sự hóa',
+              'Cần tập trung toàn bộ quyền lực kinh tế vào một vài tập đoàn gia đình độc quyền',
+              'Cần đánh thuế nông nghiệp thật nặng để chuyển hết vốn sang công nghiệp quân sự',
+              'Cần thực hiện chính sách bế quan tỏa cảng để bảo vệ sản xuất trong nước'
+            ],
+            answer: 0,
+            explain: 'Mô hình Nhật Bản trước 1945 cho thấy nếu tăng trưởng bị chi phối bởi độc quyền Zaibatsu và mục tiêu quân sự hóa, phúc lợi xã hội sẽ suy giảm và dẫn tới sụp đổ.'
+          }
+        ],
+        tf: [
+          {
+            id: 'jp_tf1', period: 'jp1',
+            statement: 'Chính sách bắt buộc các lãnh chúa luân phiên cư trú giữa lãnh địa và kinh đô Edo (Sankin-kotai) thời Tokugawa đã vô tình thúc đẩy giao thông, thương mại nội địa và hệ thống đô thị phát triển.',
+            isTrue: true,
+            explain: 'ĐÚNG. Việc di chuyển và sinh hoạt của hàng trăm đoàn tùy tùng lãnh chúa tại Edo đã kích thích mạnh mẽ vận tải, tiền tệ và kinh tế hàng hóa.'
+          },
+          {
+            id: 'jp_tf2', period: 'jp2',
+            statement: 'Cuộc Cải cách Minh Trị (1868) đã tiến hành công nghiệp hóa thành công chủ yếu nhờ vay vốn ồ ạt từ các ngân hàng thực dân phương Tây.',
+            isTrue: false,
+            explain: 'SAI. Nhật Bản rất cảnh giác với nguy cơ lệ thuộc nợ nước ngoài nên chủ yếu huy động vốn tích lũy nội địa thông qua Cải cách thuế đất (1873) và tiết kiệm trong nước.'
+          },
+          {
+            id: 'jp_tf3', period: 'jp2',
+            statement: 'Đạo luật Giáo dục năm 1872 của chính phủ Minh Trị đã giúp Nhật Bản phổ cập giáo dục tiểu học (tỷ lệ đi học >95% đầu thế kỷ XX), tạo nguồn nhân lực kỹ thuật cho công nghiệp hóa.',
+            isTrue: true,
+            explain: 'ĐÚNG. Đầu tư đi trước cho giáo dục và du học kỹ thuật là chìa khóa giúp Nhật Bản làm chủ công nghệ phương Tây trong thời gian ngắn.'
+          },
+          {
+            id: 'jp_tf4', period: 'jp3',
+            statement: 'Cuộc Đại suy thoái thế giới (1929 – 1931) hoàn toàn không ảnh hưởng đến kinh tế Nhật Bản vì Nhật Bản không xuất khẩu hàng hóa ra thị trường quốc tế.',
+            isTrue: false,
+            explain: 'SAI. Do xuất khẩu tơ tằm và vải bông sang Mỹ – châu Á sụt giảm mạnh trong Đại suy thoái 1929–1931, nông thôn Nhật Bản khủng hoảng trầm trọng và thúc đẩy giới quân phiệt bành trướng.'
+          },
+          {
+            id: 'jp_tf5', period: 'jp4',
+            statement: 'Kinh nghiệm của Nhật Bản cho thấy Nhà nước có thể đóng vai trò kiến tạo thông qua xây dựng hạ tầng, giáo dục và chuyển giao công nghệ, nhưng cần kiểm soát độc quyền và bảo đảm cạnh tranh bình đẳng.',
+            isTrue: true,
+            explain: 'ĐÚNG. Đây là bài học thể chế cốt lõi được đúc kết từ cả thành công lẫn giới hạn của mô hình kinh tế Nhật Bản.'
+          }
+        ],
+        flashcards: [
+          { id: 'jp_fc1', period: 'jp1', periodLabel: '1603 – 1867', cat: 'Thời Tokugawa', front: 'Kinh tế Tokugawa: Bế quan tỏa cảng & Đô thị Edo – Osaka', back: 'Duy trì gần 300 lãnh địa, thu địa tô ~50% bằng thóc và bế quan tỏa cảng; nhưng chế độ luân phiên cư trú (Sankin-kotai) thúc đẩy thương mại đô thị (Edo 500.000 dân, Osaka là trung tâm thương mại) và giáo dục Terakoya.', note: 'Tỷ lệ biết chữ nam giới đạt 40–50%, tạo tiền đề nhân lực quý giá cho Duy tân Minh Trị.' },
+          { id: 'jp_fc2', period: 'jp2', periodLabel: '1868 – 1913', cat: 'Minh Trị Duy tân', front: 'Cải cách thuế đất (1873) & Đồng Yên (1871)', back: 'Bãi bỏ lãnh địa phong kiến, thống nhất tiền tệ với đồng Yên (1871), lập NHTW Nhật Bản (1882) và cải cách thuế đất (1873) thu bằng tiền mặt 3% giá trị đất, cung cấp >80% ngân sách ban đầu.', note: 'Chuyển tích lũy từ nông nghiệp sang đầu tư công nghiệp mà không lệ thuộc nợ nước ngoài.' },
+          { id: 'jp_fc3', period: 'jp2', periodLabel: '1868 – 1913', cat: 'Công nghiệp hóa', front: '"Xí nghiệp mẫu" của Nhà nước & Tư nhân hóa (1880)', back: 'Nhà nước bỏ vốn lập các nhà máy hiện đại (dệt tơ Tomioka, đóng tàu, đường sắt) để dẫn dắt kỹ thuật, sau đó từ năm 1880 bán rẻ lại cho tư nhân.', note: 'Thúc đẩy tầng lớp doanh nhân trưởng thành và hình thành các tập đoàn Zaibatsu.' },
+          { id: 'jp_fc4', period: 'jp2', periodLabel: '1868 – 1913', cat: 'Tập đoàn độc quyền', front: 'Hệ thống tập đoàn độc quyền Zaibatsu ("Tứ đại tài phiệt")', back: 'Các tập đoàn gia đình đa ngành khổng lồ (Mitsui, Mitsubishi, Sumitomo, Yasuda) có ngân hàng riêng ở trung tâm, chi phối tài chính, thương mại, khai mỏ và công nghiệp nặng.', note: 'Vừa là động lực công nghiệp hóa nhanh, vừa gây tập trung quyền lực kinh tế quá độ.' },
+          { id: 'jp_fc5', period: 'jp2', periodLabel: '1868 – 1913', cat: 'Giáo dục & Nhân lực', front: 'Đạo luật Giáo dục 1872 của Nhật Bản', back: 'Phổ cập giáo dục tiểu học toàn quốc (tỷ lệ đi học vượt 95% đầu thế kỷ XX), kết hợp cử du học sinh và thuê chuyên gia phương Tây đào tạo kỹ sư, quản lý.', note: 'Biến nguồn nhân lực có kỷ luật và trình độ thành lợi thế cạnh tranh cốt lõi của Nhật Bản.' },
+          { id: 'jp_fc6', period: 'jp3', periodLabel: '1914 – 1945', cat: 'Thế chiến I', front: 'Bước nhảy vọt của Nhật Bản trong Thế chiến I (1914 – 1918)', back: 'Tận dụng châu Âu sa lầy chiến tranh, công nghiệp Nhật tăng gần 5 lần, xuất khẩu tăng >3 lần, chuyển từ con nợ 1,1 tỷ Yên (1914) thành chủ nợ 2,77 tỷ Yên (1920).', note: 'Mở rộng mạnh công nghiệp nặng, hóa chất và vận tải biển.' },
+          { id: 'jp_fc7', period: 'jp3', periodLabel: '1914 – 1945', cat: 'Kinh tế thời chiến', front: 'Quân sự hóa nền kinh tế (1931 – 1945) & Sụp đổ năm 1945', back: 'Luật Tổng động viên quốc gia (1938) đẩy công nghiệp nặng và quân giới lên >70% sản lượng công nghiệp (1941). Thất bại năm 1945 phá hủy 40% đô thị, công nghiệp chỉ còn ~10–14% mức trước chiến tranh.', note: 'Bài học về hệ lụy của mô hình tăng trưởng gắn với độc quyền và chiến tranh bành trướng.' },
+          { id: 'jp_fc8', period: 'jp4', periodLabel: 'Bài học Việt Nam', cat: 'Kinh nghiệm thể chế', front: 'Bài học từ kinh tế Nhật Bản cho Việt Nam', back: '1) Nhà nước kiến tạo hạ tầng và chuyển giao công nghệ; 2) Giáo dục & nhân lực là quốc sách hàng đầu; 3) Kiểm soát độc quyền, bảo đảm cạnh tranh bình đẳng; 4) Gắn tăng trưởng với phúc lợi và hòa bình.', note: 'Vận dụng ở cấp độ cơ chế thể chế, không sao chép rập khuôn.' }
+        ]
+      },
+
+      // ==================== 5. KINH TẾ TRUNG QUỐC ====================
+      cn: {
+        id: 'cn',
+        flag: '🇨🇳',
+        shortName: 'Trung Quốc',
+        title: 'Lịch Sử Kinh Tế Trung Quốc (Trước 1949 – Nay)',
+        subtitle: 'Kinh tế Trung Quốc (Trước 1949–nay) • Tài liệu Nhóm 5 KHEH1105',
+        badge: 'Chuyên đề 5 • Lịch Sử Kinh Tế Trung Quốc (NEU)',
+        heroDesc: 'Phân tích tiến trình chuyển mình lịch sử của nền kinh tế lớn thứ hai thế giới: từ nền kinh tế phong kiến tự nhiên – nửa thuộc địa (trước 1949), qua thời kỳ kế hoạch hóa tập trung, "Đại nhảy vọt" (1958–1965) và Cách mạng Văn hóa (1966–1976), đến bước ngoặt Cải cách Mở cửa năm 1978, lập các Đặc khu kinh tế (Thâm Quyến), gia nhập WTO (2001) và thách thức chuyển đổi mô hình tăng trưởng hiện nay.',
+        knowledge: [
+          {
+            id: 'cn1',
+            periodTag: 'Giai đoạn Trước 1949',
+            title: 'Chương 1: Kinh tế Trung Quốc trước năm 1949 (Phong kiến & Nửa thuộc địa)',
+            summary: 'Nền kinh tế tự nhiên nông nghiệp – tiểu thủ công nghiệp tự cung tự cấp, chịu sự xâm nhập của tư bản phương Tây, phân hóa ruộng đất sâu sắc và siêu lạm phát đồng Pháp tệ (Fabi) cuối thập niên 1940.',
+            accent: 'amber',
+            sections: [
+              {
+                heading: 'I. Đặc trưng kinh tế – xã hội Trung Quốc trước ngày 1/10/1949',
+                blocks: [
+                  {
+                    subtitle: '1. Cơ cấu lạc hậu, bất bình đẳng ruộng đất & Siêu lạm phát đồng Fabi',
+                    points: [
+                      'Trước khi nước CHND Trung Hoa thành lập (1/10/1949), kinh tế Trung Quốc mang tính tự nhiên, lấy nông nghiệp làm nền tảng; công nghiệp chỉ chiếm 10% tổng giá trị sản lượng công – nông nghiệp (thép đứng thứ 26, dầu mỏ thứ 27, điện thứ 25 thế giới).',
+                      'Phân hóa ruộng đất nghiêm trọng: Dưới 10% dân số (địa chủ và phú nông) sở hữu hơn 70% đất canh tác, trong khi ~90% dân số (nông dân) chỉ sở hữu dưới 30% đất. Sản lượng lương thực năm 1949 chỉ đạt 100–164 triệu tấn.',
+                      'Hạ tầng thô sơ (chỉ có 21.800 km đường sắt và 0,05 máy điện thoại/100 dân) và khủng hoảng tiền tệ trầm trọng khi đồng Pháp tệ (Fabi) của Quốc dân Đảng rơi vào siêu lạm phát cuối thập niên 1940.'
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'cn2',
+            periodTag: 'Giai đoạn 1949 – 1978',
+            title: 'Chương 2: Kinh tế Trung Quốc thời kỳ kế hoạch hóa tập trung (1949 – 1978)',
+            summary: 'Khôi phục kinh tế và KH 5 năm lần I (1949–1957), thảm họa "Đại nhảy vọt" và điều chỉnh (1958–1965), biến động "Đại Cách mạng Văn hóa" (1966–1976) và giai đoạn quá độ "Bốn hiện đại hóa" (1976–1978).',
+            accent: 'red',
+            sections: [
+              {
+                heading: 'I. Khôi phục kinh tế (1949–1957) & Hai biến động lớn (1958–1976)',
+                blocks: [
+                  {
+                    subtitle: '1. Khôi phục kinh tế (1949–1952) & Kế hoạch 5 năm lần thứ nhất (1953–1957)',
+                    points: [
+                      '1949–1952: Hoàn thành cải cách ruộng đất cuối năm 1952, quốc hữu hóa tư bản nước ngoài và tư sản mại bản, ổn định giá cả và tiền tệ.',
+                      '1953–1957: Hoàn thành cải tạo XHCN vào nửa đầu năm 1956; công nghiệp hóa ưu tiên công nghiệp nặng với sự giúp đỡ của Liên Xô xây dựng 200 công trình xương sống; nông nghiệp tăng 4,5%/năm đưa sản lượng lương thực năm 1957 đạt 185 triệu tấn.'
+                    ]
+                  },
+                  {
+                    subtitle: '2. "Đại nhảy vọt" (1958–1965), Cách mạng Văn hóa (1966–1976) & Bốn hiện đại hóa (1976–1978)',
+                    points: [
+                      '"Đại nhảy vọt" (1958–1960): Với khẩu hiệu "vượt Anh, đuổi Mỹ", sáp nhập nông thôn thành 26.000 công xã nhân dân (xóa bỏ đất tư, lập nhà ăn tập thể), dựng lò luyện thép "thổ" và thổi phồng sản lượng ngũ cốc (báo cáo ảo 375 triệu tấn trong khi thực tế ~200 triệu tấn). Hệ quả: lương thực 1959–1961 giảm còn 140–150 triệu tấn, gây nạn đói làm 15–45 triệu người chết. Giai đoạn 1961–1965 điều chỉnh theo "Điều lệ 60 điều" và phương châm "điều chỉnh, củng cố, bổ sung, nâng cao".',
+                      'Cách mạng Văn hóa (1966–1976): Đặt đấu tranh giai cấp lên hàng đầu, làm gián đoạn giáo dục đại học và nghiên cứu khoa học 10 năm, đầu tư dàn trải vào vùng nội địa "Tuyến 3" kém hiệu quả kinh tế.',
+                      'Giai đoạn "Bốn hiện đại hóa" (1976–1978): Dưới sự lãnh đạo của Hoa Quốc Phong, triển khai mục tiêu hiện đại hóa nông nghiệp, công nghiệp, quốc phòng, KH-KT nhưng còn nóng vội nhập khẩu thiết bị vượt khả năng ngoại tệ, mở đường cho bước ngoặt Hội nghị TW 3 khóa XI (12/1978).'
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'cn3',
+            periodTag: 'Giai đoạn 1978 – Nay',
+            title: 'Chương 3: Công cuộc Cải cách Mở cửa & Thành tựu vươn lên siêu cường (1978 – Nay)',
+            summary: 'Khởi đầu từ Hội nghị TW 3 khóa XI (12/1978) của Đặng Tiểu Bình: khoán hộ nông nghiệp, lập 4 Đặc khu kinh tế (1980), xác lập Kinh tế thị trường XHCN (1992) và gia nhập WTO (11/12/2001).',
+            accent: 'blue',
+            sections: [
+              {
+                heading: 'I. Lộ trình Cải cách Mở cửa & Những thành tựu kinh tế đột phá',
+                blocks: [
+                  {
+                    subtitle: '1. Bốn chặng đường Cải cách Mở cửa (1978 – Nay)',
+                    points: [
+                      '1978–1991 (Khởi đầu cải cách): Giải thể công xã nhân dân, áp dụng khoán trách nhiệm hộ gia đình (1979); năm 1980 lập 4 Đặc khu kinh tế đầu tiên (Thâm Quyến, Chu Hải, Sán Đầu, Hạ Môn) – điển hình là Thâm Quyến tăng trưởng GDP bình quân 20,7%/năm (từ 270 triệu NDT năm 1980 lên 2.690,27 tỷ NDT năm 2019).',
+                      '1992–2001 (Xây dựng KTTT XHCN): Đại hội XIV (10/1992) và Hội nghị TW 3 khóa XIV (1993) xác lập mô hình "Kinh tế thị trường xã hội chủ nghĩa", cải cách doanh nghiệp nhà nước, phát triển xí nghiệp hương trấn (thu hút 130 triệu lao động năm 1996) và thị trường chứng khoán Thượng Hải, Thâm Quyến.',
+                      '2001–2012 (Hội nhập sâu rộng): Ngày 11/12/2001, Trung Quốc trở thành thành viên thứ 143 của WTO, vươn lên thành "công xưởng thế giới" và nền kinh tế lớn thứ 2 toàn cầu.',
+                      '2012–Nay (Điều chỉnh mô hình): Chuyển sang trạng thái "bình thường mới" và "phát triển chất lượng cao", đẩy mạnh công nghệ cao (AI, xe điện, bán dẫn), sáng kiến Vành đai và Con đường (ODI đạt 192,2 tỷ USD năm 2024).'
+                    ],
+                    table: {
+                      caption: 'Bảng CN.1: Một số thành tựu tiêu biểu của Trung Quốc thời kỳ Cải cách Mở cửa (1978 – Nay)',
+                      headers: ['Lĩnh vực', 'Cột mốc / Chỉ tiêu thống kê', 'Ý nghĩa phát triển'],
+                      rows: [
+                        ['Nông nghiệp', 'Sản lượng lương thực tăng từ 304,7 tr tấn (1978) lên 528,7 tr tấn (2008)', 'Giải quyết vững chắc an ninh lương thực cho hơn 1,4 tỷ dân.'],
+                        ['Công nghiệp & R&D', 'Chi phí R&D doanh nghiệp tăng từ 65 tỷ NDT (2001) lên gần 400 tỷ NDT (2008)', 'Chuyển dịch từ gia công giá rẻ sang điện tử, viễn thông, AI, vũ trụ.'],
+                        ['Ngoại thương', 'Xuất khẩu năm 2025 đạt kỷ lục 3.771 tỷ USD (tổng XNK >6.000 tỷ USD)', 'Giữ vững vị thế quốc gia thương mại hàng hóa lớn nhất thế giới.'],
+                        ['Đầu tư ra nước ngoài', 'Năm 2024 đạt 192,2 tỷ USD (11,9% dòng vốn ODI toàn cầu) tại 190 quốc gia', 'Chuyển từ nước tiếp nhận FDI sang cường quốc xuất khẩu tư bản.']
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'cn4',
+            periodTag: 'Thách thức & Bài học',
+            title: 'Chương 4: Hạn chế của kinh tế Trung Quốc & Bài học kinh nghiệm cho Việt Nam',
+            summary: 'Nhận diện các thách thức cơ cấu (hệ số ICOR tăng, hệ số Gini 0,46–0,49, ô nhiễm môi trường, khủng hoảng BĐS và kinh tế "hai tốc độ") cùng bài học tham khảo cho Việt Nam.',
+            accent: 'slate',
+            sections: [
+              {
+                heading: 'I. Những hạn chế cơ cấu hiện nay & Bài học đối với Việt Nam',
+                blocks: [
+                  {
+                    subtitle: '1. Bốn hạn chế cơ cấu & Thách thức kinh tế "Hai tốc độ" gần đây',
+                    points: [
+                      'Tăng trưởng dựa nhiều vào vốn đầu tư (40–45% GDP) trong khi tiêu dùng hộ gia đình chỉ chiếm ~40% GDP; hệ số ICOR tăng, dư thừa công suất (thép, xi măng) và nợ chính quyền địa phương cao.',
+                      'Bất bình đẳng thu nhập và vùng miền: Hệ số Gini tăng từ ~0,3 đầu thập niên 1980 lên 0,46–0,49 (vượt ngưỡng cảnh báo 0,4); thu nhập thành thị gấp ~2,5 lần nông thôn do rào cản chế độ hộ khẩu.',
+                      'Cạn kiệt tài nguyên và ô nhiễm môi trường (phụ thuộc >50% năng lượng than đá, bụi mịn PM2.5), buộc Trung Quốc đặt mục tiêu đạt đỉnh phát thải trước 2030 và trung hòa carbon trước 2060.',
+                      'Thách thức hiện nay: Khủng hoảng bất động sản dư cung (dân số giảm 3,39 triệu người năm 2025), tiêu dùng nội địa ảm đạm (áp lực giảm phát), thất nghiệp thanh niên 16–24 tuổi ở mức 17–19% và mô hình kinh tế "Hai tốc độ" (xuất khẩu công nghệ cao bùng nổ >< cầu nội địa suy yếu).'
+                    ]
+                  },
+                  {
+                    subtitle: '2. Bài học kinh nghiệm tham khảo cho Việt Nam',
+                    points: [
+                      'Áp dụng sáng tạo cơ chế khoán hộ nông nghiệp (Khoán 10 ở Việt Nam), giải phóng sức sản xuất nông thôn.',
+                      'Kiên trì phương châm cải cách từng bước thận trọng ("dò đá qua sông"), thử nghiệm mô hình mới (khu công nghiệp, khu kinh tế ven biển) trước khi nhân rộng, tránh liệu pháp sốc.',
+                      'Cải cách doanh nghiệp nhà nước, phát triển mạnh kinh tế tư nhân và chủ động hội nhập quốc tế (WTO, các FTA).',
+                      'Chủ động phòng tránh các điểm nghẽn của Trung Quốc: nâng cao chất lượng tăng trưởng (TFP), kích cầu tiêu dùng nội địa, kiểm soát bong bóng bất động sản, bảo vệ môi trường và thu hẹp khoảng cách giàu nghèo.'
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        mcq: [
+          {
+            id: 'cn_mcq1', period: 'cn1',
+            q: 'Trước khi nước Cộng hòa Nhân dân Trung Hoa thành lập (1/10/1949), tình trạng sở hữu ruộng đất và cơ cấu công – nông nghiệp của Trung Quốc như thế nào?',
+            options: [
+              'Dưới 10% dân số (địa chủ, phú nông) sở hữu >70% đất canh tác; công nghiệp chỉ chiếm 10% tổng sản lượng công – nông nghiệp và đồng Pháp tệ (Fabi) siêu lạm phát',
+              'Nông dân sở hữu 90% ruộng đất và công nghiệp chiếm 60% GDP',
+              'Trung Quốc đứng thứ 2 thế giới về sản lượng thép và điện năng',
+              'Không có tình trạng lạm phát và mạng lưới đường sắt phủ kín toàn quốc'
+            ],
+            answer: 0,
+            explain: 'Trước năm 1949, kinh tế Trung Quốc lạc hậu, nửa phong kiến: địa chủ phú nông (<10% dân số) chiếm >70% ruộng đất, công nghiệp chỉ chiếm 10% và đồng Fabi mất giá nghiêm trọng.'
+          },
+          {
+            id: 'cn_mcq2', period: 'cn2',
+            q: 'Trong phong trào "Đại nhảy vọt" (1958 – 1960), biện pháp tổ chức kinh tế – xã hội nào ở nông thôn đã triệt tiêu động lực lao động và góp phần gây ra nạn đói lớn (1959 – 1961)?',
+            options: [
+              'Sáp nhập hợp tác xã thành 26.000 công xã nhân dân, xóa bỏ đất tư, ăn tập thể ở nhà ăn công cộng, dựng lò luyện thép "thổ" và thu mua lương thực theo sản lượng báo cáo "ảo"',
+              'Giao quyền sử dụng đất lâu dài cho từng hộ gia đình nông dân',
+              'Chuyển toàn bộ lao động công nghiệp về làm nông nghiệp và nhập khẩu 100 triệu tấn lương thực',
+              'Xóa bỏ hoàn toàn công nghiệp nặng để tập trung sản xuất hàng tiêu dùng'
+            ],
+            answer: 0,
+            explain: 'Công xã hóa cực đoan, luyện thép "thổ" lãng phí tài nguyên và "phong trào thổi phồng" sản lượng khiến nông nghiệp sụp đổ (lương thực giảm còn 140–150 triệu tấn), gây nạn đói 15–45 triệu người chết.'
+          },
+          {
+            id: 'cn_mcq3', period: 'cn2',
+            q: 'Chiến lược "Tuyến 3" được Trung Quốc đẩy mạnh trong giai đoạn Cách mạng Văn hóa (1966 – 1976) có nội dung và hạn chế kinh tế gì?',
+            options: [
+              'Xây dựng các cơ sở công nghiệp quốc phòng ở vùng sâu nội địa để tránh bị tấn công, nhưng làm chi phí đầu tư tăng vọt và hiệu quả kinh tế thấp do xa trung tâm giao thông – thị trường',
+              'Xây dựng 4 đặc khu kinh tế ở vùng duyên hải phía Đông để thu hút FDI',
+              'Đóng cửa toàn bộ các nhà máy luyện kim và cơ khí trên cả nước',
+              'Tập trung đầu tư 100% vào nông nghiệp xuất khẩu ở đồng bằng duyên hải'
+            ],
+            answer: 0,
+            explain: 'Chiến lược "Tuyến 3" phân tán công nghiệp vào vùng núi nội địa vì mục tiêu quốc phòng nhưng làm giảm hiệu quả phân bổ nguồn lực và gây mất cân đối cơ cấu.'
+          },
+          {
+            id: 'cn_mcq4', period: 'cn3',
+            q: 'Sự kiện lịch sử nào được xem là bước ngoặt mở đầu công cuộc Cải cách và Mở cửa của Trung Quốc dưới sự thúc đẩy của Đặng Tiểu Bình?',
+            options: [
+              'Hội nghị Trung ương 3 khóa XI của Đảng Cộng sản Trung Quốc (tháng 12/1978)',
+              'Hội nghị Lư Sơn (năm 1959)',
+              'Đại hội đại biểu toàn quốc lần thứ VIII (năm 1958)',
+              'Sự kiện Trung Quốc gia nhập WTO (năm 2001)'
+            ],
+            answer: 0,
+            explain: 'Hội nghị TW 3 khóa XI (12/1978) chấm dứt lấy đấu tranh giai cấp làm cương lĩnh, chuyển trọng tâm sang xây dựng kinh tế và mở đầu Cải cách Mở cửa.'
+          },
+          {
+            id: 'cn_mcq5', period: 'cn3',
+            q: 'Bốn Đặc khu kinh tế đầu tiên được Trung Quốc thành lập vào năm 1980 nhằm thử nghiệm chính sách mở cửa, thu hút vốn và công nghệ nước ngoài là những địa phương nào?',
+            options: [
+              'Thâm Quyến, Chu Hải, Sán Đầu (tỉnh Quảng Đông) và Hạ Môn (tỉnh Phúc Kiến)',
+              'Bắc Kinh, Thượng Hải, Thiên Tân và Trùng Khánh',
+              'Vũ Hán, Thành Đô, Tây An và Côn Minh',
+              'Hồng Kông, Ma Cao, Đài Loan và Hải Nam'
+            ],
+            answer: 0,
+            explain: 'Năm 1980 Trung Quốc lập 4 đặc khu kinh tế đầu tiên là Thâm Quyến, Chu Hải, Sán Đầu và Hạ Môn; trong đó Thâm Quyến đạt tăng trưởng GDP bình quân 20,7%/năm giai đoạn 1980–2019.'
+          },
+          {
+            id: 'cn_mcq6', period: 'cn3',
+            q: 'Trung Quốc chính thức gia nhập Tổ chức Thương mại Thế giới (WTO) vào ngày tháng năm nào và trở thành thành viên thứ bao nhiêu?',
+            options: [
+              'Ngày 11/12/2001, là thành viên thứ 143 của WTO',
+              'Ngày 1/10/1978, là thành viên sáng lập WTO',
+              'Ngày 1/1/1995, là thành viên thứ 100 của WTO',
+              'Ngày 11/1/2007, là thành viên thứ 150 của WTO'
+            ],
+            answer: 0,
+            explain: 'Ngày 11/12/2001, Trung Quốc gia nhập WTO (thành viên thứ 143), tạo cú hích đưa Trung Quốc trở thành trung tâm sản xuất và xuất khẩu lớn nhất thế giới.'
+          },
+          {
+            id: 'cn_mcq7', period: 'cn4',
+            q: 'Khái niệm nền kinh tế "Hai tốc độ" mô tả thực trạng nào của kinh tế Trung Quốc những năm gần đây?',
+            options: [
+              'Sự đối lập giữa một bên là xuất khẩu và công nghiệp công nghệ cao (xe điện, AI, bán dẫn) bùng nổ mạnh mẽ, với một bên là tiêu dùng nội địa trì trệ và khủng hoảng bất động sản kéo dài',
+              'Miền Tây Trung Quốc tăng trưởng gấp đôi các tỉnh duyên hải phía Đông',
+              'Nông nghiệp tăng trưởng 20%/năm trong khi công nghiệp tăng trưởng âm',
+              'Khu vực doanh nghiệp nhà nước tăng trưởng nhanh gấp 5 lần khu vực tư nhân'
+            ],
+            answer: 0,
+            explain: 'Nền kinh tế "Hai tốc độ" phản ánh sự mất cân đối khi động lực xuất khẩu và công nghệ cao tăng trưởng nhanh nhưng cầu tiêu dùng trong nước yếu do khủng hoảng bất động sản bào mòn tài sản hộ gia đình.'
+          },
+          {
+            id: 'cn_mcq8', period: 'cn4',
+            q: 'Chỉ số Gini về bất bình đẳng thu nhập của Trung Quốc từ đầu thập niên 1980 đến những năm 2000–2010 đã biến đổi như thế nào?',
+            options: [
+              'Tăng từ khoảng 0,3 lên mức 0,46 – 0,49 (vượt ngưỡng cảnh báo bất bình đẳng quốc tế là 0,4), thu nhập thành thị gấp ~2,5 lần nông thôn',
+              'Giảm từ 0,5 xuống còn 0,15 và xóa bỏ hoàn toàn chênh lệch thành thị – nông thôn',
+              'Luôn giữ ổn định ở mức 0,25 suốt 40 năm cải cách',
+              'Thu nhập nông thôn cao gấp 2,5 lần thu nhập thành thị'
+            ],
+            answer: 0,
+            explain: 'Chiến lược "để một bộ phận giàu lên trước", ưu tiên vùng duyên hải và chế độ hộ khẩu khiến hệ số Gini tăng lên 0,46–0,49, thúc đẩy Trung Quốc đề ra chủ trương "thịnh vượng chung".'
+          }
+        ],
+        tf: [
+          {
+            id: 'cn_tf1', period: 'cn2',
+            statement: 'Trong giai đoạn "Đại nhảy vọt" (1958–1960), việc cán bộ địa phương thổi phồng sản lượng ngũ cốc lên 375 triệu tấn (so với thực tế ~200 triệu tấn) đã khiến Nhà nước thu mua quá mức và đẩy nông thôn vào nạn đói thảm khốc.',
+            isTrue: true,
+            explain: 'ĐÚNG. "Phong trào thổi phồng" tạo ra số liệu ảo khiến định mức thu mua lương thực của Nhà nước vượt quá khả năng chịu đựng của nông dân, làm trầm trọng thêm nạn đói 1959–1961.'
+          },
+          {
+            id: 'cn_tf2', period: 'cn3',
+            statement: 'Trong cơ chế khoán trách nhiệm hộ gia đình từ năm 1979 ở Trung Quốc, quyền sở hữu đất đai được tư nhân hóa hoàn toàn cho từng hộ nông dân tự do mua bán.',
+            isTrue: false,
+            explain: 'SAI. Theo cơ chế khoán hộ của Trung Quốc, quyền sở hữu đất đai vẫn thuộc về tập thể, còn quyền sử dụng và tự chủ sản xuất được giao cho các hộ nông dân.'
+          },
+          {
+            id: 'cn_tf3', period: 'cn3',
+            statement: 'Các xí nghiệp hương trấn phát triển mạnh mẽ ở nông thôn Trung Quốc thập niên 1980–1990 đã thu hút tới 130 triệu lao động vào năm 1996, góp phần công nghiệp hóa nông thôn tại chỗ.',
+            isTrue: true,
+            explain: 'ĐÚNG. Xí nghiệp hương trấn (từ 88 triệu lao động năm 1987 lên 130 triệu năm 1996) đóng vai trò cầu nối chuyển dịch lao động nông thôn sang công nghiệp, dịch vụ.'
+          },
+          {
+            id: 'cn_tf4', period: 'cn4',
+            statement: 'Mô hình tăng trưởng của Trung Quốc sau cải cách có đặc điểm là tỷ lệ tiêu dùng hộ gia đình chiếm tới 70% GDP, cao hơn hẳn tỷ lệ đầu tư.',
+            isTrue: false,
+            explain: 'SAI. Ngược lại với Mỹ (tiêu dùng ~70% GDP), mô hình tăng trưởng của Trung Quốc dựa nhiều vào đầu tư (40–45% GDP) và xuất khẩu, trong khi tiêu dùng hộ gia đình chỉ chiếm khoảng 40% GDP.'
+          },
+          {
+            id: 'cn_tf5', period: 'cn4',
+            statement: 'Việt Nam đã vận dụng sáng tạo bài học cải cách từng bước thận trọng ("dò đá qua sông") và cơ chế khoán hộ nông nghiệp của Trung Quốc, tránh được cú sốc sụp đổ thể chế như Liên Xô.',
+            isTrue: true,
+            explain: 'ĐÚNG. Việt Nam học hỏi kinh nghiệm thử nghiệm quy mô nhỏ trước khi nhân rộng, cải cách doanh nghiệp nhà nước, phát triển kinh tế tư nhân và mở cửa thu hút FDI.'
+          }
+        ],
+        flashcards: [
+          { id: 'cn_fc1', period: 'cn1', periodLabel: 'Trước 1949', cat: 'Nền tảng xuất phát', front: 'Kinh tế Trung Quốc trước năm 1949 & Siêu lạm phát đồng Fabi', back: 'Nông nghiệp tự nhiên lạc hậu (<10% dân số địa chủ phú nông nắm >70% đất); công nghiệp chỉ chiếm 10% sản lượng công – nông nghiệp; đồng Pháp tệ (Fabi) của Quốc dân Đảng siêu lạm phát cuối thập niên 1940.', note: 'Tạo bối cảnh cấp bách cho Cải cách ruộng đất và khôi phục kinh tế giai đoạn 1949–1952.' },
+          { id: 'cn_fc2', period: 'cn2', periodLabel: '1949 – 1978', cat: 'Khôi phục & KH 5 năm I', front: 'Kế hoạch 5 năm lần thứ nhất của Trung Quốc (1953 – 1957)', back: 'Hoàn thành cải tạo XHCN nửa đầu năm 1956; ưu tiên công nghiệp nặng với 200 công trình xương sống do Liên Xô viện trợ; nông nghiệp tăng 4,5%/năm đạt 185 triệu tấn lương thực (1957).', note: 'Xác lập chế độ sở hữu XHCN nhưng cơ sở vật chất kỹ thuật còn thấp.' },
+          { id: 'cn_fc3', period: 'cn2', periodLabel: '1949 – 1978', cat: 'Sai lầm tả khuynh', front: 'Phong trào "Đại nhảy vọt" (1958 – 1960) & Công xã nhân dân', back: 'Huy động ồ ạt lập 26.000 công xã nhân dân, luyện thép "thổ" và thổi phồng sản lượng ngũ cốc lên 375 triệu tấn (thực tế ~200 triệu tấn), dẫn tới nạn đói làm 15–45 triệu người chết.', note: 'Giai đoạn 1961–1965 phải điều chỉnh theo "Điều lệ 60 điều", khôi phục đất tự lưu và giải tán nhà ăn tập thể.' },
+          { id: 'cn_fc4', period: 'cn2', periodLabel: '1949 – 1978', cat: 'Biến động 1966–1976', front: 'Đại Cách mạng Văn hóa (1966 – 1976) & Chiến lược "Tuyến 3"', back: 'Đặt đấu tranh giai cấp lên trên kinh tế, làm gián đoạn giáo dục – khoa học 10 năm; đầu tư công nghiệp dàn trải vào vùng núi nội địa "Tuyến 3" hiệu quả kinh tế thấp.', note: 'Đẩy nền kinh tế rơi vào tình trạng bế tắc "tử, lãn, cùng" trước năm 1978.' },
+          { id: 'cn_fc5', period: 'cn3', periodLabel: '1978 – Nay', cat: 'Bước ngoặt 1978', front: 'Hội nghị TW 3 khóa XI (12/1978) & Khoán hộ nông nghiệp', back: 'Mở đường Cải cách Mở cửa dưới sự thúc đẩy của Đặng Tiểu Bình; giải thể công xã nhân dân, giao quyền sử dụng đất cho hộ nông dân (sở hữu vẫn thuộc tập thể).', note: 'Sản lượng lương thực tăng từ 304,7 triệu tấn (1978) lên 528,7 triệu tấn (2008).' },
+          { id: 'cn_fc6', period: 'cn3', periodLabel: '1978 – Nay', cat: 'Mở cửa thu hút FDI', front: 'Bốn Đặc khu kinh tế đầu tiên (1980) & Kỳ tích Thâm Quyến', back: 'Thành lập năm 1980 tại Thâm Quyến, Chu Hải, Sán Đầu và Hạ Môn với cơ chế ưu đãi thu hút FDI. GDP Thâm Quyến tăng từ 270 triệu NDT (1980) lên 2.690,27 tỷ NDT (2019), tăng trưởng 20,7%/năm.', note: 'Tạo đầu tàu công nghiệp hóa hướng về xuất khẩu.' },
+          { id: 'cn_fc7', period: 'cn3', periodLabel: '1978 – Nay', cat: 'Hội nhập WTO', front: 'Kinh tế thị trường XHCN (1992) & Gia nhập WTO (11/12/2001)', back: 'Đại hội XIV (1992) xác lập mục tiêu Kinh tế thị trường XHCN; ngày 11/12/2001 Trung Quốc gia nhập WTO (thành viên thứ 143), trở thành công xưởng thế giới và nền kinh tế lớn thứ 2 toàn cầu.', note: 'Xuất khẩu năm 2025 đạt kỷ lục 3.771 tỷ USD; đầu tư ra nước ngoài đạt 192,2 tỷ USD (2024).' },
+          { id: 'cn_fc8', period: 'cn4', periodLabel: 'Thách thức & Bài học', cat: 'Hạn chế cơ cấu', front: 'Kinh tế "Hai tốc độ" & Những thách thức hiện nay của Trung Quốc', back: 'Xuất khẩu công nghệ cao (AI, xe điện) bùng nổ nhưng cầu nội địa ảm đạm do khủng hoảng bất động sản dư cung, dân số giảm (giảm 3,39 triệu người năm 2025), hệ số Gini 0,46–0,49 và thất nghiệp thanh niên 17–19%.', note: 'Bài học cho Việt Nam: "dò đá qua sông", nâng cao chất lượng tăng trưởng và kích cầu nội địa.' }
+        ]
+      }
+    };
+
     // ==================== 4. STATE & LOCALSTORAGE ====================
-    const STORAGE_KEY = 'vn_econ_history_1858_1985_v2';
+    const STORAGE_KEY = 'vn_world_econ_history_kheh1105_v3';
     let appState = {
+      activeCountry: 'vn',    // 'vn' | 'us' | 'ussr' | 'jp' | 'cn'
       activeTab: 'home',
-      readPeriods: [],        // ['p1', 'p2', ...]
-      masteredCards: [],      // ['fc1', 'fc2', ...]
-      bestMcqScore: null,     // { correct: number, total: number }
-      bestTfScore: null,      // { correct: number, total: number }
-      wrongQuestionIds: []    // ['mcq3', 'tf5', ...] - persisted wrong questions for targeted review
+      readPeriods: [],        // ['p1', 'us1', 'ussr1', ...]
+      masteredCards: [],      // ['fc1', 'us_fc1', ...]
+      bestScoresByCountry: {
+        vn: { mcq: null, tf: null },
+        us: { mcq: null, tf: null },
+        ussr: { mcq: null, tf: null },
+        jp: { mcq: null, tf: null },
+        cn: { mcq: null, tf: null }
+      },
+      wrongQuestionIds: []    // ['mcq3', 'us_mcq1', ...]
     };
 
     // Runtime UI state
@@ -1895,24 +2963,35 @@
     let contentSearchQuery = '';
 
     let practiceMode = 'mcq';       // 'mcq' | 'tf'
-    let practicePeriod = 'all';     // 'all' | 'p1' | 'p2' | 'p3' | 'p4'
-    let practiceScope = 'all';      // 'all' | 'rand15' | 'rand30' | 'wrong'
-    let activePracticeList = [];    // Current working list of questions (supports shuffling & random subsets)
-    let practiceAnswers = {};       // { qId: userAnswer }
+    let practicePeriod = 'all';     // 'all' | specific period id
+    let practiceScope = 'all';      // 'all' | 'rand10' | 'rand15' | 'wrong'
+    let activePracticeList = [];
+    let practiceAnswers = {};
     let practiceSubmitted = false;
 
     let fcPeriod = 'all';
     let fcUnmasteredOnly = false;
-    let fcDeck = [...FLASHCARDS_DATA];
+    let fcDeck = [];
     let fcIndex = 0;
     let fcIsFlipped = false;
+
+    function getCurrentCountryData() {
+      return WORLD_COUNTRIES_DATA[appState.activeCountry] || WORLD_COUNTRIES_DATA.vn;
+    }
 
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          appState = { ...appState, ...parsed };
+          appState = {
+            ...appState,
+            ...parsed,
+            bestScoresByCountry: {
+              ...appState.bestScoresByCountry,
+              ...(parsed.bestScoresByCountry || {})
+            }
+          };
         }
       } catch (e) {
         console.error('Lỗi đọc localStorage:', e);
@@ -1928,7 +3007,47 @@
       updateDashboardUI();
     }
 
-    // ==================== 5. NAVIGATION & DASHBOARD ====================
+    // ==================== 5. COUNTRY & TAB NAVIGATION ====================
+    function switchCountry(countryId) {
+      if (!WORLD_COUNTRIES_DATA[countryId]) return;
+      appState.activeCountry = countryId;
+
+      // Reset per-country sub-filters
+      contentFilterPeriod = 'all';
+      contentSearchQuery = '';
+      const searchInput = document.getElementById('content-search-input');
+      if (searchInput) searchInput.value = '';
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+
+      practicePeriod = 'all';
+      practiceScope = 'all';
+      fcPeriod = 'all';
+      fcUnmasteredOnly = false;
+      const fcCheckbox = document.getElementById('fc-unmastered-only');
+      if (fcCheckbox) fcCheckbox.checked = false;
+
+      // Update top country selector buttons
+      document.querySelectorAll('.country-tab-btn').forEach(btn => {
+        if (btn.dataset.country === countryId) {
+          btn.className = 'country-tab-btn px-3.5 py-1.5 rounded-full text-xs font-bold transition shrink-0 bg-amber-500 text-slate-950 shadow';
+        } else {
+          btn.className = 'country-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 bg-neu-800 text-slate-200 hover:bg-slate-700 border border-slate-600/70';
+        }
+      });
+
+      saveState();
+      renderCountryOverview();
+      renderContentPeriodPills();
+      renderKnowledgeArticles();
+      renderPracticePeriodPills();
+      rebuildPracticeDeck(false);
+      renderPractice();
+      renderFlashcardPeriodPills();
+      rebuildFlashcardDeck();
+      renderFlashcard();
+    }
+
     function switchTab(tabId) {
       appState.activeTab = tabId;
       ['home', 'content', 'practice', 'flashcard'].forEach(t => {
@@ -1945,12 +3064,19 @@
         }
       });
 
-      if (tabId === 'content') renderKnowledgeArticles();
+      if (tabId === 'content') {
+        renderContentPeriodPills();
+        renderKnowledgeArticles();
+      }
       if (tabId === 'practice') {
+        renderPracticePeriodPills();
         if (activePracticeList.length === 0) rebuildPracticeDeck(false);
         renderPractice();
       }
-      if (tabId === 'flashcard') renderFlashcard();
+      if (tabId === 'flashcard') {
+        renderFlashcardPeriodPills();
+        renderFlashcard();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1959,50 +3085,143 @@
       filterContentPeriod(periodId);
     }
 
-    function updateDashboardUI() {
-      // Read periods
-      const readCount = appState.readPeriods.length;
-      document.getElementById('dash-read-count').textContent = `${readCount} / 4`;
-      document.getElementById('dash-read-bar').style.width = `${(readCount / 4) * 100}%`;
+    function renderCountryOverview() {
+      const c = getCurrentCountryData();
+      const totalQ = c.mcq.length + c.tf.length;
+      const totalFc = c.flashcards.length;
 
-      ['p1', 'p2', 'p3', 'p4'].forEach(pid => {
-        const badge = document.getElementById(`badge-read-${pid}`);
-        if (badge) {
-          if (appState.readPeriods.includes(pid)) {
-            badge.innerHTML = '<span class="text-emerald-700 font-bold">✓ Đã học</span>';
-          } else {
-            const grpMap = { p1: 'Chuyên đề 1', p2: 'Chuyên đề 2', p3: 'Chuyên đề 3', p4: 'Chuyên đề 4' };
-            badge.textContent = grpMap[pid];
-          }
-        }
+      document.getElementById('header-active-country-subtitle').textContent = c.subtitle;
+      document.getElementById('nav-practice-label').textContent = `Luyện tập (${totalQ} câu)`;
+      document.getElementById('nav-flashcard-label').textContent = `Flashcard (${totalFc})`;
+
+      document.getElementById('hero-badge').textContent = c.badge;
+      document.getElementById('hero-title').textContent = `${c.flag} ${c.title}`;
+      document.getElementById('hero-desc').textContent = c.heroDesc;
+      document.getElementById('hero-btn-practice').textContent = `Luyện kho ${totalQ} câu hỏi ${c.shortName}`;
+      document.getElementById('hero-btn-flashcard').textContent = `Ôn tập ${totalFc} Flashcard ${c.shortName}`;
+
+      // Global bank stats
+      let allQ = 0, allFc = 0;
+      Object.values(WORLD_COUNTRIES_DATA).forEach(item => {
+        allQ += item.mcq.length + item.tf.length;
+        allFc += item.flashcards.length;
       });
+      document.getElementById('global-bank-badge').textContent = `Tổng kho 5 chuyên đề: ${allQ} Câu hỏi • ${allFc} Flashcard`;
 
-      // Flashcards
-      const fcCount = appState.masteredCards.length;
-      const totalFc = FLASHCARDS_DATA.length;
+      // Render 5 Country Switch Cards on Home
+      const cardsGrid = document.getElementById('country-overview-cards');
+      cardsGrid.innerHTML = Object.values(WORLD_COUNTRIES_DATA).map(item => {
+        const isActive = item.id === c.id;
+        const qCount = item.mcq.length + item.tf.length;
+        const fcCount = item.flashcards.length;
+        const readDone = item.knowledge.filter(k => appState.readPeriods.includes(k.id)).length;
+        return `
+          <button onclick="switchCountry('${item.id}')" class="text-left p-4 rounded-xl border-2 transition flex flex-col justify-between ${isActive ? 'border-crimson-700 bg-red-50/40 shadow-sm' : 'border-slate-200 bg-paper hover:border-amber-500'}">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-lg">${item.flag}</span>
+                ${isActive ? '<span class="px-2 py-0.5 rounded bg-crimson-700 text-white text-[10px] font-bold">Đang chọn</span>' : `<span class="text-[11px] font-medium text-slate-400">${readDone}/${item.knowledge.length} chương</span>`}
+              </div>
+              <div class="font-serif font-bold text-sm text-slate-900 mb-1">${item.shortName}</div>
+              <div class="text-[11px] text-slate-600 line-clamp-2">${item.title}</div>
+            </div>
+            <div class="mt-3 pt-2 border-t border-slate-200/70 flex items-center justify-between text-[11px] font-semibold text-neu-800">
+              <span>${qCount} câu hỏi</span>
+              <span>${fcCount} thẻ</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Render Timeline for active country
+      document.getElementById('timeline-heading').textContent = `Dòng Thời Gian Tương Tác • ${c.shortName}`;
+      const timelineGrid = document.getElementById('timeline-cards-grid');
+      const colors = ['bg-crimson-700 text-crimson-700', 'bg-bronze-600 text-bronze-700', 'bg-neu-800 text-neu-800', 'bg-neu-900 text-neu-900'];
+      timelineGrid.innerHTML = c.timeline.map((t, idx) => {
+        const colorPair = colors[idx % colors.length].split(' ');
+        const isRead = appState.readPeriods.includes(t.id);
+        return `
+          <button onclick="jumpToPeriod('${t.id}')" class="group text-left p-5 rounded-xl border-2 border-slate-200 hover:border-crimson-700 bg-paper hover:bg-amber-50/30 transition shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md ${colorPair[0]} text-white text-xs font-bold">${t.tag}</span>
+                <span class="text-xs font-medium ${isRead ? 'text-emerald-700 font-bold' : 'text-slate-400'}">${isRead ? '✓ Đã học' : t.label}</span>
+              </div>
+              <h3 class="font-serif font-bold text-base text-slate-900 group-hover:text-crimson-700 transition mb-2">
+                ${t.title}
+              </h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                ${t.desc}
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold ${colorPair[1]}">
+              <span>Xem chi tiết chương</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Render Comparison Table for active country
+      document.getElementById('comparison-heading').textContent = `Bảng So Sánh Tổng Quan Các Thời Kỳ • ${c.shortName}`;
+      document.getElementById('comparison-table-wrapper').innerHTML = `
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-neu-900 text-amber-50">
+              ${c.comparisonHeaders.map((h, i) => `<th class="p-3.5 font-semibold border-r last:border-r-0 border-slate-700 min-w-[150px]">${h}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            ${c.comparisonRows.map(row => `
+              <tr class="hover:bg-amber-50/40 transition">
+                ${row.map((cell, ci) => `
+                  <td class="p-3.5 border-r last:border-r-0 border-slate-200 align-top ${ci === 0 ? 'font-bold text-crimson-800 bg-red-50/30' : 'text-slate-700'}">
+                    ${cell}
+                  </td>
+                `).join('')}
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function updateDashboardUI() {
+      const c = getCurrentCountryData();
+      document.getElementById('dash-heading').textContent = `Bảng Điều Khiển Tiến Độ • ${c.shortName}`;
+
+      // Read chapters in current country
+      const totalChapters = c.knowledge.length;
+      const readCount = c.knowledge.filter(k => appState.readPeriods.includes(k.id)).length;
+      document.getElementById('dash-read-count').textContent = `${readCount} / ${totalChapters}`;
+      document.getElementById('dash-read-bar').style.width = `${(readCount / Math.max(1, totalChapters)) * 100}%`;
+
+      // Flashcards in current country
+      const totalFc = c.flashcards.length;
+      const fcCount = c.flashcards.filter(fc => appState.masteredCards.includes(fc.id)).length;
       document.getElementById('dash-fc-count').textContent = `${fcCount} / ${totalFc}`;
-      document.getElementById('dash-fc-bar').style.width = `${(fcCount / totalFc) * 100}%`;
+      document.getElementById('dash-fc-bar').style.width = `${(fcCount / Math.max(1, totalFc)) * 100}%`;
 
-      // MCQ Best
-      if (appState.bestMcqScore) {
-        const { correct, total } = appState.bestMcqScore;
+      // Scores for current country
+      const countryScores = appState.bestScoresByCountry[c.id] || { mcq: null, tf: null };
+      if (countryScores.mcq) {
+        const { correct, total } = countryScores.mcq;
         const pct = Math.round((correct / total) * 100);
         document.getElementById('dash-mcq-best').textContent = `${correct}/${total} (${pct}%)`;
         document.getElementById('dash-mcq-sub').textContent = 'Thành tích cao nhất đã lưu';
       } else {
         document.getElementById('dash-mcq-best').textContent = 'Chưa thi';
-        document.getElementById('dash-mcq-sub').textContent = 'Kho 56 câu hỏi 4 lựa chọn';
+        document.getElementById('dash-mcq-sub').textContent = `Kho ${c.mcq.length} câu hỏi 4 lựa chọn`;
       }
 
-      // TF Best
-      if (appState.bestTfScore) {
-        const { correct, total } = appState.bestTfScore;
+      if (countryScores.tf) {
+        const { correct, total } = countryScores.tf;
         const pct = Math.round((correct / total) * 100);
         document.getElementById('dash-tf-best').textContent = `${correct}/${total} (${pct}%)`;
         document.getElementById('dash-tf-sub').textContent = 'Thành tích cao nhất đã lưu';
       } else {
         document.getElementById('dash-tf-best').textContent = 'Chưa thi';
-        document.getElementById('dash-tf-sub').textContent = 'Kho 40 mệnh đề chuẩn đề ĐH';
+        document.getElementById('dash-tf-sub').textContent = `Kho ${c.tf.length} mệnh đề chuẩn đề ĐH`;
       }
     }
 
@@ -2015,11 +3234,17 @@
     function confirmResetProgress() {
       appState.readPeriods = [];
       appState.masteredCards = [];
-      appState.bestMcqScore = null;
-      appState.bestTfScore = null;
+      appState.bestScoresByCountry = {
+        vn: { mcq: null, tf: null },
+        us: { mcq: null, tf: null },
+        ussr: { mcq: null, tf: null },
+        jp: { mcq: null, tf: null },
+        cn: { mcq: null, tf: null }
+      };
       appState.wrongQuestionIds = [];
       saveState();
       closeResetModal();
+      renderCountryOverview();
       renderKnowledgeArticles();
       rebuildPracticeDeck(false);
       renderPractice();
@@ -2027,17 +3252,26 @@
     }
 
     // ==================== 6. CONTENT TAB LOGIC ====================
+    function renderContentPeriodPills() {
+      const c = getCurrentCountryData();
+      const container = document.getElementById('content-period-tabs');
+      const pills = [
+        `<button onclick="filterContentPeriod('all')" data-period="all" class="period-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ${contentFilterPeriod === 'all' ? 'bg-neu-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} transition">Tất cả (${c.knowledge.length} chương)</button>`
+      ];
+      c.timeline.forEach((t, idx) => {
+        const isActive = contentFilterPeriod === t.id;
+        pills.push(`
+          <button onclick="filterContentPeriod('${t.id}')" data-period="${t.id}" class="period-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ${isActive ? 'bg-neu-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} transition">
+            ${idx + 1}. ${t.tag}
+          </button>
+        `);
+      });
+      container.innerHTML = pills.join('');
+    }
+
     function filterContentPeriod(periodId) {
       contentFilterPeriod = periodId;
-      document.querySelectorAll('.period-pill').forEach(btn => {
-        if (btn.dataset.period === periodId) {
-          btn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
-          btn.classList.add('bg-neu-900', 'text-white');
-        } else {
-          btn.classList.remove('bg-neu-900', 'text-white');
-          btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
-        }
-      });
+      renderContentPeriodPills();
       renderKnowledgeArticles();
     }
 
@@ -2066,6 +3300,7 @@
         appState.readPeriods.splice(idx, 1);
       }
       saveState();
+      renderCountryOverview();
       renderKnowledgeArticles();
     }
 
@@ -2077,23 +3312,23 @@
     }
 
     function renderKnowledgeArticles() {
+      const c = getCurrentCountryData();
       const container = document.getElementById('knowledge-articles');
       const statusEl = document.getElementById('search-status');
       const q = contentSearchQuery.toLowerCase();
 
-      let filteredPeriods = KNOWLEDGE_DATA.filter(p => contentFilterPeriod === 'all' || p.id === contentFilterPeriod);
+      let filteredPeriods = c.knowledge.filter(p => contentFilterPeriod === 'all' || p.id === contentFilterPeriod);
       let matchCount = 0;
 
       const htmlParts = filteredPeriods.map(period => {
         const isRead = appState.readPeriods.includes(period.id);
         const accentMap = {
-          red: { border: 'border-red-800', badge: 'bg-red-800 text-white', sub: 'text-red-900 bg-red-50/70 border-red-200' },
-          amber: { border: 'border-amber-700', badge: 'bg-amber-700 text-white', sub: 'text-amber-900 bg-amber-50/70 border-amber-200' },
-          blue: { border: 'border-blue-800', badge: 'bg-blue-800 text-white', sub: 'text-blue-900 bg-blue-50/70 border-blue-200' },
-          slate: { border: 'border-slate-800', badge: 'bg-slate-800 text-white', sub: 'text-slate-900 bg-slate-100 border-slate-300' }
-        }[period.accent];
+          red: { border: 'border-red-800', badge: 'bg-red-800 text-white' },
+          amber: { border: 'border-amber-700', badge: 'bg-amber-700 text-white' },
+          blue: { border: 'border-blue-800', badge: 'bg-blue-800 text-white' },
+          slate: { border: 'border-slate-800', badge: 'bg-slate-800 text-white' }
+        }[period.accent || 'blue'];
 
-        // Filter sections if search query exists
         const sectionsHtml = period.sections.map(sec => {
           const blocksHtml = sec.blocks.map(blk => {
             const rawText = (blk.subtitle + ' ' + blk.points.join(' ') + (blk.table ? ' ' + blk.table.caption : '')).toLowerCase();
@@ -2133,75 +3368,100 @@
             }
 
             return `
-            <div class="bg-paper rounded-xl p-4 sm:p-5 border border-slate-200/90 space-y-3">
-              <h4 class="font-bold text-base text-slate-900 border-l-4 ${accentMap.border} pl-3">
-                ${highlightText(blk.subtitle, contentSearchQuery)}
-              </h4>
-              <ul class="space-y-2.5">
-                ${pointsList}
-              </ul>
-              ${tableHtml}
+              <div class="bg-paper rounded-xl p-4 sm:p-5 border border-slate-200/90 space-y-3">
+                <h4 class="font-bold text-base text-slate-900 border-l-4 ${accentMap.border} pl-3">
+                  ${highlightText(blk.subtitle, contentSearchQuery)}
+                </h4>
+                <ul class="space-y-2.5">
+                  ${pointsList}
+                </ul>
+                ${tableHtml}
+              </div>
+            `;
+          }).join('');
+
+          if (!blocksHtml.trim()) return '';
+
+          return `
+            <div class="space-y-4">
+              <h3 class="font-serif font-bold text-lg text-slate-900 border-b border-slate-200 pb-2">
+                ${highlightText(sec.heading, contentSearchQuery)}
+              </h3>
+              <div class="space-y-4">
+                ${blocksHtml}
+              </div>
             </div>
           `;
         }).join('');
 
-        if (!blocksHtml.trim()) return '';
+        if (!sectionsHtml.trim()) return '';
 
         return `
-          <div class="space-y-4">
-            <h3 class="font-serif font-bold text-lg text-slate-900 border-b border-slate-200 pb-2">
-              ${highlightText(sec.heading, contentSearchQuery)}
-            </h3>
-            <div class="space-y-4">
-              ${blocksHtml}
+          <article class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-200">
+              <div class="space-y-2">
+                <span class="inline-block px-3 py-1 rounded-lg text-xs font-bold ${accentMap.badge}">
+                  ${c.flag} ${c.shortName} • ${period.periodTag}
+                </span>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+                  ${highlightText(period.title, contentSearchQuery)}
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  ${highlightText(period.summary, contentSearchQuery)}
+                </p>
+              </div>
+              <button onclick="togglePeriodRead('${period.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5 ${isRead ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'}">
+                <span>${isRead ? '✓ Đã hoàn thành' : 'Đánh dấu đã học'}</span>
+              </button>
             </div>
-          </div>
+            <div class="space-y-6">
+              ${sectionsHtml}
+            </div>
+          </article>
         `;
       }).join('');
 
-      if (!sectionsHtml.trim()) return '';
+      if (q) {
+        statusEl.classList.remove('hidden');
+        statusEl.textContent = `Tìm thấy ${matchCount} mục nội dung khớp với từ khóa "${contentSearchQuery}" trong chuyên đề ${c.shortName}.`;
+      } else {
+        statusEl.classList.add('hidden');
+      }
 
-      return `
-        <article class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-200">
-            <div class="space-y-2">
-              <span class="inline-block px-3 py-1 rounded-lg text-xs font-bold ${accentMap.badge}">
-                ${period.periodTag}
-              </span>
-              <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">
-                ${highlightText(period.title, contentSearchQuery)}
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                ${highlightText(period.summary, contentSearchQuery)}
-              </p>
-            </div>
-            <button onclick="togglePeriodRead('${period.id}')" class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5 ${isRead ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100'}">
-              <span>${isRead ? '✓ Đã hoàn thành' : 'Đánh dấu đã học'}</span>
-            </button>
-          </div>
-          <div class="space-y-6">
-            ${sectionsHtml}
-          </div>
-        </article>
+      container.innerHTML = htmlParts.trim() || `
+        <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-2">
+          <p class="font-serif font-bold text-slate-800">Không tìm thấy nội dung khớp với từ khóa "${contentSearchQuery}"</p>
+          <p class="text-xs text-slate-500">Thử tìm với từ khóa khác hoặc chọn "Tất cả" để xem toàn bộ chuyên đề ${c.shortName}.</p>
+        </div>
       `;
-    }).join('');
-
-    if (q) {
-      statusEl.classList.remove('hidden');
-      statusEl.textContent = `Tìm thấy ${matchCount} mục nội dung khớp với từ khóa "${contentSearchQuery}".`;
-    } else {
-      statusEl.classList.add('hidden');
     }
 
-    container.innerHTML = htmlParts.trim() || `
-      <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-2">
-        <p class="font-serif font-bold text-slate-800">Không tìm thấy nội dung khớp với từ khóa "${contentSearchQuery}"</p>
-        <p class="text-xs text-slate-500">Thử tìm với từ khóa khác hoặc chọn "Tất cả 4 giai đoạn".</p>
-      </div>
-    `;
-  }
+    // ==================== 7. PRACTICE TAB LOGIC ====================
+    function renderPracticePeriodPills() {
+      const c = getCurrentCountryData();
+      const totalQ = c.mcq.length + c.tf.length;
+      document.getElementById('practice-header-title').textContent = `Hệ Thống Luyện Tập • ${c.flag} ${c.shortName}`;
+      document.getElementById('practice-header-sub').textContent = `Ngân hàng ${totalQ} câu hỏi (${c.mcq.length} trắc nghiệm 4 lựa chọn + ${c.tf.length} mệnh đề Đúng/Sai) bám sát chuyên đề ${c.shortName}.`;
+      document.getElementById('mode-mcq-btn').textContent = `Trắc nghiệm 4 lựa chọn (${c.mcq.length} câu)`;
+      document.getElementById('mode-tf-btn').textContent = `Bài tập Đúng / Sai (${c.tf.length} mệnh đề)`;
 
-    // ==================== 7. PRACTICE TAB LOGIC (96 QUESTIONS: 56 MCQ + 40 TRUE/FALSE) ====================
+      const container = document.getElementById('practice-period-filters');
+      const items = [
+        `<span class="text-xs font-semibold text-slate-500 uppercase mr-1">Giai đoạn:</span>`,
+        `<button onclick="setPracticePeriod('all')" data-pfilter="all" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold ${practicePeriod === 'all' ? 'bg-neu-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} transition">Tất cả (${totalQ})</button>`
+      ];
+      c.timeline.forEach(t => {
+        const count = c.mcq.filter(q => q.period === t.id).length + c.tf.filter(q => q.period === t.id).length;
+        const isActive = practicePeriod === t.id;
+        items.push(`
+          <button onclick="setPracticePeriod('${t.id}')" data-pfilter="${t.id}" class="pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold ${isActive ? 'bg-neu-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} transition">
+            ${t.tag} (${count})
+          </button>
+        `);
+      });
+      container.innerHTML = items.join('');
+    }
+
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -2215,7 +3475,6 @@
       if (practiceMode === 'tf' || !shouldShuffleOptions) {
         return { ...item };
       }
-      // Shuffle MCQ options while preserving correct answer index
       const indexedOptions = item.options.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
       const shuffledOptions = shuffleArray(indexedOptions);
       const newAnswerIndex = shuffledOptions.findIndex(o => o.isCorrect);
@@ -2227,15 +3486,16 @@
     }
 
     function rebuildPracticeDeck(shouldShuffle = false) {
-      const source = practiceMode === 'mcq' ? MCQ_QUESTIONS : TF_QUESTIONS;
+      const c = getCurrentCountryData();
+      const source = practiceMode === 'mcq' ? c.mcq : c.tf;
       let pool = source.filter(item => practicePeriod === 'all' || item.period === practicePeriod);
 
       if (practiceScope === 'wrong') {
         pool = pool.filter(item => appState.wrongQuestionIds.includes(item.id));
+      } else if (practiceScope === 'rand10') {
+        pool = shuffleArray(pool).slice(0, 10);
       } else if (practiceScope === 'rand15') {
         pool = shuffleArray(pool).slice(0, 15);
-      } else if (practiceScope === 'rand30') {
-        pool = shuffleArray(pool).slice(0, 30);
       }
 
       if (shouldShuffle) {
@@ -2265,14 +3525,7 @@
 
     function setPracticePeriod(period) {
       practicePeriod = period;
-
-      document.querySelectorAll('.pfilter-btn').forEach(btn => {
-        if (btn.dataset.pfilter === period) {
-          btn.className = 'pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-neu-900 text-white transition';
-        } else {
-          btn.className = 'pfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
-        }
-      });
+      renderPracticePeriodPills();
       rebuildPracticeDeck(false);
       renderPractice();
     }
@@ -2288,7 +3541,7 @@
           btn.className = 'pscope-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
         }
       });
-      rebuildPracticeDeck(scope === 'rand15' || scope === 'rand30');
+      rebuildPracticeDeck(scope === 'rand10' || scope === 'rand15');
       renderPractice();
     }
 
@@ -2330,6 +3583,7 @@
 
     function submitAllPractice() {
       practiceSubmitted = true;
+      const c = getCurrentCountryData();
       const list = activePracticeList;
       let correct = 0;
       list.forEach(item => {
@@ -2341,16 +3595,20 @@
         }
       });
 
-      // Save best score if practicing full pool
       if (practicePeriod === 'all' && practiceScope === 'all' && list.length > 0) {
+        if (!appState.bestScoresByCountry[c.id]) {
+          appState.bestScoresByCountry[c.id] = { mcq: null, tf: null };
+        }
         if (practiceMode === 'mcq') {
-          if (!appState.bestMcqScore || correct >= appState.bestMcqScore.correct) {
-            appState.bestMcqScore = { correct, total: list.length };
+          const prev = appState.bestScoresByCountry[c.id].mcq;
+          if (!prev || correct >= prev.correct) {
+            appState.bestScoresByCountry[c.id].mcq = { correct, total: list.length };
             saveState();
           }
         } else {
-          if (!appState.bestTfScore || correct >= appState.bestTfScore.correct) {
-            appState.bestTfScore = { correct, total: list.length };
+          const prev = appState.bestScoresByCountry[c.id].tf;
+          if (!prev || correct >= prev.correct) {
+            appState.bestScoresByCountry[c.id].tf = { correct, total: list.length };
             saveState();
           }
         }
@@ -2359,16 +3617,16 @@
     }
 
     function resetCurrentQuiz() {
-      rebuildPracticeDeck(practiceScope === 'rand15' || practiceScope === 'rand30');
+      rebuildPracticeDeck(practiceScope === 'rand10' || practiceScope === 'rand15');
       renderPractice();
     }
 
     function renderPractice() {
+      const c = getCurrentCountryData();
       const list = activePracticeList;
       const container = document.getElementById('practice-questions-container');
 
-      // Update saved wrong count badge for current mode & period
-      const source = practiceMode === 'mcq' ? MCQ_QUESTIONS : TF_QUESTIONS;
+      const source = practiceMode === 'mcq' ? c.mcq : c.tf;
       const wrongInCurrentFilter = source.filter(
         item => (practicePeriod === 'all' || item.period === practicePeriod) && appState.wrongQuestionIds.includes(item.id)
       ).length;
@@ -2391,8 +3649,8 @@
       const pct = list.length > 0 ? Math.round((correctCount / list.length) * 100) : 0;
       document.getElementById('practice-score-pct').textContent = `${pct}%`;
       document.getElementById('practice-score-title').textContent = practiceMode === 'mcq'
-        ? `Trắc nghiệm nhiều lựa chọn (${list.length} câu)`
-        : `Bài tập nhận định Đúng / Sai (${list.length} mệnh đề)`;
+        ? `${c.flag} ${c.shortName} • Trắc nghiệm nhiều lựa chọn (${list.length} câu)`
+        : `${c.flag} ${c.shortName} • Bài tập nhận định Đúng / Sai (${list.length} mệnh đề)`;
       document.getElementById('practice-score-detail').textContent =
         `Đã chọn: ${answeredCount}/${list.length} • Đúng: ${correctCount} • Sai: ${wrongCount}`;
 
@@ -2403,7 +3661,7 @@
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
             <h3 class="font-serif text-lg font-bold text-slate-900">Không có câu làm sai nào trong mục này!</h3>
-            <p class="text-sm text-slate-600">Bạn đã khắc phục hết các câu sai hoặc chưa có câu nào làm sai. Hãy chọn "Toàn bộ câu hỏi" hoặc "Đề ngẫu nhiên" để tiếp tục luyện tập.</p>
+            <p class="text-sm text-slate-600">Bạn đã khắc phục hết các câu sai hoặc chưa có câu nào làm sai. Hãy chọn "Toàn bộ câu hỏi" để tiếp tục luyện tập.</p>
             <button onclick="setPracticeScope('all')" class="px-4 py-2 rounded-xl bg-neu-900 text-white text-xs font-semibold hover:bg-neu-800 transition">
               Quay lại Toàn bộ câu hỏi
             </button>
@@ -2412,12 +3670,8 @@
         return;
       }
 
-      const periodLabels = {
-        p1: '1858 – 1945',
-        p2: '1945 – 1954',
-        p3: '1955 – 1975',
-        p4: '1976 – 1985'
-      };
+      const periodLabels = {};
+      c.timeline.forEach(t => { periodLabels[t.id] = t.tag; });
 
       if (practiceMode === 'mcq') {
         container.innerHTML = list.map((item, idx) => {
@@ -2456,7 +3710,7 @@
             <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-crimson-700">Câu ${idx + 1}</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">${periodLabels[item.period]}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">${periodLabels[item.period] || ''}</span>
               </div>
               <h3 class="font-semibold text-sm sm:text-base text-slate-900 leading-relaxed">${item.q}</h3>
               <div class="grid grid-cols-1 gap-2.5">
@@ -2471,7 +3725,6 @@
           `;
         }).join('');
       } else {
-        // True / False Mode
         container.innerHTML = list.map((item, idx) => {
           const userAns = practiceAnswers[item.id];
           const showResult = userAns !== undefined || practiceSubmitted;
@@ -2493,7 +3746,7 @@
             <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold uppercase tracking-wider text-bronze-700">Mệnh đề ${idx + 1}</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">${periodLabels[item.period]}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">${periodLabels[item.period] || ''}</span>
               </div>
               <p class="font-medium text-sm sm:text-base text-slate-900 leading-relaxed">${item.statement}</p>
               <div class="flex flex-wrap items-center gap-3">
@@ -2521,10 +3774,30 @@
     }
 
     // ==================== 8. FLASHCARD TAB LOGIC ====================
+    function renderFlashcardPeriodPills() {
+      const c = getCurrentCountryData();
+      document.getElementById('fc-header-title').textContent = `Thẻ Ghi Nhớ 3D • ${c.flag} ${c.shortName} (${c.flashcards.length} Thẻ)`;
+      const container = document.getElementById('fc-period-filters');
+      const items = [
+        `<button onclick="setFlashcardPeriod('all')" data-fcfilter="all" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold ${fcPeriod === 'all' ? 'bg-neu-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} transition">Tất cả (${c.flashcards.length})</button>`
+      ];
+      c.timeline.forEach(t => {
+        const count = c.flashcards.filter(fc => fc.period === t.id).length;
+        const isActive = fcPeriod === t.id;
+        items.push(`
+          <button onclick="setFlashcardPeriod('${t.id}')" data-fcfilter="${t.id}" class="fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold ${isActive ? 'bg-neu-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'} transition">
+            ${t.tag} (${count})
+          </button>
+        `);
+      });
+      container.innerHTML = items.join('');
+    }
+
     function rebuildFlashcardDeck() {
-      let filtered = FLASHCARDS_DATA.filter(c => fcPeriod === 'all' || c.period === fcPeriod);
+      const c = getCurrentCountryData();
+      let filtered = c.flashcards.filter(card => fcPeriod === 'all' || card.period === fcPeriod);
       if (fcUnmasteredOnly) {
-        filtered = filtered.filter(c => !appState.masteredCards.includes(c.id));
+        filtered = filtered.filter(card => !appState.masteredCards.includes(card.id));
       }
       fcDeck = filtered;
       if (fcIndex >= fcDeck.length) fcIndex = 0;
@@ -2533,13 +3806,7 @@
 
     function setFlashcardPeriod(period) {
       fcPeriod = period;
-      document.querySelectorAll('.fcfilter-btn').forEach(btn => {
-        if (btn.dataset.fcfilter === period) {
-          btn.className = 'fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-neu-900 text-white transition';
-        } else {
-          btn.className = 'fcfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
-        }
-      });
+      renderFlashcardPeriodPills();
       rebuildFlashcardDeck();
       renderFlashcard();
     }
@@ -2606,11 +3873,12 @@
     }
 
     function renderFlashcard() {
-      const totalAll = FLASHCARDS_DATA.length;
-      const masteredAll = appState.masteredCards.length;
-      const pctAll = Math.round((masteredAll / totalAll) * 100);
+      const c = getCurrentCountryData();
+      const totalAll = c.flashcards.length;
+      const masteredAll = c.flashcards.filter(card => appState.masteredCards.includes(card.id)).length;
+      const pctAll = Math.round((masteredAll / Math.max(1, totalAll)) * 100);
 
-      document.getElementById('fc-progress-label').textContent = `Đã thuộc: ${masteredAll} / ${totalAll} thẻ`;
+      document.getElementById('fc-progress-label').textContent = `Đã thuộc (${c.shortName}): ${masteredAll} / ${totalAll} thẻ`;
       document.getElementById('fc-progress-pct').textContent = `${pctAll}%`;
       document.getElementById('fc-progress-bar').style.width = `${pctAll}%`;
 
@@ -2643,7 +3911,7 @@
       if (fcIsFlipped) inner.classList.add('rotate-y-180');
       else inner.classList.remove('rotate-y-180');
 
-      document.getElementById('fc-front-period').textContent = card.periodLabel;
+      document.getElementById('fc-front-period').textContent = `${c.flag} ${card.periodLabel}`;
       document.getElementById('fc-front-category').textContent = card.cat;
       document.getElementById('fc-front-text').textContent = card.front;
       document.getElementById('fc-back-text').textContent = card.back;
@@ -2670,12 +3938,8 @@
     // ==================== 9. INITIALIZATION ====================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
-      updateDashboardUI();
-      renderKnowledgeArticles();
-      rebuildPracticeDeck(false);
-      renderPractice();
-      rebuildFlashcardDeck();
-      renderFlashcard();
+      switchCountry(appState.activeCountry || 'vn');
+      switchTab(appState.activeTab || 'home');
     });
   </script>
 </body>
